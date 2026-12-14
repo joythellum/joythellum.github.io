@@ -376,7 +376,8 @@ function paint(){
   [...track.children].forEach((slide,i)=>{
     const img=slide.querySelector('img,video'),btn=bar.children[i]; if(!img||!btn) return;
     const run=()=>{ const cols=paletteOf(img,btn.children.length); if(cols) [...btn.children].forEach((seg,j)=>seg.style.setProperty('--c',cols[j%cols.length])); };
-    if(img.tagName==='VIDEO'){ if(img.readyState>=2) run(); if(!img._p){ img._p=1; img.addEventListener('loadeddata',run); img.addEventListener('seeked',run); } }
+    if(img.tagName==='VIDEO'){ if(img.readyState>=2) run(); if(!img._p){ img._p=1; img.addEventListener('loadeddata',run); img.addEventListener('seeked',run);
+      img.addEventListener('timeupdate',()=>{ const n=performance.now(); if(n-(img._t||0)>2200){ img._t=n; run(); } }); }   // the bar follows the reel as its colours change }
     else if(img.complete&&img.naturalWidth) run(); else img.addEventListener('load',run,{once:true});
   });
 }
