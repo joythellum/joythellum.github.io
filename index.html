@@ -9,7 +9,7 @@
 <title>joythellum · open the name</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&amp;display=swap">
 <style>
-:root{--edge:clamp(5px,.85vmin,10px);--r:clamp(16px,3vmin,34px);--wm:10.1vmin;--wb:max(16px,2.45vmin);--pad:clamp(20px,3.4vmin,40px);--sm:clamp(15px,2.1vmin,21px);--big:clamp(40px,11.5vmin,104px);--ink:#161616;--ease:cubic-bezier(.22,.72,.24,1);--tx:0;--ty:0}
+:root{--edge:clamp(5px,.85vmin,10px);--r:clamp(16px,3vmin,34px);--wm:10.1vmin;--wb:max(16px,2.45vmin);--pad:clamp(20px,3.4vmin,40px);--sm:clamp(15px,2.1vmin,21px);--big:clamp(40px,11.5vmin,104px);--ink:#161616;--ease:cubic-bezier(.22,.72,.24,1)}
 html,body{margin:0;height:100%;background:#fff;overscroll-behavior:none;overflow:clip}
 body{height:100dvh;box-sizing:border-box;position:relative;color:#fff;font:660 var(--sm)/1.2 Jost,sans-serif;letter-spacing:-.012em;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
 padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) max(var(--edge),env(safe-area-inset-bottom,0px)) max(var(--edge),env(safe-area-inset-left,0px))}
@@ -21,14 +21,15 @@ canvas.fl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-rad
 </head>
 <body>
 
-<!-- the very background: a soft diffraction grating light on white -->
-<canvas class="fl" id="bgfl" style="position:fixed;z-index:0" aria-hidden="true"></canvas>
 
 <style>
-main{position:relative;z-index:1;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;animation:reveal 1.4s cubic-bezier(.22,.7,.25,1) backwards;transition:transform .5s var(--ease)}
-main.back{transform:scale(.965) translateY(-1.2%)}
+main{position:relative;z-index:1;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;animation:reveal 1.4s cubic-bezier(.22,.7,.25,1) backwards;touch-action:pan-x;
+-webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease)}
+/* services open: the picture ends just above the sheet and keeps its round corners */
+main.back{-webkit-clip-path:inset(0 0 var(--sh,0px) 0 round var(--r));clip-path:inset(0 0 var(--sh,0px) 0 round var(--r))}
+main.live{transition:none}
 main.cut{animation:cut .5s var(--ease)}
-.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;animation:settle 2s cubic-bezier(.22,.7,.25,1) backwards}
+.track{position:absolute;inset:0;touch-action:pan-x;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;animation:settle 2s cubic-bezier(.22,.7,.25,1) backwards}
 .track::-webkit-scrollbar{display:none}
 .slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -54,7 +55,7 @@ main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;b
 .bar button.lit i{opacity:1;background:var(--c,#fff)}
 .note{position:absolute;z-index:4;top:calc(max(2px,env(safe-area-inset-top,0px)) + 44px);left:var(--pad);right:var(--pad);text-align:center;font-size:11px;font-weight:500;letter-spacing:.02em;text-shadow:0 1px 4px rgb(0 0 0/.45)}
 h1{position:absolute;z-index:4;left:0;right:0;bottom:var(--wb);margin:0;text-align:center;font:660 var(--wm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .025em .12em rgb(8 22 4/.22);pointer-events:none}
-h1 button{pointer-events:auto;text-align:center;padding:.12em .2em 0;animation:lift 1.3s 2.4s cubic-bezier(.3,.6,.3,1) 1}
+h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.12em .2em 0;animation:lift 1.3s 2.4s cubic-bezier(.3,.6,.3,1) 1}
 .grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - 9px);width:30px;height:3px;margin-left:-15px;border-radius:2px;background:#fff;opacity:.75;pointer-events:none;animation:fade .8s 2.6s backwards}
 @keyframes reveal{from{opacity:0;transform:scale(.975)}}
 @keyframes settle{from{transform:scale(1.045)}}
@@ -72,32 +73,28 @@ h1 button{pointer-events:auto;text-align:center;padding:.12em .2em 0;animation:l
 <div class="note" id="note" hidden></div>
 
 <style>
-/* contact: clear glass. No pattern inside it. It bends and brightens whatever picture sits behind it.
-   Its rim is a bevel of grating, drawn by the shader on the #rim canvas. */
-.talk{position:absolute;z-index:5;top:calc(max(2px,env(safe-area-inset-top,0px)) + 4px);right:clamp(8px,1.6vmin,18px);width:clamp(42px,5.8vmin,54px);height:clamp(42px,5.8vmin,54px);border-radius:50%;display:grid;place-items:center;overflow:hidden;isolation:isolate;
-background:linear-gradient(140deg,rgb(255 255 255/.20),rgb(255 255 255/.03) 46%,rgb(255 255 255/.11));
--webkit-backdrop-filter:blur(7px) saturate(1.9) brightness(1.14) contrast(1.06);backdrop-filter:blur(7px) saturate(1.9) brightness(1.14) contrast(1.06);
-box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 7px 9px -7px rgb(255 255 255/.75),inset 0 -8px 10px -8px rgb(255 255 255/.45),0 6px 18px rgb(0 10 20/.2);transition:transform .25s var(--ease),background-color .25s;animation:fade .8s 1.6s backwards}
-.talk:hover{background-color:rgb(255 255 255/.08)}
-.talk:active{transform:scale(.93)}
-.talk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(60% 46% at calc(32% + var(--tx)*9%) calc(20% + var(--ty)*7%),rgb(255 255 255/.5),transparent 70%),radial-gradient(55% 40% at calc(70% - var(--tx)*8%) 88%,rgb(255 255 255/.22),transparent 70%)}
-.talk svg{width:60%;height:60%;overflow:visible;filter:drop-shadow(0 1px 2px rgb(0 10 20/.35))}
-@keyframes ring{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+/* contact: liquid glass. A WebGL lens draws the picture behind the button and bends it at the rim,
+   the way a thick piece of clear glass does. No colour is added. If WebGL is missing it falls back to a soft blur. */
+.talk{position:absolute;z-index:5;top:calc(max(2px,env(safe-area-inset-top,0px)) + 4px);right:clamp(8px,1.6vmin,18px);width:clamp(44px,5.8vmin,54px);height:clamp(44px,5.8vmin,54px);border-radius:50%;display:grid;place-items:center;isolation:isolate;
+background:rgb(255 255 255/.12);-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);
+box-shadow:0 5px 16px rgb(0 10 20/.22),0 1px 3px rgb(0 10 20/.18);transition:transform .3s var(--ease);animation:fade .8s 1.6s backwards}
+.talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.talk:active{transform:scale(1.08)}
+.talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
+.talk svg{width:58%;height:58%;overflow:visible;filter:drop-shadow(0 1px 2px rgb(0 10 20/.35))}
 </style>
 <button class="talk" id="talk" aria-label="Contact joythellum">
-<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a86f2"/><stop offset=".3" stop-color="#ff4b5c"/><stop offset=".55" stop-color="#ffae2b"/><stop offset=".75" stop-color="#93dd69"/><stop offset="1" stop-color="#4fd2c4"/></linearGradient></defs>
+<canvas id="lg" aria-hidden="true"></canvas>
+<svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M12.4 3.6c4.7 0 8.4 3.1 8.4 7s-3.7 7-8.4 7c-1.2 0-2.3-.2-3.3-.55" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
 <path d="M5.7 14.9C4.6 13.7 4 12.2 4 10.6c0-3.9 3.7-7 8.4-7" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
-<path d="M5.2 14.3 9.6 17.3 1.6 22.4z" fill="url(#tail)"/>
+<path d="M5.2 14.3 9.6 17.3 1.6 22.4z" fill="#fff"/>
 </svg>
 </button>
 
 <h1><button id="name" aria-label="joythellum, open services" aria-expanded="false">joythellum</button></h1>
 <i class="grab"></i>
 </main>
-
-<!-- edges: the frame of the picture and the rim of the glass button are bevels of diffraction grating -->
-<canvas id="rim" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;animation:fade 1.6s .9s backwards"></canvas>
 
 <style>
 .scrim{position:absolute;inset:0;z-index:10;width:100%;height:100%;display:none}
@@ -115,7 +112,6 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 7px 9px -7px rgb(255 255
 </style>
 <button class="scrim" id="scrim" aria-label="Back to the work"></button>
 <nav class="sheet" id="sheet" aria-label="Services">
-<canvas class="fl" id="shfl" aria-hidden="true"></canvas>
 <button class="top" id="shut" aria-label="Close services"><i></i><span>joythellum</span></button>
 <button class="big" id="all" data-go="home" hidden>all work</button>
 <button class="big" data-go="0">color grading</button>
@@ -138,7 +134,6 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 7px 9px -7px rgb(255 255
 .foil span{background:rgb(255 255 255/.72);padding:.25em .8em;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 <section class="enq" id="enq" aria-label="Enquire">
-<canvas class="fl" id="enfl" aria-hidden="true"></canvas>
 <div class="enq-top"><span>enquire</span><button id="enqShut">close</button></div>
 <div class="enq-list" id="picks">
 <button class="big" aria-pressed="true">color grading</button>
@@ -156,11 +151,7 @@ uniform vec4 uRect;   // target rectangle in page px (x, y, w, h)
 uniform vec2 uPage;   // page size in px
 uniform vec2 uTilt;   // how far the surface is tilted, about -1..1 on each axis
 uniform float uTime;
-uniform float uMode;  // 0 = soft light on white (background), 1 = holographic foil, 2 = bevelled edges
-uniform vec4 uFrame;  // mode 2: the picture frame in page px (x, y, w, h)
-uniform float uRad;   // mode 2: its corner radius in px
-uniform vec3 uBtn;    // mode 2: the glass button (centre x, centre y, radius) in px
-uniform float uBoost; // mode 2: extra strength for the button rim
+uniform float uMode;  // 0 = soft light on white (not used now), 1 = holographic foil
 varying vec2 vUv;
 
 // wavelength in nanometres -> approximate RGB. Walks the hue circle the way a real spectrum does:
@@ -183,34 +174,6 @@ vec3 turn(vec3 v, vec2 a){
   v = vec3(cx*v.x - sx*v.z, v.y, sx*v.x + cx*v.z);
   return vec3(v.x, cy*v.y + sy*v.z, cy*v.z - sy*v.y);
 }
-// One bevelled edge. sd = distance to the edge in px (inside is negative), n2 = which way the edge faces.
-// The grooves run along the edge, so the colour depends on where around the frame you look,
-// and the bright spot slides along the edge as the phone turns.
-vec4 bevel(float sd, vec2 n2, vec2 p, vec3 Lp, vec3 Ep, float wIn, float gain){
-  if(sd>9.||sd<-wIn) return vec4(0.);
-  vec2 n = vec2(n2.x,-n2.y);
-  vec3 N = normalize(vec3(n*.62,.78));                // a bevel leaning outwards by about 38 degrees
-  vec3 T = vec3(-n.y,n.x,0.);                         // along the grooves
-  vec3 G = normalize(cross(N,T));                     // across the grooves
-  vec3 P = vec3(p,0.);
-  vec3 L = normalize(Lp-P), V = normalize(Ep-P);
-  float u = dot(L,G)+dot(V,G), w = dot(L,T)+dot(V,T);
-  vec3 col = vec3(0.);
-  for(int k=0;k<3;k++){
-    float uu = abs(u + (float(k)-1.)*.022);
-    for(int m=1;m<=3;m++){ col += spectrum(1650.*uu/float(m))/(float(m)*float(m)*.55+.45); }
-  }
-  col *= .333;
-  float streak = .27+.73*exp(-w*w*1.3);                 // a room is one lamp plus a lot of soft light from everywhere
-  float zero = exp(-u*u*60.)*exp(-w*w*6.);
-  float mx = max(col.r,max(col.g,col.b));
-  vec3 hue = col/max(mx,1e-3);
-  float prof = sd<=0. ? 1.-smoothstep(0.,wIn,-sd) : exp(-sd/2.4)*.42;   // sharp on the edge, a soft cast on the white
-  float al = clamp(mx*streak*gain,0.,1.)*prof;
-  float wz = clamp(zero*.85,0.,1.)*prof;
-  return vec4(hue*al+vec3(wz), clamp(al+wz,0.,1.));
-}
-
 void main(){
   vec2 px = uRect.xy + vec2(vUv.x, 1.-vUv.y)*uRect.zw;
   float s = min(uPage.x,uPage.y);
@@ -220,20 +183,6 @@ void main(){
   vec3 Lp = turn(vec3(.75,1.25,1.7),tiltA);           // the lamp
   vec3 Ep = turn(vec3(0.,0.,2.3),tiltA);              // the eye
 
-  if(uMode>1.5){
-    // the picture frame: a rounded rectangle
-    vec2 c = uFrame.xy+.5*uFrame.zw, e = px-c, qd = abs(e)-(.5*uFrame.zw-uRad);
-    float sd = length(max(qd,0.))+min(max(qd.x,qd.y),0.)-uRad;
-    vec2 n2 = (qd.x>0.||qd.y>0.) ? normalize(max(qd,0.)) : (qd.x>qd.y ? vec2(1.,0.) : vec2(0.,1.));
-    n2 *= vec2(e.x<0.?-1.:1., e.y<0.?-1.:1.);
-    vec4 o = bevel(sd,n2,p,Lp,Ep,2.6,1.9);
-    // the glass button: a circle
-    vec2 eb = px-uBtn.xy; float lb = length(eb);
-    vec4 b = bevel(lb-uBtn.z, eb/max(lb,1e-3), p,Lp,Ep,2.2,1.5*uBoost);
-    b.a = min(b.a,1.); b *= step(lb,uBtn.z+.5);       // the button rim stays on the button
-    gl_FragColor = clamp(o+b*(1.-o.a),0.,1.);
-    return;
-  }
 
   // 1. The surface. Foil is never flat: a slow bump field bends the normal a little.
   vec2 q = p*mix(1.25,2.6,uMode);
@@ -288,6 +237,67 @@ void main(){
     outc += (hash(px)-.5)*.03;                        // foil grain
   }
   gl_FragColor = vec4(clamp(outc,0.,1.),1.);
+}
+</script>
+
+<script id="gs" type="x-shader/x-fragment">
+precision highp float;
+uniform sampler2D uTex;   // the picture that is behind the button right now
+uniform vec4 uBtn;        // the button in page px (x, y, w, h)
+uniform vec4 uSlide;      // the slide box in page px
+uniform vec4 uSrc;        // the part of the photo that fills the slide box (u, v, du, dv)
+uniform vec4 uMain;       // the frame in page px (for the soft dark veil at the top of the picture)
+uniform vec2 uTilt;
+varying vec2 vUv;
+// what the page shows at one pixel, without the button
+vec3 back(vec2 px){
+  vec2 t = clamp((px-uSlide.xy)/uSlide.zw,0.,1.);
+  vec3 c = texture2D(uTex, uSrc.xy+t*uSrc.zw).rgb;
+  float gy = (px.y-uMain.y)/uMain.w;
+  float a = gy<.16 ? .16*(1.-gy/.16) : (gy>.72 ? .46*(gy-.72)/.28 : 0.);
+  return mix(c, vec3(.0235,.0667,.0157), a);
+}
+void main(){
+  vec2 q = vec2(vUv.x*2.-1., 1.-vUv.y*2.);            // -1..1 across the button, y down
+  float r = length(q), R = .5*uBtn.z;
+  if(r>1.){ gl_FragColor = vec4(0.); return; }
+  vec2 px = uBtn.xy + vec2(vUv.x,1.-vUv.y)*uBtn.zw;
+  vec2 dir = r>1e-4 ? q/r : vec2(0.);
+
+  // 1. The shape. Flat in the middle, a rounded shoulder near the rim (a squircle curve).
+  float r0 = .46;
+  float t = clamp((r-r0)/(1.-r0),0.,1.), t4 = t*t*t*t;
+  float bez = (1.-r0)*R;                               // width of the shoulder in px
+  float high = pow(1.-t4,.25);                         // height of the glass, 1 = full
+  float slope = t*t*t/pow(max(1.-t4,2e-3),.75);        // how steep the surface is here
+
+  // 2. Refraction, by Snell's law. Light going straight down meets the tilted surface,
+  //    bends by (angle in) - (angle inside the glass), and lands a little towards the centre.
+  float a1 = atan(slope*1.15);
+  float a2 = asin(sin(a1)/1.5);                        // glass: refractive index 1.5
+  float shift = min((high*1.1+.75)*bez*1.25*tan(a1-a2), R*.95);
+  vec2 sp = px - dir*shift;
+
+  // 3. Thick clear glass softens what is under it very slightly: average five nearby points.
+  float o = 1.1 + 1.4*t;
+  vec3 col = back(sp)*.4 + (back(sp+vec2(o,0.))+back(sp-vec2(o,0.))+back(sp+vec2(0.,o))+back(sp-vec2(0.,o)))*.15;
+  float lum = dot(col,vec3(.299,.587,.114));
+  col = mix(vec3(lum),col,1.14);                       // a touch more colour, as through real glass
+  col = mix(col, vec3(1.), .07+.05*t);                 // and a little lift so the icon reads on any picture
+
+  // 4. Light on the rim. One lamp; turning the phone moves it. The near side of the rim catches it,
+  //    and the far side glows a little too, because light also travels through the glass.
+  vec2 lamp = normalize(vec2(-.55,-.83)+vec2(uTilt.x,uTilt.y)*1.15);
+  float face = dot(dir,lamp);
+  float edge = smoothstep(1.-3.4/R,1.-1.3/R,r);
+  float glint = edge*(.16+.84*pow(max(face,0.),3.)+.42*pow(max(-face,0.),4.));
+  float sheen = t*t*t*.2*max(face,0.);                 // soft light spilling onto the shoulder
+  float shade = t*t*.1*max(-face,0.);                  // and a faint shadow opposite
+  col = col*(1.-shade) + vec3(sheen);
+  col = mix(col, vec3(1.), clamp(glint*.9,0.,1.));
+
+  float al = 1.-smoothstep(1.-1.6/R,1.,r);
+  gl_FragColor = vec4(clamp(col,0.,1.)*al, al);
 }
 </script>
 
@@ -372,8 +382,8 @@ function build(frames,label){
 function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});talk.classList.toggle('done',i===count-1);}
 function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:calm()?'auto':'smooth'});mark(i);}
 track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count)mark(i);},{passive:true});
-track.addEventListener('click',e=>{const r=track.getBoundingClientRect();go(cur+((e.clientX-r.left)<r.width/2?-1:1));});
-let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();},160);});
+track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;const r=track.getBoundingClientRect();go(cur+((e.clientX-r.left)<r.width/2?-1:1));});
+let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
 
 function show(next,n){
   view=next;if(n!=null)svc=n;
@@ -384,18 +394,24 @@ function show(next,n){
   $('all').hidden=!proj;
   main.classList.remove('cut');void main.offsetWidth;main.classList.add('cut');
 }
+const sheetH=()=>sheet.offsetHeight;
+// v = how many px of the sheet are on screen. The picture is cut that far up, plus the white gap.
+function reveal(v){ const mb=main.getBoundingClientRect(); main.style.setProperty('--sh',Math.max(0,v-(innerHeight-mb.bottom)+mb.left).toFixed(1)+'px'); }
 function menu(open){
+  sheet.classList.remove('dragging');main.classList.remove('live');
   sheet.classList.toggle('on',open);scrim.classList.toggle('on',open);main.classList.toggle('back',open);
-  nameBtn.setAttribute('aria-expanded',open);sheet.style.transform='';
-  if(open){sizeAll();$('shut').focus({preventScroll:true});}
+  nameBtn.setAttribute('aria-expanded',open);sheet.style.transform='';sheet.style.visibility='';
+  if(open){reveal(sheetH());$('shut').focus({preventScroll:true});}
   kick(0,open?-.7:.5);
 }
 function enquire(open){
   enq.classList.toggle('on',open);
-  if(open){sizeAll();[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(view==='project'?svc:0)));}
+  if(open){[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(view==='project'?svc:0)));}
+  if(open) requestAnimationFrame(sizeAll);
   kick(open?.5:-.4,open?-.8:.6);
 }
-nameBtn.addEventListener('click',()=>menu(true));
+let pulled=-1e9;
+nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled>450) menu(true); });
 scrim.addEventListener('click',()=>menu(false));
 $('shut').addEventListener('click',()=>menu(false));
 talk.addEventListener('click',e=>{e.stopPropagation();menu(false);enquire(true);});
@@ -407,11 +423,36 @@ sheet.addEventListener('click',e=>{
 $('enqShut').addEventListener('click',()=>enquire(false));
 $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('picks').children].forEach(x=>x.setAttribute('aria-pressed',x===b));});
 
+// pull the sheet down to close it
 let y0=null,dy=0;
 sheet.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;});
-sheet.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');sheet.style.transform='translateY('+dy+'px)';}});
-const drop=()=>{if(y0==null)return;y0=null;sheet.classList.remove('dragging');if(dy>70){menu(false);}else sheet.style.transform='';};
+sheet.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
+const drop=()=>{if(y0==null)return;y0=null;sheet.classList.remove('dragging');main.classList.remove('live');if(dy>70){menu(false);}else{sheet.style.transform='';reveal(sheetH());}};
 sheet.addEventListener('pointerup',drop);sheet.addEventListener('pointercancel',drop);sheet.addEventListener('pointerleave',drop);
+// swipe up from the name or the little line to open it. The sheet follows the finger.
+let pu=null;
+main.addEventListener('pointerdown',e=>{
+  if(sheet.classList.contains('on')||enq.classList.contains('on')||e.target.closest('.talk,.bar')) return;
+  if(e.clientY<nameBtn.getBoundingClientRect().top-26) return;
+  pu={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,h:sheetH()};
+});
+addEventListener('pointermove',e=>{
+  if(!pu||e.pointerId!==pu.id) return;
+  const mx=e.clientX-pu.x,my=e.clientY-pu.y;
+  if(!pu.drag){
+    if(my<-8&&-my>Math.abs(mx)){pu.drag=true;sheet.classList.add('dragging');sheet.style.visibility='visible';main.classList.add('back','live');}
+    else{ if(Math.abs(mx)>14) pu=null; return; }
+  }
+  const v=clamp(-my,0,pu.h);sheet.style.transform='translateY('+(pu.h-v)+'px)';reveal(v);
+});
+const pullEnd=e=>{
+  if(!pu||e.pointerId!==pu.id) return;
+  const up=pu.y-e.clientY,was=pu.drag;pu=null;
+  if(!was) return;
+  pulled=performance.now();
+  menu(e.type==='pointerup'&&up>52);
+};
+addEventListener('pointerup',pullEnd);addEventListener('pointercancel',pullEnd);
 sheet.addEventListener('click',e=>{if(dy>6){e.stopPropagation();e.preventDefault();dy=0;}},true);
 
 document.addEventListener('keydown',e=>{
@@ -454,38 +495,62 @@ addEventListener('pointermove',e=>point(e.clientX,e.clientY),{passive:true});
 addEventListener('touchmove',e=>{ const t=e.touches[0]; if(t) point(t.clientX,t.clientY); },{passive:true});
 
 /* ---------- the grating, drawn live ---------- */
-const targets=[{c:$('bgfl'),mode:0,scale:.22,on:()=>true},{c:$('shfl'),mode:0,scale:.22,on:()=>sheet.classList.contains('on')},{c:$('enfl'),mode:0,scale:.22,on:()=>enq.classList.contains('on')},{c:$('fofl'),mode:1,scale:1,on:()=>enq.classList.contains('on')}];
+const targets=[{c:$('fofl'),mode:1,scale:1,on:()=>enq.classList.contains('on')}];
 const glc=document.createElement('canvas'); glc.width=1024; glc.height=512;
-const rimc=$('rim');
-const UN=['uRect','uPage','uTilt','uTime','uMode','uFrame','uRad','uBtn','uBoost'];
-function mkGL(canvas,opts){
+const lgc=$('lg');
+function mkGL(canvas,opts,fs,names){
   const g=canvas.getContext('webgl',opts); if(!g) return null;
   const sh=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);return o;};
   const pr=g.createProgram();
   g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
-  g.attachShader(pr,sh(g.FRAGMENT_SHADER,$('fs').textContent));
+  g.attachShader(pr,sh(g.FRAGMENT_SHADER,$(fs).textContent));
   g.linkProgram(pr);
   if(!g.getProgramParameter(pr,g.LINK_STATUS)) return null;
   g.useProgram(pr);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
   g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
   const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
-  const u={};UN.forEach(n=>u[n]=g.getUniformLocation(pr,n));
+  const u={};names.forEach(n=>u[n]=g.getUniformLocation(pr,n));
   return {g,u};
 }
-const A=mkGL(glc,{antialias:false,alpha:false,preserveDrawingBuffer:true});          // soft light and foil
-const B=mkGL(rimc,{antialias:false,alpha:true,premultipliedAlpha:true});             // the edges
+const A=mkGL(glc,{antialias:false,alpha:false,preserveDrawingBuffer:true},'fs',['uRect','uPage','uTilt','uTime','uMode']);   // foil
+const B=mkGL(lgc,{antialias:false,alpha:true,premultipliedAlpha:true},'gs',['uTex','uBtn','uSlide','uSrc','uMain','uTilt']); // liquid glass
 const gl=A&&A.g,U=A&&A.u;
-let mainRad=0,boost=1;
+if(B) talk.classList.add('lg');
+// one texture per photo file, made the first time that photo sits behind the button
+const texs=new Map();
+let srcOf=new WeakMap();
+function texFor(img){
+  const k=img.currentSrc||img.src; let t=texs.get(k); if(t) return t;
+  if(!img.complete||!img.naturalWidth) return null;
+  const g=B.g; t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t);
+  try{ g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,img); }catch(e){ return null; }
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  texs.set(k,t); return t;
+}
+function drawGlass(){
+  const g=B.g,u=B.u,b=talk.getBoundingClientRect(),cx=b.left+b.width/2;
+  let sr=null,img=null;
+  for(const sl of track.children){ const r=sl.getBoundingClientRect(); if(cx>=r.left&&cx<r.right){ sr=r; img=sl.querySelector('img'); break; } }
+  if(!img) return;
+  const tex=texFor(img); if(!tex) return;
+  let src=srcOf.get(img); if(!src){ const v=visibleSource(img); if(!v) return; src=[v[0]/img.naturalWidth,v[1]/img.naturalHeight,v[2]/img.naturalWidth,v[3]/img.naturalHeight]; srcOf.set(img,src); }
+  const m=main.getBoundingClientRect();
+  g.viewport(0,0,lgc.width,lgc.height); g.bindTexture(g.TEXTURE_2D,tex); g.uniform1i(u.uTex,0);
+  g.uniform4f(u.uBtn,b.left,b.top,b.width,b.height); g.uniform4f(u.uSlide,sr.left,sr.top,sr.width,sr.height);
+  g.uniform4f(u.uSrc,src[0],src[1],src[2],src[3]); g.uniform4f(u.uMain,m.left,m.top,m.width,m.height); g.uniform2f(u.uTilt,tilt.x,tilt.y);
+  g.drawArrays(g.TRIANGLE_STRIP,0,4);
+}
 function sizeAll(){
   const dpr=Math.min(devicePixelRatio||1,2);
   for(const t of targets){
     const r=t.c.getBoundingClientRect(); if(!r.width) continue;
-    const k=t.mode?dpr:t.scale;
-    t.c.width=clamp(Math.round(r.width*k),2,1024); t.c.height=clamp(Math.round(r.height*k),2,512); t.x=t.c.getContext('2d');
+    t.c.width=clamp(Math.round(r.width*dpr),2,1024); t.c.height=clamp(Math.round(r.height*dpr),2,512); t.x=t.c.getContext('2d');
   }
-  rimc.width=Math.round(innerWidth*dpr); rimc.height=Math.round(innerHeight*dpr);
-  mainRad=parseFloat(getComputedStyle(main).borderTopLeftRadius)||0;
+  const k=Math.min(devicePixelRatio||1,3),w=Math.max(2,Math.round(talk.offsetWidth*k));
+  if(lgc.width!==w){ lgc.width=w; lgc.height=w; }
+  srcOf=new WeakMap();
 }
 let t0=performance.now();
 function frame(now){
@@ -502,17 +567,7 @@ function frame(now){
   aim.y=clamp((gyro.on?gyro.y:0)+touch.y*finger*(gyro.on?.35:1)+swing.y*(gyro.on?.4:1)+dy,-1.3,1.3);
   if(window.__tilt){ aim.x=window.__tilt[0]; aim.y=window.__tilt[1]; }
   const ease=gyro.on?.16:.085; tilt.x+=(aim.x-tilt.x)*ease; tilt.y+=(aim.y-tilt.y)*ease;
-  document.documentElement.style.setProperty('--tx',tilt.x.toFixed(3));
-  document.documentElement.style.setProperty('--ty',tilt.y.toFixed(3));
-  if(B&&!enq.classList.contains('on')){
-    const g=B.g,u=B.u,r=main.getBoundingClientRect(),b=talk.getBoundingClientRect();
-    boost+=((talk.classList.contains('done')?1.7:1)-boost)*.05;          // on the last picture the button rim wakes up
-    g.viewport(0,0,rimc.width,rimc.height);
-    g.uniform2f(u.uPage,innerWidth,innerHeight); g.uniform2f(u.uTilt,tilt.x,tilt.y); g.uniform1f(u.uTime,0); g.uniform1f(u.uMode,2);
-    g.uniform4f(u.uRect,0,0,innerWidth,innerHeight); g.uniform4f(u.uFrame,r.left,r.top,r.width,r.height);
-    g.uniform1f(u.uRad,mainRad*r.width/Math.max(1,main.offsetWidth)); g.uniform3f(u.uBtn,b.left+b.width/2,b.top+b.height/2,b.width/2); g.uniform1f(u.uBoost,boost);
-    g.drawArrays(g.TRIANGLE_STRIP,0,4);
-  }
+  if(B&&!enq.classList.contains('on')) drawGlass();
   if(!U) return;
   gl.uniform2f(U.uPage,innerWidth,innerHeight); gl.uniform2f(U.uTilt,tilt.x,tilt.y); gl.uniform1f(U.uTime,idle?t:0);
   for(const k of targets){
