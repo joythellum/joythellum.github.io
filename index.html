@@ -20,12 +20,11 @@ html.kbd button:focus-visible,html.kbd a:focus-visible{outline:calc(2*var(--u)) 
 button:focus,a:focus{outline:none}
 @media (max-aspect-ratio:11/10){:root{--f:.34;--u:calc(100vw/390)}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <script>
-(function(){var BUILD='42';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='43';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -77,6 +76,10 @@ body.idle .grab{opacity:0;transition:opacity 1.4s}
 @keyframes lift{40%{transform:translateY(calc(-7*var(--u)))}}
 @keyframes fade{from{opacity:0}}
 @keyframes cut{from{opacity:0;transform:scale(.975)}}
+/* "Reduce Motion" on the device: the page stays smooth. The slides and fades that show where things go are kept,
+   as the device itself keeps them. Only the extra moves are dropped: the zoom-in on arrival, the nudge of the name. */
+@keyframes fade2{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){main{animation-name:fade}main.cut{animation-name:fade2}.track,h1 button{animation:none}}
 </style>
 <main id="main" aria-label="joythellum" aria-roledescription="carousel">
 <div class="track" id="track">
@@ -445,7 +448,7 @@ function build(frames,label){
 }
 function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});talk.classList.toggle('done',i===count-1);
   [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}else v.pause();});}
-function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:calm()?'auto':'smooth'});mark(i);}
+function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i);}
 track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count){mark(i);nameLabel();}},{passive:true});
 track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;if(enq.classList.contains('on')){enquire(false);return;}const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=track.children[cur]&&track.children[cur].querySelector('video');
   if(v&&(count===1||(x>.33&&x<.67))){v.muted=!v.muted;return;}go(cur+(x<.5?-1:1));});
