@@ -21,7 +21,7 @@ button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </head>
 <body>
 <script>
-(function(){var BUILD='28';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='29';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -154,9 +154,10 @@ display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;o
 @media (max-aspect-ratio:11/10){
 html[data-enq=side] body{--ew:.34;--eh:1}
 html[data-enq=stack] body{--ew:1;--eh:.46}
+html[data-enq=stack] body.typing{--eh:.16}
 html[data-enq=stagger] body{--ew:.68;--eh:.45}
 html[data-enq=corner] body{--ew:.56;--eh:.3}
-html[data-enq=stack] body.typing,html[data-enq=stagger] body.typing{--eh:.2}
+html[data-enq=stagger] body.typing{--eh:.2}
 html[data-enq=corner] body.typing{--ew:.34}
 html[data-enq=corner] body.enq-on main{height:calc((100vw - var(--edge)*2)*var(--ew))}
 html[data-enq=stack] .enq{left:0;top:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--eh));padding-top:0}
@@ -164,8 +165,22 @@ html[data-enq=stagger] .enq,html[data-enq=corner] .enq{right:var(--edge);bottom:
 html[data-enq=stagger] .enq{left:26%;top:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--eh))}
 html[data-enq=corner] .enq{left:calc(var(--edge) + (100vw - var(--edge)*2)*var(--ew));top:calc(var(--edge) + (100vw - var(--edge)*2)*var(--ew))}
 html[data-enq=corner] .field input,html[data-enq=corner] .field textarea{font-size:16px}
-html[data-enq=stack] .enq-list button,html[data-enq=stagger] .enq-list button{font-size:clamp(22px,11.5cqi,36px)}
-html[data-enq=stack] .enq-list,html[data-enq=stagger] .enq-list{margin:2px 0 14px}
+html[data-enq=stagger] .enq-list button{font-size:clamp(22px,11.5cqi,36px)}
+html[data-enq=stagger] .enq-list{margin:2px 0 14px}
+/* picture on top (the chosen phone layout) */
+html[data-enq=stack] .enq-list button{font-size:clamp(22px,8.4cqi,34px)}
+html[data-enq=stack] .enq-list{margin:0 0 12px}
+html[data-enq=stack] .field{margin-bottom:10px}
+html[data-enq=stack] .field textarea{height:3.5em}
+/* the name stays on the picture; it only steps back while someone types */
+html[data-enq=stack] body.enq-on:not(.typing) h1{opacity:1}
+html[data-enq=stack] body.enq-on:not(.typing) h1 button{opacity:1;pointer-events:auto}
+html[data-enq=stack] body.enq-on:not(.typing) .grab{opacity:.75}
+/* typing: the change is instant, so the phone measures the field where it will really be when the keyboard comes up */
+body.typing main,body.typing .enq.on{transition:none}
+html[data-enq=stack] body.typing .enq-list button{font-size:22px}
+html[data-enq=stack] body.typing .enq-list{margin:0 0 6px}
+html[data-enq=stack] body.typing .enq-top{line-height:34px}
 }
 .enq-top{display:flex;justify-content:space-between;line-height:44px}
 .enq form{display:flex;flex-direction:column;width:100%;max-width:540px;margin:0}
@@ -383,8 +398,8 @@ function menu(open){
   if(open){reveal(sheetH());$('shut').focus({preventScroll:true});}
   kick(0,open?-.7:.5);
 }
-const ENQ=(new URLSearchParams(location.search).get('enq')||'stagger').toLowerCase();
-document.documentElement.dataset.enq=['stagger','stack','corner','side'].includes(ENQ)?ENQ:'stagger';
+const ENQ=(new URLSearchParams(location.search).get('enq')||'stack').toLowerCase();
+document.documentElement.dataset.enq=['stagger','stack','corner','side'].includes(ENQ)?ENQ:'stack';
 // while the frame changes shape, keep the same picture in place and the glass lens true
 function settle(){const t1=performance.now();(function hold(){track.scrollLeft=cur*track.clientWidth;srcOf=new WeakMap();if(performance.now()-t1<850)requestAnimationFrame(hold);else{paint();sizeAll();}})();}
 let cycle=0,typeT=0;
