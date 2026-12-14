@@ -478,18 +478,8 @@ function onOrient(e){
   gyro.x=clamp((g-gyro.base.g)/28,-1.25,1.25); gyro.y=clamp((b-gyro.base.b)/28,-1.25,1.25); gyro.on=true;
 }
 addEventListener('deviceorientation',onOrient);
-// iPhone only hands over the gyroscope after its own system question, and only from a tap.
-// So the first tap anywhere asks once. Other phones send it without asking. If the answer is no,
-// the light keeps running on swipes, the finger and its own slow drift.
-let asking=false;
-function askMotion(){
-  const D=window.DeviceOrientationEvent;
-  if(asking||gyro.on||!D||typeof D.requestPermission!=='function') return;
-  asking=true;
-  D.requestPermission().then(a=>{ if(a==='granted'){ removeEventListener('deviceorientation',onOrient); addEventListener('deviceorientation',onOrient); } }).catch(()=>{ asking=false; });
-}
-addEventListener('click',askMotion,true);
-addEventListener('touchend',askMotion,true);
+// The page never asks for motion access, so no popup can appear. Phones that send tilt without asking are used;
+// on iPhone the glint moves with swipes, the finger and a slow drift instead.
 const point=(x,y)=>{ touch.x=clamp(x/innerWidth*2-1,-1,1); touch.y=clamp(y/innerHeight*2-1,-1,1); touch.t=performance.now(); };
 addEventListener('pointermove',e=>point(e.clientX,e.clientY),{passive:true});
 addEventListener('touchmove',e=>{ const t=e.touches[0]; if(t) point(t.clientX,t.clientY); },{passive:true});
