@@ -9,13 +9,14 @@
 <title>joythellum · open the name</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&amp;display=swap">
 <style>
-:root{--edge:clamp(5px,.85vmin,10px);--r:clamp(16px,3vmin,34px);--wm:10.1vmin;--wb:max(16px,2.45vmin);--pad:clamp(20px,3.4vmin,40px);--sm:clamp(15px,2.1vmin,21px);--big:clamp(40px,11.5vmin,104px);--ink:#161616;--ease:cubic-bezier(.22,.72,.24,1)}
+:root{--f:.56;--edge:clamp(5px,.85vmin,10px);--r:clamp(16px,3vmin,34px);--wm:10.1vmin;--wb:max(16px,2.45vmin);--pad:clamp(20px,3.4vmin,40px);--sm:clamp(15px,2.1vmin,21px);--big:clamp(40px,11.5vmin,104px);--ink:#161616;--ease:cubic-bezier(.22,.72,.24,1)}
 html,body{margin:0;height:100%;background:#fff;overscroll-behavior:none;overflow:clip}
 body{height:100dvh;box-sizing:border-box;position:relative;color:#fff;font:660 var(--sm)/1.2 Jost,sans-serif;letter-spacing:-.012em;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
 padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) max(var(--edge),env(safe-area-inset-bottom,0px)) max(var(--edge),env(safe-area-inset-left,0px))}
 button{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:left}
 button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 canvas.fl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:inherit;pointer-events:none}
+@media (max-aspect-ratio:11/10){:root{--f:.34}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -23,8 +24,10 @@ canvas.fl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-rad
 
 
 <style>
-main{position:relative;z-index:1;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;animation:reveal 1.4s cubic-bezier(.22,.7,.25,1) backwards;touch-action:pan-x;
--webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease)}
+main{position:relative;z-index:1;width:100%;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;animation:reveal 1.4s cubic-bezier(.22,.7,.25,1) backwards;touch-action:pan-x;
+-webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease),width .65s var(--ease)}
+/* enquire open: the whole frame gets narrower and stays on the left. The work is never hidden. */
+body.enq-on main{width:calc(100%*var(--f))}
 /* services open: the picture ends just above the sheet and keeps its round corners */
 main.back{-webkit-clip-path:inset(0 0 var(--sh,0px) 0 round var(--r));clip-path:inset(0 0 var(--sh,0px) 0 round var(--r))}
 main.live{transition:none}
@@ -32,7 +35,7 @@ main.cut{animation:cut .5s var(--ease)}
 .track{position:absolute;inset:0;touch-action:pan-x;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;animation:settle 2s cubic-bezier(.22,.7,.25,1) backwards}
 .track::-webkit-scrollbar{display:none}
 .slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(6 17 4/.16),transparent 16%,transparent 72%,rgb(6 17 4/.46))}
 .g{object-position:51% 11%}
 .shoes{object-position:51% 11%;transform:scale(1.69);transform-origin:0% 6%}
@@ -57,6 +60,8 @@ main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;b
 h1{position:absolute;z-index:4;left:0;right:0;bottom:var(--wb);margin:0;text-align:center;font:660 var(--wm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .025em .12em rgb(8 22 4/.22);pointer-events:none}
 h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.12em .2em 0;animation:lift 1.3s 2.4s cubic-bezier(.3,.6,.3,1) 1}
 .grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - 9px);width:30px;height:3px;margin-left:-15px;border-radius:2px;background:#fff;opacity:.75;pointer-events:none;animation:fade .8s 2.6s backwards}
+h1,.grab,.note{transition:opacity .35s}
+@media (max-aspect-ratio:11/10){body.enq-on h1,body.enq-on h1 button,body.enq-on .grab,body.enq-on .note{opacity:0;pointer-events:none}}
 @keyframes reveal{from{opacity:0;transform:scale(.975)}}
 @keyframes settle{from{transform:scale(1.045)}}
 @keyframes lift{40%{transform:translateY(-7px)}}
@@ -80,6 +85,7 @@ background:rgb(255 255 255/.12);-webkit-backdrop-filter:blur(6px) saturate(1.5);
 box-shadow:0 5px 16px rgb(0 10 20/.22),0 1px 3px rgb(0 10 20/.18);transition:transform .3s var(--ease);animation:fade .8s 1.6s backwards}
 .talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .talk:active{transform:scale(1.08)}
+body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 .talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
 .talk svg{width:58%;height:58%;overflow:visible;filter:drop-shadow(0 1px 2px rgb(0 10 20/.35))}
 </style>
@@ -121,29 +127,41 @@ box-shadow:0 5px 16px rgb(0 10 20/.22),0 1px 3px rgb(0 10 20/.18);transition:tra
 </nav>
 
 <style>
-.enq{position:absolute;inset:0;z-index:20;background:#fff;color:var(--ink);isolation:isolate;box-sizing:border-box;padding:calc(var(--pad) + env(safe-area-inset-top,0px)) calc(var(--pad) + var(--edge)) calc(var(--pad) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;transform:translateY(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
-.enq.on{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+/* enquire: a quiet form on the white, to the right of the picture. Lowercase, no boxes. */
+.enq{position:absolute;z-index:3;top:0;bottom:0;right:0;left:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--f));box-sizing:border-box;color:var(--ink);container-type:inline-size;
+padding:calc(var(--edge) + env(safe-area-inset-top,0px)) calc(var(--pad)*.7 + env(safe-area-inset-right,0px)) calc(var(--pad) + env(safe-area-inset-bottom,0px)) calc(var(--pad)*.7);
+display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateX(26px);visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
+.enq.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .65s var(--ease) .1s,visibility 0s}
 .enq-top{display:flex;justify-content:space-between;line-height:44px}
-.enq-list{display:flex;flex-direction:column}
-.enq-list button{color:#8a8a8a;transition:color .2s}
+.enq form{display:flex;flex-direction:column;width:100%;max-width:540px;margin:0}
+.enq-list{display:flex;flex-direction:column;margin:clamp(4px,2vmin,22px) 0 clamp(16px,3.2vmin,34px)}
+.enq-list button{font-size:26px;font-size:clamp(22px,13.2cqi,66px);line-height:1.1;color:#a3a3a3;transition:color .2s}
 .enq-list [aria-pressed=true]{color:var(--ink)}
-.enq-foot{display:flex;flex-direction:column;gap:6px;font-weight:500;line-height:1.4;color:#4c4c4c}
-/* the email button is a piece of holographic foil, drawn live by the grating shader */
-.foil{position:relative;display:grid;place-items:center;width:100%;max-width:560px;height:clamp(56px,8vmin,72px);border-radius:999px;overflow:hidden;isolation:isolate;margin-bottom:12px;font-weight:660;color:var(--ink);text-align:center;background:linear-gradient(#eef2f5,#cdd5db);box-shadow:inset 0 0 0 1px rgb(0 0 0/.1),inset 0 1px 0 rgb(255 255 255/.9),0 8px 22px rgb(20 30 60/.14);transition:transform .25s var(--ease)}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:12px;font-weight:500;color:#8a8a8a;letter-spacing:.01em}
+.field input,.field textarea{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid #dcdcdc;border-radius:0;background:none;padding:5px 0 8px;margin:0;font:500 17px/1.3 Jost,sans-serif;letter-spacing:0;color:var(--ink);outline:none;resize:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+/* the send button is a piece of holographic foil, drawn live by the grating shader */
+.foil{position:relative;display:grid;place-items:center;width:100%;height:clamp(50px,7vmin,64px);border-radius:999px;overflow:hidden;isolation:isolate;margin-top:8px;font-weight:660;color:var(--ink);text-align:center;background:linear-gradient(#eef2f5,#cdd5db);box-shadow:inset 0 0 0 1px rgb(0 0 0/.1),inset 0 1px 0 rgb(255 255 255/.9),0 8px 22px rgb(20 30 60/.14);transition:transform .25s var(--ease)}
 .foil:active{transform:scale(.985)}
 .foil span{background:rgb(255 255 255/.72);padding:.25em .8em;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fine{margin:10px 0 0;font-size:11px;font-weight:500;line-height:1.35;color:#8a8a8a}
 </style>
-<section class="enq" id="enq" aria-label="Enquire">
-<div class="enq-top"><span>enquire</span><button id="enqShut">close</button></div>
-<div class="enq-list" id="picks">
-<button class="big" aria-pressed="true">color grading</button>
-<button class="big" aria-pressed="false">photography</button>
-<button class="big" aria-pressed="false">retouching</button>
+<aside class="enq" id="enq" aria-label="Enquire" aria-hidden="true">
+<div class="enq-top"><span>enquire</span><button id="enqShut" type="button">close</button></div>
+<form id="form" novalidate>
+<div class="enq-list" id="picks" role="group" aria-label="Which service">
+<button type="button" aria-pressed="true">color grading</button>
+<button type="button" aria-pressed="false">photography</button>
+<button type="button" aria-pressed="false">retouching</button>
 </div>
-<div class="enq-foot">
-<button class="foil" id="foil"><canvas class="fl" id="fofl" aria-hidden="true"></canvas><span>[placeholder: your email]</span></button>
-<span>[placeholder: instagram handle]</span><span>[placeholder: where you are based · reply time]</span></div>
-</section>
+<label class="field"><span>your name</span><input id="fName" name="name" autocomplete="name" enterkeyhint="next"></label>
+<label class="field"><span>subject</span><input id="fSubject" name="subject" enterkeyhint="next"></label>
+<label class="field"><span>what do you need?</span><textarea id="fNeed" name="message" rows="3"></textarea></label>
+<button class="foil" id="foil" type="submit"><canvas class="fl" id="fofl" aria-hidden="true"></canvas><span>send by email</span></button>
+<p class="fine">[placeholder: this opens the visitor's mail app with the message filled in. Your address is not set yet.]</p>
+</form>
+</aside>
 
 <script id="fs" type="x-shader/x-fragment">
 precision highp float;
@@ -305,12 +323,14 @@ void main(){
 const $=id=>document.getElementById(id);
 const main=$('main'),track=$('track'),bar=$('bar'),note=$('note'),sheet=$('sheet'),scrim=$('scrim'),nameBtn=$('name'),enq=$('enq'),talk=$('talk');
 const G=['grass-wide.jpg','grass-tall.jpg'],R=['reel-wide.jpg','reel-tall.jpg'];
+const V=['reel.mp4','reel-portrait.mp4'];            // the colour reel, landscape and portrait
+const CH=[0,749/24,1441/24];                         // where its three chapters start, in seconds
 const SV=[
- {name:'color grading',note:'reel still from the brief · the other frames are placeholders',frames:[[R,'','Reel still: a face and a make-up brush.'],[R,'eyes','Reel still, closer on the eyes.'],[R,'brush','Reel still, closer crop.']]},
+ {name:'color grading',note:'',frames:[[V,'','Colour reel, chapter one.',0],[V,'','Colour reel, chapter two.',1],[V,'','Colour reel, chapter three.',2]]},
  {name:'photography',note:'',frames:[[G,'g','A person falling back into windswept grass beneath a blue sky.'],[G,'shoes','Brown shoes and yellow socks lifted above the grass.'],[G,'sleeve','A hand reaching up from the tall grass.']]},
  {name:'retouching',note:'placeholder · no retouch work supplied yet',frames:[[R,'skin','Placeholder retouch detail: skin.'],[R,'eyes','Placeholder retouch detail: eyes.'],[R,'brush','Placeholder retouch detail.']]}
 ];
-const HOME=[SV[1].frames[0],SV[0].frames[0],SV[1].frames[2]];
+const HOME=[SV[1].frames[0],[V,'','The colour reel.',-1],SV[1].frames[2]];
 let view='home',svc=0,cur=0,count=3;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -318,7 +338,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- colours from the picture ---------- */
 // What part of the photo is really on screen (object-fit: cover, object-position, the crop transform).
 function visibleSource(img){
-  const W=img.offsetWidth,H=img.offsetHeight,nw=img.naturalWidth,nh=img.naturalHeight;
+  const W=img.offsetWidth,H=img.offsetHeight,nw=img.naturalWidth||img.videoWidth,nh=img.naturalHeight||img.videoHeight;
   if(!W||!nw) return null;
   const cs=getComputedStyle(img),s=Math.max(W/nw,H/nh);
   const op=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100);
@@ -354,22 +374,35 @@ function paletteOf(img,n){
 }
 function paint(){
   [...track.children].forEach((slide,i)=>{
-    const img=slide.querySelector('img'),btn=bar.children[i]; if(!img||!btn) return;
+    const img=slide.querySelector('img,video'),btn=bar.children[i]; if(!img||!btn) return;
     const run=()=>{ const cols=paletteOf(img,btn.children.length); if(cols) [...btn.children].forEach((seg,j)=>seg.style.setProperty('--c',cols[j%cols.length])); };
-    if(img.complete&&img.naturalWidth) run(); else img.addEventListener('load',run,{once:true});
+    if(img.tagName==='VIDEO'){ if(img.readyState>=2) run(); if(!img._p){ img._p=1; img.addEventListener('loadeddata',run); img.addEventListener('seeked',run); } }
+    else if(img.complete&&img.naturalWidth) run(); else img.addEventListener('load',run,{once:true});
   });
 }
 
 /* ---------- slides ---------- */
 const split=n=>n===3?[2,3,2]:Array(n).fill(2);
 function build(frames,label){
+  for(const k of [...texs.keys()]) if(k.tagName){ B&&B.g.deleteTexture(texs.get(k)); texs.delete(k); }   // old video frames
   track.innerHTML='';
-  frames.forEach(([src,cls,alt])=>{
+  const tall=matchMedia('(max-aspect-ratio:11/10)').matches;
+  frames.forEach(([src,cls,alt,ch])=>{
     const s=document.createElement('div');s.className='slide';
-    const p=document.createElement('picture');
-    const so=document.createElement('source');so.media='(max-aspect-ratio:11/10)';so.srcset=src[1];
-    const im=document.createElement('img');im.src=src[0];im.className=cls;im.alt=alt;
-    p.append(so,im);s.append(p);track.append(s);
+    if(src===V){
+      // the reel plays muted and loops. In a service each slide is one chapter of it.
+      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.poster=R[tall?1:0];v.src=V[tall?1:0];v.className=cls;v.setAttribute('aria-label',alt);
+      const a=ch<0?0:CH[ch],b=ch<0||ch===CH.length-1?1e9:CH[ch+1];
+      v.addEventListener('loadedmetadata',()=>{ if(a) v.currentTime=a; });
+      v.addEventListener('timeupdate',()=>{ if(v.currentTime>=Math.min(b,v.duration-.25)) v.currentTime=a; });
+      s.append(v);
+    }else{
+      const p=document.createElement('picture');
+      const so=document.createElement('source');so.media='(max-aspect-ratio:11/10)';so.srcset=src[1];
+      const im=document.createElement('img');im.src=src[0];im.className=cls;im.alt=alt;
+      p.append(so,im);s.append(p);
+    }
+    track.append(s);
   });
   count=frames.length;bar.innerHTML='';
   split(count).forEach((k,i)=>{
@@ -379,10 +412,12 @@ function build(frames,label){
   });
   track.scrollLeft=0;mark(0);paint();
 }
-function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});talk.classList.toggle('done',i===count-1);}
+function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});talk.classList.toggle('done',i===count-1);
+  [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}else v.pause();});}
 function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:calm()?'auto':'smooth'});mark(i);}
 track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count)mark(i);},{passive:true});
-track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;const r=track.getBoundingClientRect();go(cur+((e.clientX-r.left)<r.width/2?-1:1));});
+track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;if(enq.classList.contains('on')){enquire(false);return;}const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=track.children[cur]&&track.children[cur].querySelector('video');
+  if(v&&x>.33&&x<.67){v.muted=!v.muted;return;}go(cur+(x<.5?-1:1));});
 let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
 
 function show(next,n){
@@ -398,18 +433,33 @@ const sheetH=()=>sheet.offsetHeight;
 // v = how many px of the sheet are on screen. The picture is cut that far up, plus the white gap.
 function reveal(v){ const mb=main.getBoundingClientRect(); main.style.setProperty('--sh',Math.max(0,v-(innerHeight-mb.bottom)+mb.left).toFixed(1)+'px'); }
 function menu(open){
+  if(open) enquire(false);
   sheet.classList.remove('dragging');main.classList.remove('live');
   sheet.classList.toggle('on',open);scrim.classList.toggle('on',open);main.classList.toggle('back',open);
   nameBtn.setAttribute('aria-expanded',open);sheet.style.transform='';sheet.style.visibility='';
   if(open){reveal(sheetH());$('shut').focus({preventScroll:true});}
   kick(0,open?-.7:.5);
 }
+let cycle=0;
 function enquire(open){
-  enq.classList.toggle('on',open);
-  if(open){[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(view==='project'?svc:0)));}
-  if(open) requestAnimationFrame(sizeAll);
+  if(open===enq.classList.contains('on')) return;
+  document.body.classList.toggle('enq-on',open);enq.classList.toggle('on',open);enq.setAttribute('aria-hidden',!open);
+  if(open)[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(view==='project'?svc:0)));
+  else if(document.activeElement&&enq.contains(document.activeElement)) document.activeElement.blur();
+  // while the frame changes width, keep the same picture in place and the glass lens true
+  const t1=performance.now();(function hold(){track.scrollLeft=cur*track.clientWidth;srcOf=new WeakMap();if(performance.now()-t1<850)requestAnimationFrame(hold);else{paint();sizeAll();}})();
+  // the work keeps moving while someone writes to you
+  clearInterval(cycle);if(open&&!calm())cycle=setInterval(()=>{const v=track.children[cur]&&track.children[cur].querySelector('video');if(!v||v.paused)go(cur+1);},5200);
   kick(open?.5:-.4,open?-.8:.6);
 }
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const EMAIL='';                                    // placeholder: Llum's address goes here
+  const pick=[...$('picks').children].find(b=>b.getAttribute('aria-pressed')==='true');
+  const sub=($('fSubject').value.trim()||'enquiry')+' · '+(pick?pick.textContent:'');
+  const body=$('fNeed').value.trim()+'\n\n'+$('fName').value.trim();
+  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+});
 let pulled=-1e9;
 nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled>450) menu(true); });
 scrim.addEventListener('click',()=>menu(false));
@@ -510,22 +560,27 @@ if(B) talk.classList.add('lg');
 // one texture per photo file, made the first time that photo sits behind the button
 const texs=new Map();
 let srcOf=new WeakMap();
-function texFor(img){
-  const k=img.currentSrc||img.src; let t=texs.get(k); if(t) return t;
-  if(!img.complete||!img.naturalWidth) return null;
-  const g=B.g; t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t);
-  try{ g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,img); }catch(e){ return null; }
-  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
-  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
-  texs.set(k,t); return t;
+function texFor(el){
+  const g=B.g,vid=el.tagName==='VIDEO',k=vid?el:(el.currentSrc||el.src);
+  let t=texs.get(k);
+  if(vid? el.readyState<2 : !(el.complete&&el.naturalWidth)) return t||null;
+  if(t&&!vid) return t;
+  if(!t){
+    t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+    texs.set(k,t);
+  } else g.bindTexture(g.TEXTURE_2D,t);
+  try{ g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,el); }catch(e){ return null; }   // a video sends its current frame every time
+  return t;
 }
 function drawGlass(){
   const g=B.g,u=B.u,b=talk.getBoundingClientRect(),cx=b.left+b.width/2;
   let sr=null,img=null;
-  for(const sl of track.children){ const r=sl.getBoundingClientRect(); if(cx>=r.left&&cx<r.right){ sr=r; img=sl.querySelector('img'); break; } }
+  for(const sl of track.children){ const r=sl.getBoundingClientRect(); if(cx>=r.left&&cx<r.right){ sr=r; img=sl.querySelector('img,video'); break; } }
   if(!img) return;
   const tex=texFor(img); if(!tex) return;
-  let src=srcOf.get(img); if(!src){ const v=visibleSource(img); if(!v) return; src=[v[0]/img.naturalWidth,v[1]/img.naturalHeight,v[2]/img.naturalWidth,v[3]/img.naturalHeight]; srcOf.set(img,src); }
+  let src=srcOf.get(img); if(!src){ const v=visibleSource(img); if(!v) return; const nw=img.naturalWidth||img.videoWidth,nh=img.naturalHeight||img.videoHeight; src=[v[0]/nw,v[1]/nh,v[2]/nw,v[3]/nh]; srcOf.set(img,src); }
   const m=main.getBoundingClientRect();
   g.viewport(0,0,lgc.width,lgc.height); g.bindTexture(g.TEXTURE_2D,tex); g.uniform1i(u.uTex,0);
   g.uniform4f(u.uBtn,b.left,b.top,b.width,b.height); g.uniform4f(u.uSlide,sr.left,sr.top,sr.width,sr.height);
