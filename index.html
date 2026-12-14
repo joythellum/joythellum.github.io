@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='50';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='51';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -70,7 +70,7 @@ h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.45em 
 .cue[hidden],.cue [hidden]{display:none}
 .cue.film{transition:width .34s var(--ease);pointer-events:auto;touch-action:none;cursor:pointer}
 #handle{position:absolute;inset:0;width:100%;height:100%}
-.cue.film.open{transition:none;width:min(86%,calc(510*var(--u)))}
+.cue.film.open{transition:none;width:min(calc(100% - 104*var(--u)),calc(510*var(--u)))}   /* leaves the corner free for the full screen button */
 .grab{position:relative;display:block;width:calc(30*var(--u));height:calc(3*var(--u));border-radius:calc(2*var(--u));background:#fff;opacity:.8;transform-origin:center bottom}
 .cue small,.cue time{font:500 calc(11*var(--u))/1.1 Jost,sans-serif;letter-spacing:.015em;white-space:nowrap;opacity:.85}
 .cue small{position:absolute;top:calc(27*var(--u))}
@@ -166,6 +166,7 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <button type="button" class="sections" id="sections" aria-label="Sections" aria-controls="sheet" aria-expanded="false">
 <span class="where" id="where" aria-hidden="true"></span><i></i><i></i><i></i></button>
 <button type="button" class="leave" id="leave" aria-label="Exit fullscreen"><i></i><i></i></button>
+<button type="button" class="fsb" id="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 <a class="igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener" aria-label="joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="24" height="24" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <h1><button id="name" aria-label="joythellum, back to the start">joythellum</button></h1>
 <div class="cue" id="cue">
@@ -230,11 +231,25 @@ body.enq-on .igc{opacity:0;pointer-events:none}
 .sections[aria-expanded=true] i:nth-of-type(2){opacity:0}
 .sections[aria-expanded=true] i:last-of-type,.leave i:last-child{transform:rotate(-45deg)}
 .where{position:absolute;left:calc(10*var(--u));white-space:nowrap;font-size:calc(14*var(--u));line-height:1;transform-origin:left center;transform:translateX(calc(-2*var(--u))) scale(.18,.5);opacity:0;transition:opacity .45s ease .2s,transform .75s cubic-bezier(.65,0,.3,1);pointer-events:none}
-.sections.tuck i{transition:transform .55s cubic-bezier(.22,.7,.25,1) .42s,opacity .4s ease .42s}
-.sections.tuck i:nth-of-type(2){transition-delay:.5s}
-.sections.tuck i:last-of-type{transition-delay:.58s}
+.sections.tuck .where{animation:whereTuck .72s cubic-bezier(.55,0,.35,1) both}
+@keyframes whereTuck{0%{opacity:1;transform:none}22%{opacity:1;transform:translateX(calc(3*var(--u))) scale(1.05,.86)}48%{opacity:1;transform:translateX(calc(-1*var(--u))) scale(.82,1.12)}100%{opacity:0;transform:translateX(calc(-4*var(--u))) scale(.06,.3)}}
+.sections.tuck i{animation:linePop .55s cubic-bezier(.3,1.6,.55,1) .42s both}
+.sections.tuck i:nth-of-type(2){animation-delay:.5s}
+.sections.tuck i:last-of-type{animation-delay:.58s}
+@keyframes linePop{0%{scale:.05 1;opacity:0}100%{scale:1 1;opacity:.85}}
+/* the quick menu: drops in under the three lines, one word after the other */
+html body .sheet.quick{transform:translateY(calc(-8*var(--u)));opacity:0;visibility:hidden;transition:transform .42s cubic-bezier(.22,.7,.25,1),opacity .3s ease,visibility 0s .42s}
+html body .sheet.quick.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,.7,.25,1),opacity .3s ease,visibility 0s}
+.sheet.quick.on .big:not([hidden]){animation:qIn .5s cubic-bezier(.22,.7,.25,1) both}
+.sheet.quick.on .big:nth-of-type(3){animation-delay:.05s}.sheet.quick.on .big:nth-of-type(4){animation-delay:.1s}.sheet.quick.on .big:nth-of-type(5){animation-delay:.15s}.sheet.quick.on .big:nth-of-type(6){animation-delay:.2s}
+@keyframes qIn{0%{opacity:0;transform:translateY(calc(-6*var(--u)))}100%{opacity:1;transform:none}}
+/* full screen: a small quiet button in the bottom right corner of the work */
+.fsb{position:absolute;z-index:6;right:calc(6*var(--u));bottom:calc(5*var(--u));width:calc(40*var(--u));height:calc(40*var(--u));display:grid;place-items:center;color:#fff;opacity:.8;filter:drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 0 0/.4));transition:opacity .25s,transform .3s var(--ease)}
+.fsb svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.fsb:hover{opacity:1;transform:scale(1.1)}}
+main.back .fsb,body.enq-on .fsb,body.typing .fsb{opacity:0;pointer-events:none}
 .sections.intro .where{transform:none;opacity:1;pointer-events:auto;transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.25,1)}
-.sections.intro i{transform:scaleX(.2);opacity:0}
+.sections.intro i{scale:.2 1;opacity:0}
 @media (min-aspect-ratio:11/10){.sections{left:calc(clamp(calc(16*var(--u)),2.6vmin,calc(30*var(--u))) - calc(10*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(9*var(--u)))}.where{font-size:var(--sm)}}
 body.enq-on .sections,body.enq-on.typing .bar{visibility:hidden}
 .scrim.on{--head:calc(max(var(--edge),env(safe-area-inset-top,calc(0*var(--u)))) + max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(54*var(--u)) + clamp(calc(20*var(--u)),4.6vmin,calc(40*var(--u))));top:var(--head);height:calc(100% - var(--head))}
@@ -253,7 +268,7 @@ body{transition:padding .42s var(--ease)}
 body.full{padding:0;background:#000}
 body.full main{--r:calc(0*var(--u))}
 body.full .leave{display:grid}
-body.full main>:is(.talk,.igc,.sections,.bar,.note,h1,.cue),body.full main::after,body.full .sheet,body.full .scrim{display:none}
+body.full main>:is(.talk,.igc,.sections,.fsb,.bar,.note,h1,.cue),body.full main::after,body.full .sheet,body.full .scrim{display:none}
 .track{overscroll-behavior-x:none}   /* no rubber band at the last picture: the push opens the form instead */
 .slide.wrap{order:-1}
 @media (prefers-reduced-motion:reduce){
@@ -263,6 +278,7 @@ body.full main>:is(.talk,.igc,.sections,.bar,.note,h1,.cue),body.full main::afte
   .cue.film,.film .grab{transition:opacity .2s}
   .open .seek{transition:opacity .2s}
   .where,.sections i{transition:opacity .24s}
+  .sections.tuck .where,.sections.tuck i,.sheet.quick.on .big{animation:none}
 }
 @keyframes hintText{0%,37%,88%,100%{opacity:0}44%,82%{opacity:.8}}
 /* phones: the bar never grows into the service name or the two buttons */
@@ -577,20 +593,37 @@ seek.addEventListener('input',()=>{
 
 /* ---------- sections and fullscreen ---------- */
 const sections=$('sections'),leave=$('leave');
-let titleT,full=false,titleSeen=false;   // the first section title stays 5 s, the next ones 3.5 s
-function titleIntro(proj){
+let titleT,full=false,shownName='';
+// the service on screen shows top left for 3.5 s, then tucks into the three lines with a little bounce
+function titleIntro(force){
+  const name=(SV[view==='project'?svc:Math.min(cur,2)]||{}).name||'';
+  if(!force&&name===shownName)return;
+  shownName=name;
   clearTimeout(titleT);
-  $('where').textContent=proj?SV[svc].name:'';
-  sections.setAttribute('aria-label',proj?'Sections, '+SV[svc].name:'Sections');
-  sections.classList.toggle('intro',proj&&!full);
+  $('where').textContent=name;
+  sections.setAttribute('aria-label',name?'Sections, '+name:'Sections');
   sections.classList.remove('tuck');
-  titleT=setTimeout(()=>{ sections.classList.add('tuck'); sections.classList.remove('intro'); titleT=setTimeout(()=>sections.classList.remove('tuck'),1300); },proj?(titleSeen?3500:5000):0);
-  if(proj) titleSeen=true;
+  sections.classList.toggle('intro',!!name&&!full&&sections.getAttribute('aria-expanded')!=='true');
+  titleT=setTimeout(()=>{ if(!sections.classList.contains('intro'))return; sections.classList.add('tuck'); sections.classList.remove('intro'); titleT=setTimeout(()=>sections.classList.remove('tuck'),1400); },3500);
 }
+// with a mouse or trackpad the menu opens on hover and closes when the pointer leaves; on touch a tap opens it
+let hovT;
+const quickOpen=()=>sheet.classList.contains('quick')&&sheet.classList.contains('on');
+function hoverIn(e){ if(e.pointerType!=='mouse'||full||enq.classList.contains('on'))return; clearTimeout(hovT); if(!quickOpen())menu(true,true); }
+function hoverOut(e){ if(e.pointerType!=='mouse')return; clearTimeout(hovT); hovT=setTimeout(()=>{ if(quickOpen())menu(false); },320); }
+sections.addEventListener('pointerenter',hoverIn);sections.addEventListener('pointerleave',hoverOut);
+sheet.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&quickOpen())clearTimeout(hovT); });
+sheet.addEventListener('pointerleave',e=>{ if(quickOpen())hoverOut(e); });
+let ptrKind='';
+sections.addEventListener('pointerdown',e=>{ptrKind=e.pointerType;});
 sections.addEventListener('click',()=>{
   const open=sections.getAttribute('aria-expanded')!=='true';
+  if(!open&&!kbd&&ptrKind==='mouse')return;   // with a cursor the hover opens it and leaving closes it; a click never shuts it under the pointer
   menu(open,open);
 });
+const fsb=$('fsb');
+['pointerdown','pointerup','touchstart','touchend'].forEach(n=>fsb.addEventListener(n,e=>e.stopPropagation(),{passive:true}));
+fsb.addEventListener('click',e=>{e.stopPropagation();fullscreen(true);});
 function fullscreen(on,native=true){
   if(full===on)return;
   cancelTap();full=on;clearTimeout(endT);
@@ -694,6 +727,7 @@ function mark(i){
   talk.classList.toggle('done',i===count-1);
   [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){if(seeking===null)v.play().catch(()=>{});}else v.pause();});
   updateCue();
+  if(view==='home')titleIntro(false);   // each home slide is one service: its name shows when it changes
 }
 function go(i){
   const back=i<0&&wraps();
@@ -758,7 +792,7 @@ function show(next,n){
   note.hidden=!(proj&&SV[svc].note);note.textContent=proj?SV[svc].note:'';
   $('all').hidden=!proj;
   main.classList.remove('cut');void main.offsetWidth;main.classList.add('cut');
-  titleIntro(proj);
+  titleIntro(true);
   clearTimeout(endT);menu(pinned());      // a new view starts with the list where it belongs: shown on the home, away inside a service
 }
 const SHEET=(new URLSearchParams(location.search).get('sheet')||'type').toLowerCase();
@@ -780,11 +814,18 @@ function markHere(){
   sheet.classList.toggle('has-here',i>=0&&i<=2);
 }
 const pinned=()=>!full&&!sheet.classList.contains('quick')&&view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
+let qT;
 function menu(open,quick=false){
   cancelTap();
   if(full)open=quick=false;
-  sheet.classList.toggle('quick',quick);
-  main.classList.toggle('quick-on',quick);
+  clearTimeout(qT);
+  if(!open&&!quick&&sheet.classList.contains('quick')&&sheet.classList.contains('on')){
+    // fade the small menu out where it is, then hand the place back to the normal list
+    qT=setTimeout(()=>{ if(!sheet.classList.contains('on')){ sheet.classList.remove('quick');main.classList.remove('quick-on');listPin(); } },440);
+  }else{
+    sheet.classList.toggle('quick',quick);
+    main.classList.toggle('quick-on',quick);
+  }
   if(open&&!pinned())sections.classList.remove('intro');
   const pin=pinned(); if(pin) open=true;
   const was=sheet.classList.contains('on');
