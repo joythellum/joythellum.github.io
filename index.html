@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='46';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='47';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -143,7 +143,8 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u))));padding-bottom:var(--pad);transform:translateY(calc(100% + calc(60*var(--u))))}
 html:not([data-sheet=cut]) main.back .grab{opacity:0}
 /* on the home the services are always there. Only the words take taps; everywhere else the work underneath is still swiped and tapped. */
-body.pin .grab,body.enq-on .grab{opacity:0}
+body.pin .grab{opacity:0}
+html[data-enq=stack] body.enq-on:not(.typing) .grab{opacity:.75}
 body.pin .sheet{pointer-events:none}
 body.pin .sheet .big{pointer-events:auto}
 .sheet .big{align-self:flex-start}   /* a word is only as wide as itself, so the work beside it stays free */
@@ -446,7 +447,7 @@ function build(frames,label){
       v.addEventListener('timeupdate',drop);
       v.addEventListener('error',()=>{ if(!v.isConnected||v._gone) return; v.removeEventListener('timeupdate',drop); hold.style.opacity='';hold.alt=alt; if(!hold.isConnected) s.append(hold); v.remove(); paint(); });
       s.append(v,hold);
-      v.addEventListener('timeupdate',()=>{ if(v.currentTime>=Math.min(b,v.duration-.4)){ v.currentTime=a; reelEnd(); } });
+      v.addEventListener('timeupdate',()=>{ reelWatch(v); if(v.currentTime>=Math.min(b,v.duration-.4)){ v.currentTime=a; reelEnd(); } });
       // if it ever runs to its very end, start it again. The reel never stops on its last picture.
       v.addEventListener('ended',()=>{ v.currentTime=a; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); });
     }else{
@@ -470,7 +471,15 @@ function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-cu
 function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i);here();}
 track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count){mark(i);here();}},{passive:true});
 track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;if(enq.classList.contains('on')){enquire(false);return;}const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=track.children[cur]&&track.children[cur].querySelector('video');
-  if(v&&(count===1||(x>.33&&x<.67))){v.muted=!v.muted;return;}go(cur+(x<.5?-1:1));});
+  if(v&&(count===1||(x>.33&&x<.67))){v.muted=!v.muted;return;}
+  if(x>=.5&&cur===count-1){ask();return;}
+  go(cur+(x<.5?-1:1));});
+// a finger that keeps swiping left on the last picture: there is nothing more, so the form comes in instead of a bounce
+let ts=null;
+track.addEventListener('touchstart',e=>{ const t=e.touches[0]; ts=e.touches.length===1?{x:t.clientX,y:t.clientY,end:cur===count-1}:null; },{passive:true});
+track.addEventListener('touchend',e=>{ if(!ts) return; const t=e.changedTouches[0],mx=t.clientX-ts.x,my=t.clientY-ts.y,was=ts.end; ts=null;
+  if(was&&mx<-56*unit()&&Math.abs(mx)>Math.abs(my)*1.4&&!enq.classList.contains('on')&&cur===count-1){ pulled=performance.now(); ask(); } },{passive:true});
+track.addEventListener('touchcancel',()=>{ ts=null; },{passive:true});
 let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
 
 function show(next,n){
@@ -523,6 +532,19 @@ function endCheck(){
   clearTimeout(endT);
   if(view!=='project'||count<2||cur!==count-1) return;
   endT=setTimeout(()=>{ if(view==='project'&&cur===count-1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')&&!sheet.classList.contains('dragging')) menu(true); },900);
+}
+// open the enquire form from anywhere; and leave it for the services
+function ask(){ if(enq.classList.contains('on')) return; menu(false); enquire(true); }
+function toServices(){ enquire(false); if(view==='project') menu(true); }
+// is the last picture fully on screen? (one video counts as its own last picture)
+const atEnd=()=>cur===count-1&&track.scrollLeft>=track.scrollWidth-track.clientWidth-2;
+// color grading: after 25 seconds of the reel the form comes in by itself, once per visit
+let reelAsked=false;
+function reelWatch(v){
+  if(reelAsked||view!=='project'||count!==1||v.paused||v.currentTime<T0+25) return;
+  if(enq.classList.contains('on')){ reelAsked=true; return; }
+  if(sheet.classList.contains('on')) return;                      // wait until the list is away
+  reelAsked=true; ask();
 }
 function reelEnd(){ if(view==='project'&&count===1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')) menu(true); }
 function here(){ if(pinned()) markHere(); endCheck(); }
@@ -586,7 +608,7 @@ function home(){
 }
 function nameLabel(){}
 nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled<=450) return; home(); });   // the name always leads back to the start
-scrim.addEventListener('click',()=>menu(false));
+scrim.addEventListener('click',()=>{ if(performance.now()-pulled<450) return; menu(false); });
 $('shut').addEventListener('click',()=>home());   // the name on the list does the same: back to the start
 talk.addEventListener('click',e=>{e.stopPropagation();menu(false);enquire(true);});
 sheet.addEventListener('click',e=>{
@@ -595,6 +617,21 @@ sheet.addEventListener('click',e=>{
   if(g==='enquire')enquire(true);else if(g==='home')show('home');else show('project',+g);
 });
 $('enqShut').addEventListener('click',()=>enquire(false));
+// a tap on any empty place (beside the fields, on the white margin) also closes the form.
+// Phones send no click for a tap on empty space, so this listens to the finger itself: down and up on an empty place, without moving.
+// A tap on a field makes the form jump up under the finger; that never counts, because the finger went down on the field.
+// If someone was typing, the first tap only puts the keyboard away, so a slip of the finger does not close the form.
+const EMPTYSPOT=t=>!!(t&&t.closest&&!t.closest('main,input,textarea,select,button,a,label'));
+let tapDown=null;
+addEventListener('pointerdown',e=>{ const a=document.activeElement;
+  tapDown=enq.classList.contains('on')&&EMPTYSPOT(e.target)?{x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,typing:!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}:null; },{capture:true,passive:true});
+addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null;
+  if(!d||e.pointerId!==d.id||!enq.classList.contains('on')||performance.now()-pulled<450) return;
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10*unit()||performance.now()-d.t>700||!EMPTYSPOT(e.target)) return;   // a swipe or a long press is not a tap
+  if(d.typing){ const a=document.activeElement; if(a&&a.blur&&enq.contains(a)) a.blur(); return; }
+  enquire(false);
+},{passive:true});
+addEventListener('pointercancel',()=>{ tapDown=null; },{passive:true});
 $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const all=[...$('picks').children],i=all.indexOf(b);all.forEach(x=>x.setAttribute('aria-pressed',x===b));
   if(!(view==='project'&&svc===i)) show('project',i);   // the picture follows the choice: reel, photographs, or the close-up
 });
@@ -605,27 +642,40 @@ let sx0=0,sy0=0,swiped=-1e9;
 sheet.addEventListener('pointerdown',e=>{sx0=e.clientX;sy0=e.clientY;dy=0;y0=pinned()?null:e.clientY;});   // on the home the list does not pull down
 // on the home a sideways swipe that starts on the words still moves to the next picture
 sheet.addEventListener('pointerup',e=>{ if(!pinned()) return; const mx=e.clientX-sx0,my=e.clientY-sy0;
-  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.3){ const t=cur+(mx<0?1:-1); if(t>=0&&t<count){ swiped=performance.now(); go(t); } } });
+  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.3){ const t=cur+(mx<0?1:-1); if(t>=0&&t<count){ swiped=performance.now(); go(t); } else if(t>=count){ swiped=performance.now(); ask(); } } });
 sheet.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
 const drop=()=>{if(y0==null)return;y0=null;sheet.classList.remove('dragging');main.classList.remove('live');if(dy>70){menu(false);}else{sheet.style.transform='';reveal(sheetH());}};
 sheet.addEventListener('pointerup',drop);sheet.addEventListener('pointercancel',drop);sheet.addEventListener('pointerleave',drop);
 // the same pull works from anywhere on the work above the list, not only on the list
-scrim.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;});
+scrim.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;sx0=e.clientX;sy0=e.clientY;});
+scrim.addEventListener('pointerup',e=>{ const mx=e.clientX-sx0,my=e.clientY-sy0;
+  if(view==='project'&&cur===count-1&&mx<-56*unit()&&Math.abs(mx)>Math.abs(my)*1.4){ pulled=performance.now(); ask(); } });
 scrim.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
 scrim.addEventListener('pointerup',drop);scrim.addEventListener('pointercancel',drop);
 
 /* trackpad (two fingers) and mouse wheel.
    Up anywhere on the work opens the services. Down anywhere closes them. Sideways still moves through the pictures.
    One action per gesture: the glide that follows on a Mac never opens and closes in a row. */
-let wAcc=0,wLast=0,wDir=0,wDone=false;
+let wAcc=0,wLast=0,wDir=0,wDone=false,hAcc=0,hLast=0,hOK=false,hDone=false;
 addEventListener('wheel',e=>{
   if(e.ctrlKey) return;                                             // pinch, not a swipe
   const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dy=e.deltaY*k,dx=e.deltaX*k,now=performance.now();
-  if(Math.abs(dy)<=Math.abs(dx)||!dy) return;                       // sideways: the pictures, as before
+  if(Math.abs(dx)>Math.abs(dy)&&dx){                                // sideways: the pictures, as before
+    if(now-hLast>220){ hAcc=0; hDone=false; hOK=dx>0&&atEnd(); }     // a new push that starts on the last picture
+    hLast=now;
+    if(hOK&&!hDone&&dx>0&&!enq.classList.contains('on')){ hAcc+=dx; if(hAcc>90){ hDone=true; ask(); } }
+    return;
+  }
+  if(!dy) return;
   const dir=Math.sign(dy);
   if(now-wLast>200||dir!==wDir){ wAcc=0; wDone=false; }             // a new gesture
   wLast=now; wDir=dir;
-  if(wDone||enq.classList.contains('on')||pinned()) return;
+  if(wDone) return;
+  if(enq.classList.contains('on')){                                 // form open: two fingers up over the picture leave it for the services
+    if(dir>0&&e.target.closest&&e.target.closest('main')){ wAcc+=dy; if(wAcc>36){ wDone=true; toServices(); } }
+    return;
+  }
+  if(pinned()) return;
   const open=sheet.classList.contains('on');
   if(!open&&dir>0){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
   else if(open&&dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; menu(false); } }
@@ -633,12 +683,13 @@ addEventListener('wheel',e=>{
 // swipe up anywhere on the work to open it. The sheet follows the finger.
 let pu=null;
 main.addEventListener('pointerdown',e=>{
-  if(sheet.classList.contains('on')||enq.classList.contains('on')||e.target.closest('.talk,.bar')) return;
-  pu={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,h:sheetH()};
+  if(sheet.classList.contains('on')||e.target.closest('.talk,.bar')) return;
+  pu={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,h:sheetH(),enq:enq.classList.contains('on'),done:false};
 });
 addEventListener('pointermove',e=>{
-  if(!pu||e.pointerId!==pu.id) return;
+  if(!pu||e.pointerId!==pu.id||pu.done) return;
   const mx=e.clientX-pu.x,my=e.clientY-pu.y;
+  if(pu.enq){ if(-my>44*unit()&&-my>Math.abs(mx)*1.3){ pu.done=true; toServices(); } return; }   // form open: a swipe up on the picture closes it and shows the services
   if(!pu.drag){
     if(my<-8&&-my>Math.abs(mx)){pu.drag=true;markHere();sheet.classList.add('dragging');sheet.style.visibility='visible';main.classList.add('back','live');}
     else{ if(Math.abs(mx)>14) pu=null; return; }
@@ -647,7 +698,8 @@ addEventListener('pointermove',e=>{
 });
 const pullEnd=e=>{
   if(!pu||e.pointerId!==pu.id) return;
-  const up=pu.y-e.clientY,was=pu.drag;pu=null;
+  const up=pu.y-e.clientY,was=pu.drag,done=pu.done;pu=null;
+  if(done){ pulled=performance.now(); return; }
   if(!was) return;
   pulled=performance.now();
   menu(e.type==='pointerup'&&up>52);
