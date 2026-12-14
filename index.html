@@ -22,7 +22,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='30';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='31';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -430,11 +430,32 @@ function enquire(open){
   if(open)[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(view==='project'?svc:0)));
   else if(document.activeElement&&enq.contains(document.activeElement)) document.activeElement.blur();
   if(!open) document.body.classList.remove('typing');
+  sdBind(main,open);                                  // while enquire is open, a swipe down on the picture closes it too
   settle();
   // the work keeps moving while someone writes to you
   clearInterval(cycle);if(open&&!calm())cycle=setInterval(()=>{const v=track.children[cur]&&track.children[cur].querySelector('video');if(!v||v.paused)go(cur+1);},5200);
   kick(open?.5:-.4,open?-.8:.6);
 }
+// phones: swipe down on the form, or on the picture, closes enquire. The form follows the finger.
+let sd=null;
+function sdStart(e){ if(!enq.classList.contains('on')||!matchMedia('(max-aspect-ratio:11/10)').matches) return; const t=e.touches[0]; sd={x:t.clientX,y:t.clientY,top:enq.scrollTop,drag:false,inForm:enq.contains(e.target)}; }
+function sdMove(e){
+  if(!sd) return; const t=e.touches[0],dx=t.clientX-sd.x,dy=t.clientY-sd.y;
+  if(!sd.drag){
+    if(dy>10&&dy>Math.abs(dx)*1.2&&(!sd.inForm||sd.top<=0)){ sd.drag=true; enq.style.transition='none'; }
+    else{ if(Math.abs(dx)>14||dy<-10) sd=null; return; }
+  }
+  if(e.cancelable) e.preventDefault();
+  const d=Math.max(0,dy-10); enq.style.transform='translateY('+d+'px)'; enq.style.opacity=String(Math.max(.25,1-d/420));
+}
+function sdEnd(e){
+  if(!sd) return; const was=sd.drag,t=e.changedTouches&&e.changedTouches[0],dy=t?t.clientY-sd.y:0; sd=null;
+  if(!was) return;
+  enq.style.transition='';enq.style.transform='';enq.style.opacity='';pulled=performance.now();
+  if(e.type==='touchend'&&dy>70*unit()) enquire(false);
+}
+function sdBind(el,on){ const f=on?'addEventListener':'removeEventListener'; el[f]('touchstart',sdStart,{passive:true}); el[f]('touchmove',sdMove,{passive:false}); el[f]('touchend',sdEnd); el[f]('touchcancel',sdEnd); }
+sdBind(enq,true);
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const EMAIL='';                                    // placeholder: Llum's address goes here
