@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='43';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='44';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -64,9 +64,15 @@ main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;b
 .bar button.lit i{opacity:1;background:var(--c,#fff)}
 .note{position:absolute;z-index:4;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(44*var(--u)));left:var(--pad);right:var(--pad);text-align:center;font-size:calc(11*var(--u));font-weight:500;letter-spacing:.02em;text-shadow:0 calc(1*var(--u)) calc(4*var(--u)) rgb(0 0 0/.45)}
 h1{position:absolute;z-index:4;left:0;right:0;bottom:var(--wb);margin:0;text-align:center;font:660 var(--wm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .025em .12em rgb(8 22 4/.22);pointer-events:none}
-h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.12em .2em 0;animation:lift 1.3s 2.4s cubic-bezier(.3,.6,.3,1) 1}
+h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.12em .2em 0}
 .grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - calc(9*var(--u)));width:calc(30*var(--u));height:calc(3*var(--u));margin-left:calc(-15*var(--u));border-radius:calc(2*var(--u));background:#fff;opacity:.75;pointer-events:none;animation:fade .8s 2.6s backwards}
-h1,.grab,.note{transition:opacity .5s}
+h1,.grab,.note{transition:opacity .5s,transform .8s cubic-bezier(.3,.7,.2,1)}
+/* the hint on arrival: the name rides up, the services show the top of their first word, then both settle back */
+body.peek-up h1,body.peek-up .grab{transform:translateY(var(--pk,0px))}
+body.peek .sheet{visibility:visible;pointer-events:none;transition:transform .8s cubic-bezier(.3,.7,.2,1),clip-path .8s cubic-bezier(.3,.7,.2,1),-webkit-clip-path .8s cubic-bezier(.3,.7,.2,1)}
+body.peek .sheet .top i{opacity:0}
+/* during the hint the dark fade starts at the word, so the name above it stays pure white */
+html[data-sheet=type] body.peek .sheet{background:linear-gradient(transparent var(--pkg,0px),rgb(6 17 4/.55) calc(var(--pkg,0px) + var(--pkl,60px)*1.3))}
 /* nobody has touched anything for 5 seconds: the name fades away so the work is seen whole. Any touch brings it back. */
 body.idle h1{opacity:0;transition:opacity 1.4s}
 body.idle .grab{opacity:0;transition:opacity 1.4s}
@@ -99,10 +105,10 @@ box-shadow:0 calc(5*var(--u)) calc(16*var(--u)) rgb(0 10 20/.22),0 calc(1*var(--
 .talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .talk:active{transform:scale(1.08)}
 body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
-@media (min-aspect-ratio:11/10){.talk{width:clamp(calc(28*var(--u)),3.4vmin,calc(34*var(--u)));height:clamp(calc(28*var(--u)),3.4vmin,calc(34*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(15*var(--u)));right:clamp(calc(14*var(--u)),2.4vmin,calc(26*var(--u)))}
-.talk::after{content:"";position:absolute;inset:calc(-8*var(--u))}}
-@media (max-aspect-ratio:11/10){.talk{width:calc(20*var(--u));height:calc(20*var(--u));right:calc(18*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(16*var(--u)))}
-.talk::after{content:"";position:absolute;inset:calc(-13*var(--u))}}   /* smaller to look at, still easy to hit */
+@media (min-aspect-ratio:11/10){.talk{--s:clamp(calc(42*var(--u)),5.2vmin,calc(52*var(--u)));width:var(--s);height:var(--s);top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(31*var(--u)) - var(--s)/2);right:clamp(calc(10*var(--u)),1.5vmin,calc(15*var(--u)))}
+.talk::after{content:"";position:absolute;inset:calc(-4*var(--u))}}
+@media (max-aspect-ratio:11/10){.talk{width:calc(34*var(--u));height:calc(34*var(--u));right:calc(11*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)))}
+.talk::after{content:"";position:absolute;inset:calc(-6*var(--u))}}   /* smaller to look at, still easy to hit */
 .talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
 .talk svg{width:56%;height:56%;overflow:visible;filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgb(0 10 20/.35))}
 </style>
@@ -155,10 +161,10 @@ html .sheet.on{transform:none}
 #all[hidden]{display:none}
 .ig{display:inline-block;align-self:flex-start;margin-top:calc(14*var(--u));font-size:var(--sm);line-height:calc(30*var(--u));color:inherit;text-decoration:none;opacity:.62;-webkit-tap-highlight-color:transparent}
 .enq .ig{align-self:center;margin-top:calc(8*var(--u));color:#4c4c4c;opacity:1;font-weight:500}
-.igc{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(4*var(--u)));left:calc(10*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;font-size:var(--sm);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s,transform .25s var(--ease);animation:fade .8s 1.6s backwards}
-.igc img{display:block;width:calc(15*var(--u));height:calc(15*var(--u));filter:invert(1) drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 10 20/.4))}
+.igc{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(4*var(--u)));left:calc(6*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;font-size:var(--sm);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s,transform .25s var(--ease);animation:fade .8s 1.6s backwards}
+.igc img{display:block;width:calc(25*var(--u));height:calc(25*var(--u));filter:invert(1) drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 10 20/.4))}
 .igc:active{transform:scale(.92)}
-@media (min-aspect-ratio:11/10){.igc{top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)));left:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)))}}
+@media (min-aspect-ratio:11/10){.igc{top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)));left:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)))}.igc img{width:calc(28*var(--u));height:calc(28*var(--u))}}
 body.enq-on .igc{opacity:0;pointer-events:none}
 </style>
 <button class="scrim" id="scrim" aria-label="Back to the work"></button>
@@ -482,6 +488,7 @@ function markHere(){
   sheet.classList.toggle('has-here',i>=0&&i<=2);
 }
 function menu(open){
+  peekKill(); if(open) pkDone=true;
   if(open) markHere();
   if(open) enquire(false);
   sheet.classList.remove('dragging');main.classList.remove('live');
@@ -600,7 +607,7 @@ addEventListener('pointermove',e=>{
   if(!pu||e.pointerId!==pu.id) return;
   const mx=e.clientX-pu.x,my=e.clientY-pu.y;
   if(!pu.drag){
-    if(my<-8&&-my>Math.abs(mx)){pu.drag=true;markHere();sheet.classList.add('dragging');sheet.style.visibility='visible';main.classList.add('back','live');}
+    if(my<-8&&-my>Math.abs(mx)){pu.drag=true;peekKill();pkDone=true;markHere();sheet.classList.add('dragging');sheet.style.visibility='visible';main.classList.add('back','live');}
     else{ if(Math.abs(mx)>14) pu=null; return; }
   }
   const v=clamp(-my,0,pu.h);sheet.style.transform='translateY('+(pu.h-v)+'px)';reveal(v);
@@ -728,6 +735,45 @@ addEventListener('pointerdown',()=>{ const v=track.children[cur]&&track.children
 setInterval(()=>{ const v=track.children[cur]&&track.children[cur].querySelector('video'); if(!v||v.paused||v._gone||document.hidden) return;
   if(v.currentTime>T0+1||v.currentTime!==v._lt){ v._lt=v.currentTime; v._st=0; return; }
   v._st=(v._st||0)+1; if(v._st>=5&&(v._rl||0)<2){ v._st=0; v._rl=(v._rl||0)+1; v.load(); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },1500);
+/* a hint on arrival. 1.5 s after the page is there, the services rise just far enough to show the top of their first word,
+   the name rides up with them, and after a moment both settle back. It says: there is something down here. */
+var pkState=0,pkT=0,pkDone=false;                                  // 0 resting, 1 up, 2 going back
+function pkGeom(){
+  const first=[...sheet.querySelectorAll('.big')].find(b=>!b.hidden); if(!first) return null;
+  const B=main.getBoundingClientRect().bottom,sb=document.body.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(sheet).bottom)||0);
+  const H=sheet.offsetHeight,u=unit(),show=first.offsetHeight*.62;   // how much of the first word shows
+  const T=(B-show)-(sb-H+first.offsetTop),Th=H+60*u,g=document.querySelector('.grab').getBoundingClientRect().bottom;
+  sheet.style.setProperty('--pkg',first.offsetTop+'px'); sheet.style.setProperty('--pkl',first.offsetHeight+'px');
+  return {T,Th,cT:sb+T-B,cTh:sb+Th-B,L:Math.max(14*u,g+12*u-(B-show))};
+}
+// the list is cut off at the bottom edge of the picture, so nothing shows on the white margin below it
+const pkClip=v=>{ const c='inset(0 0 '+Math.max(0,v).toFixed(1)+'px 0 round 0 0 var(--r) var(--r))'; sheet.style.webkitClipPath=c; sheet.style.clipPath=c; };
+function peek(){
+  if(pkDone||pkState||CUT||document.hidden||!atStart()) return;
+  const q=pkGeom(); if(!q) return;
+  pkDone=true; pkState=1; markHere(); awake();
+  sheet.style.transition='none'; sheet.style.transform='translateY('+q.Th.toFixed(1)+'px)'; pkClip(q.cTh);
+  document.body.classList.add('peek'); void sheet.offsetWidth; sheet.style.transition='';
+  document.body.style.setProperty('--pk',(-q.L).toFixed(1)+'px');
+  sheet.style.transform='translateY('+q.T.toFixed(1)+'px)'; pkClip(q.cT); document.body.classList.add('peek-up');
+  pkT=setTimeout(peekBack,800+1100);                                // up in 0.8 s, stays 1.1 s
+}
+function peekBack(){
+  if(pkState!==1) return; pkState=2; clearTimeout(pkT);
+  const q=pkGeom(); document.body.classList.remove('peek-up');
+  if(q){ sheet.style.transform='translateY('+q.Th.toFixed(1)+'px)'; pkClip(q.cTh); }
+  pkT=setTimeout(peekKill,850);
+}
+function peekKill(){
+  clearTimeout(pkT); if(!pkState) return; pkState=0;
+  document.body.classList.remove('peek','peek-up');
+  if(!sheet.classList.contains('dragging')) sheet.style.transform='';
+  sheet.style.transition=''; sheet.style.webkitClipPath=''; sheet.style.clipPath='';
+}
+const pkArm=()=>setTimeout(peek,1500);
+if(document.readyState==='complete') pkArm(); else addEventListener('load',pkArm);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!pkDone&&!pkState) pkArm(); });
+['pointerdown','touchstart','wheel','keydown'].forEach(n=>addEventListener(n,peekBack,{capture:true,passive:true}));   // any touch: it steps back at once
 matchMedia('(max-aspect-ratio:11/10)').addEventListener('change',()=>{ const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; show(view,svc); });
 addEventListener('load',awake);                                   // the 5 seconds start once the page is really there
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) awake(); });
