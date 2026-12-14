@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
+<link rel="preload" as="image" href="reel-start-tall.jpg" media="(max-aspect-ratio:11/10)" fetchpriority="high">
+<link rel="preload" as="image" href="reel-start-wide.jpg" media="(min-aspect-ratio:11/10)" fetchpriority="high">
 <title>joythellum · open the name</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&amp;display=swap">
 <style>
@@ -23,7 +25,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='36';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='37';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -40,6 +42,7 @@ main.cut{animation:cut .5s var(--ease)}
 .track::-webkit-scrollbar{display:none}
 .slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slide img.hold{z-index:1;transition:opacity .28s linear}
 main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(6 17 4/.16),transparent 16%,transparent 72%,rgb(6 17 4/.46))}
 .g{object-position:51% 11%}
 .shoes{object-position:51% 11%;transform:scale(1.69);transform-origin:0% 6%}
@@ -77,9 +80,9 @@ body.idle .grab{opacity:0;transition:opacity 1.4s}
 </style>
 <main id="main" aria-label="joythellum" aria-roledescription="carousel">
 <div class="track" id="track">
-<div class="slide"><picture><source media="(max-aspect-ratio:11/10)" srcset="grass-tall.jpg"><img src="grass-wide.jpg" class="g" alt="A person falling back into windswept grass beneath a blue sky."></picture></div>
-<div class="slide"><picture><source media="(max-aspect-ratio:11/10)" srcset="reel-tall.jpg"><img src="reel-wide.jpg" alt="Reel still: a face and a make-up brush on a warm brown ground."></picture></div>
-<div class="slide"><picture><source media="(max-aspect-ratio:11/10)" srcset="grass-tall.jpg"><img src="grass-wide.jpg" class="sleeve" alt="A hand reaching up from the tall grass."></picture></div>
+<div class="slide"><picture><source media="(max-aspect-ratio:11/10)" srcset="reel-start-tall.jpg"><img src="reel-start-wide.jpg" fetchpriority="high" alt="The colour reel: an athlete seen from below against a teal sky."></picture></div>
+<div class="slide"><picture><source media="(max-aspect-ratio:11/10)" srcset="grass-tall.jpg"><img src="grass-wide.jpg" class="g" fetchpriority="low" decoding="async" alt="A person falling back into windswept grass beneath a blue sky."></picture></div>
+<div class="slide"><picture><source media="(max-aspect-ratio:11/10)" srcset="grass-tall.jpg"><img src="grass-wide.jpg" class="sleeve" fetchpriority="low" decoding="async" alt="A hand reaching up from the tall grass."></picture></div>
 </div>
 <div class="bar" id="bar" role="group" aria-label="Choose a slide"></div>
 <div class="note" id="note" hidden></div>
@@ -102,9 +105,7 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <canvas id="lg" aria-hidden="true"></canvas>
 <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="2.75" y="5.5" width="22.5" height="17" rx="4.25"/>
-<path d="M3.55 8.15 14 15.6 24.45 8.15M14 15.6v1.6c0 2.55-3 3.25-4.1 1.4"/>
-<circle cx="14" cy="10.65" r="1.32" stroke="none" fill="#fff"/>
-</svg>
+<path d="M3.55 8.15 14 15.6 24.45 8.15"/></svg>
 </button>
 
 <a class="igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener" aria-label="joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="24" height="24" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
@@ -302,15 +303,44 @@ void main(){
 <script>
 const $=id=>document.getElementById(id);
 const main=$('main'),track=$('track'),bar=$('bar'),note=$('note'),sheet=$('sheet'),scrim=$('scrim'),nameBtn=$('name'),enq=$('enq'),talk=$('talk');
-const G=['grass-wide.jpg','grass-tall.jpg'],R=['reel-wide.jpg','reel-tall.jpg'];
+const G=['grass-wide.jpg','grass-tall.jpg'],R=['reel-start-wide.jpg','reel-start-tall.jpg'];   // R: the reel's first real picture
 const V=['reel.mp4','reel-portrait.mp4'];            // the colour reel, landscape and portrait
+const T0=4/24;                                       // the file opens on four black frames. The reel starts after them.
 const CH=[0,749/24,1441/24];                         // where its three chapters start, in seconds
+const one=f=>[f,f],GR=[[G,'g','A person falling back into windswept grass beneath a blue sky.'],[G,'sleeve','A hand reaching up from the tall grass.']];
+// a frame: [files (wide, tall), crop class, words, reel chapter, where the crop holds on]
 const SV=[
  {name:'color grading',note:'',frames:[[V,'','The colour reel.',-1]]},
- {name:'photography',note:'',frames:[[G,'g','A person falling back into windswept grass beneath a blue sky.'],[G,'shoes','Brown shoes and yellow socks lifted above the grass.'],[G,'sleeve','A hand reaching up from the tall grass.']]},
- {name:'retouching',note:'placeholder · no retouch work supplied yet',frames:[[G,'zface','Placeholder retouch detail: the face, close.'],[G,'zlace','Placeholder retouch detail: laces and leather, close.'],[G,'zhand','Placeholder retouch detail: the hand, close.']]}
+ {name:'photography',note:'',
+  // phones: one portrait picture at a time
+  frames:[[one('ph-1.jpg'),'','A woman in sunglasses and a tennis tee on blue, two tennis balls flying past the lens.',0,'45% 15%'],
+   [one('ph-2.jpg'),'','She stretches her arms overhead on a blue tennis court.',0,'50% 5%'],
+   [one('ph-3.jpg'),'','She lies across the white court lines with tennis balls around her.',0,'70% 10%'],
+   [one('ph-4.jpg'),'','A pink tee, a silk headscarf and a straw bag on red.',0,'50% 8%'],
+   [one('ph-5.jpg'),'','A wide straw hat and a black tee with a lemon on red.',0,'50% 8%'],
+   [one('ph-6.jpg'),'','A woman in red walks a curly dog across a brown ground.',0,'40% 30%'],
+   [one('ph-7.jpg'),'','She stands with her arms over her head, boxing gloves at her feet, on red.',0,'50% 5%'],
+   [one('ph-8.jpg'),'','She sits low in a wide red room, the gloves beside her.',0,'58% 70%'],
+   GR[0]],
+  // wide screens: two portraits side by side, so nothing is blown up
+  wide:[[one('phw-1.jpg'),'','Two pictures on blue: a tennis tee close, and a full stretch on the court.',0,'50% 12%'],
+   [one('phw-2.jpg'),'','Two pictures on blue: tennis balls flying past the lens, and lying across the court lines.',0,'50% 30%'],
+   [one('phw-3.jpg'),'','Two pictures on red: a pink tee with a headscarf, and a wide straw hat.',0,'50% 8%'],
+   [one('phw-4.jpg'),'','Two pictures on brown: holding a curly dog, and walking it.',0,'50% 40%'],
+   [one('phw-5.jpg'),'','She leans back on a red floor in brown sportswear, boxing gloves beside her.',0,'50% 40%'],
+   [one('phw-6.jpg'),'','Two pictures on red: standing with arms raised, and a glove thrown at the lens.',0,'50% 15%'],
+   GR[0]]},
+ {name:'retouching',note:'',frames:[
+   [['rew-1.jpg','re-1.jpg'],'','Close: face, shoulder and skin on red.',0,'50% 20%'],
+   [['rew-2.jpg','re-2.jpg'],'','Close: a face behind a raised boxing glove.',0,'50% 20%'],
+   [['rew-3.jpg','re-3.jpg'],'','Close: wet hair and a face behind a red racket.',0,'50% 20%'],
+   [['rew-4.jpg','re-4.jpg'],'','Close: blonde hair beside a curly dog.',0,'50% 15%'],
+   [['rew-5.jpg','re-5.jpg'],'','Close: a face under a leather glove.',0,'50% 20%'],
+   [['rew-6.jpg','re-6.jpg'],'','Close: a back, a waistband and worn leather gloves.',0,'50% 30%']]}
 ];
-const HOME=[SV[1].frames[0],[V,'','The colour reel.',-1],SV[1].frames[2]];
+const wideNow=()=>!matchMedia('(max-aspect-ratio:11/10)').matches;
+const framesOf=s=>(wideNow()&&s.wide)||s.frames;
+const HOME=[[V,'','The colour reel.',-1],GR[0],GR[1]];   // the reel is the first thing anyone sees
 let view='home',svc=0,cur=0,count=3;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -369,19 +399,27 @@ function build(frames,label){
   for(const k of [...texs.keys()]) if(k.tagName){ B&&B.g.deleteTexture(texs.get(k)); texs.delete(k); }   // old video frames
   track.innerHTML='';
   const tall=matchMedia('(max-aspect-ratio:11/10)').matches;
-  frames.forEach(([src,cls,alt,ch])=>{
+  frames.forEach(([src,cls,alt,ch,pos],fi)=>{
     const s=document.createElement('div');s.className='slide';
     if(src===V){
       // the reel plays muted and loops. In a service each slide is one chapter of it.
-      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.poster=R[tall?1:0];v.src=V[tall?1:0];v.className=cls;v.setAttribute('aria-label',alt);
-      const a=ch<0?0:CH[ch],b=ch<0||ch===CH.length-1?1e9:CH[ch+1];
-      v.addEventListener('loadedmetadata',()=>{ if(a) v.currentTime=a; });
-      v.addEventListener('timeupdate',()=>{ if(v.currentTime>=Math.min(b,v.duration-.25)) v.currentTime=a; });
-      s.append(v);
+      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload=fi?'metadata':'auto';v.poster=R[tall?1:0];v.src=V[tall?1:0]+'#t='+T0.toFixed(3);v.className=cls;v.setAttribute('aria-label',alt);
+      const a=ch<=0?T0:CH[ch],b=ch<0||ch===CH.length-1?1e9:CH[ch+1];
+      v.addEventListener('loadedmetadata',()=>{ if(v.currentTime<a-.02) v.currentTime=a; });
+      // if the film cannot load, its first picture stays in place. Never an empty frame.
+      const hold=new Image();hold.className='hold';hold.alt='';hold.src=R[tall?1:0];
+      // the first picture of the film lies on top until the film itself is really moving, so there is never a black blink
+      const drop=()=>{ if(v.currentTime>a+.03&&v.readyState>=2&&!v.seeking){ v.removeEventListener('timeupdate',drop); hold.style.opacity=0; setTimeout(()=>hold.remove(),320); } };
+      v.addEventListener('timeupdate',drop);
+      v.addEventListener('error',()=>{ if(!v.isConnected) return; v.removeEventListener('timeupdate',drop); hold.style.opacity='';hold.alt=alt; if(!hold.isConnected) s.append(hold); v.remove(); paint(); });
+      s.append(v,hold);
+      v.addEventListener('timeupdate',()=>{ if(v.currentTime>=Math.min(b,v.duration-.4)) v.currentTime=a; });
+      // if it ever runs to its very end, start it again. The reel never stops on its last picture.
+      v.addEventListener('ended',()=>{ v.currentTime=a; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); });
     }else{
       const p=document.createElement('picture');
       const so=document.createElement('source');so.media='(max-aspect-ratio:11/10)';so.srcset=src[1];
-      const im=document.createElement('img');im.src=src[0];im.className=cls;im.alt=alt;
+      const im=document.createElement('img');im.decoding='async';if(fi)im.fetchPriority='low';if(pos)im.style.objectPosition=pos;im.src=src[0];im.className=cls;im.alt=alt;
       p.append(so,im);s.append(p);
     }
     track.append(s);
@@ -405,7 +443,7 @@ let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWi
 function show(next,n){
   view=next;if(n!=null)svc=n;
   const proj=view==='project';
-  build(proj?SV[svc].frames:HOME,proj?'Frame':'Slide');
+  build(proj?framesOf(SV[svc]):HOME,proj?'Frame':'Slide');
   bar.setAttribute('aria-label',proj?SV[svc].name+' frames':'Choose a slide');
   note.hidden=!(proj&&SV[svc].note);note.textContent=proj?SV[svc].note:'';
   $('all').hidden=!proj;
@@ -634,6 +672,8 @@ function awake(){ document.body.classList.remove('idle'); clearTimeout(idleT); i
 ['pointerdown','pointermove','touchstart','keydown','wheel'].forEach(n=>addEventListener(n,awake,{passive:true}));
 track.addEventListener('scroll',()=>{ if(!enq.classList.contains('on')) awake(); },{passive:true});
 awake();
+addEventListener('pointerdown',()=>{ const v=track.children[cur]&&track.children[cur].querySelector('video'); if(v&&v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },{passive:true});
+matchMedia('(max-aspect-ratio:11/10)').addEventListener('change',()=>{ const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; show(view,svc); });
 addEventListener('load',awake);                                   // the 5 seconds start once the page is really there
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) awake(); });
 build(HOME,'Slide');
