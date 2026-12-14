@@ -25,7 +25,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='40';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='41';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -96,8 +96,10 @@ box-shadow:0 calc(5*var(--u)) calc(16*var(--u)) rgb(0 10 20/.22),0 calc(1*var(--
 .talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .talk:active{transform:scale(1.08)}
 body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
-@media (max-aspect-ratio:11/10){.talk{width:calc(28*var(--u));height:calc(28*var(--u));right:calc(14*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(12*var(--u)))}
-.talk::after{content:"";position:absolute;inset:calc(-9*var(--u))}}   /* smaller to look at, still easy to hit */
+@media (min-aspect-ratio:11/10){.talk{width:clamp(calc(28*var(--u)),3.4vmin,calc(34*var(--u)));height:clamp(calc(28*var(--u)),3.4vmin,calc(34*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(15*var(--u)));right:clamp(calc(14*var(--u)),2.4vmin,calc(26*var(--u)))}
+.talk::after{content:"";position:absolute;inset:calc(-8*var(--u))}}
+@media (max-aspect-ratio:11/10){.talk{width:calc(20*var(--u));height:calc(20*var(--u));right:calc(18*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(16*var(--u)))}
+.talk::after{content:"";position:absolute;inset:calc(-13*var(--u))}}   /* smaller to look at, still easy to hit */
 .talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
 .talk svg{width:56%;height:56%;overflow:visible;filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgb(0 10 20/.35))}
 </style>
@@ -560,7 +562,7 @@ scrim.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clie
 scrim.addEventListener('pointerup',drop);scrim.addEventListener('pointercancel',drop);
 
 /* trackpad (two fingers) and mouse wheel.
-   Up over the name opens the services. Down anywhere closes them. Sideways still moves through the pictures.
+   Up anywhere on the work opens the services. Down anywhere closes them. Sideways still moves through the pictures.
    One action per gesture: the glide that follows on a Mac never opens and closes in a row. */
 let wAcc=0,wLast=0,wDir=0,wDone=false;
 addEventListener('wheel',e=>{
@@ -572,14 +574,13 @@ addEventListener('wheel',e=>{
   wLast=now; wDir=dir;
   if(wDone||enq.classList.contains('on')) return;
   const open=sheet.classList.contains('on');
-  if(!open&&dir>0&&e.clientY>=nameBtn.getBoundingClientRect().top-26*unit()){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
+  if(!open&&dir>0){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
   else if(open&&dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; menu(false); } }
 },{passive:true});
-// swipe up from the name or the little line to open it. The sheet follows the finger.
+// swipe up anywhere on the work to open it. The sheet follows the finger.
 let pu=null;
 main.addEventListener('pointerdown',e=>{
   if(sheet.classList.contains('on')||enq.classList.contains('on')||e.target.closest('.talk,.bar')) return;
-  if(e.clientY<nameBtn.getBoundingClientRect().top-26) return;
   pu={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,h:sheetH()};
 });
 addEventListener('pointermove',e=>{
