@@ -25,7 +25,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='37';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='38';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -313,23 +313,23 @@ const SV=[
  {name:'color grading',note:'',frames:[[V,'','The colour reel.',-1]]},
  {name:'photography',note:'',
   // phones: one portrait picture at a time
-  frames:[[one('ph-1.jpg'),'','A woman in sunglasses and a tennis tee on blue, two tennis balls flying past the lens.',0,'45% 15%'],
+  frames:[GR[0],
+   [one('ph-1.jpg'),'','A woman in sunglasses and a tennis tee on blue, two tennis balls flying past the lens.',0,'45% 15%'],
    [one('ph-2.jpg'),'','She stretches her arms overhead on a blue tennis court.',0,'50% 5%'],
    [one('ph-3.jpg'),'','She lies across the white court lines with tennis balls around her.',0,'70% 10%'],
    [one('ph-4.jpg'),'','A pink tee, a silk headscarf and a straw bag on red.',0,'50% 8%'],
    [one('ph-5.jpg'),'','A wide straw hat and a black tee with a lemon on red.',0,'50% 8%'],
    [one('ph-6.jpg'),'','A woman in red walks a curly dog across a brown ground.',0,'40% 30%'],
    [one('ph-7.jpg'),'','She stands with her arms over her head, boxing gloves at her feet, on red.',0,'50% 5%'],
-   [one('ph-8.jpg'),'','She sits low in a wide red room, the gloves beside her.',0,'58% 70%'],
-   GR[0]],
+   [one('ph-8.jpg'),'','She sits low in a wide red room, the gloves beside her.',0,'58% 70%']],
   // wide screens: two portraits side by side, so nothing is blown up
-  wide:[[one('phw-1.jpg'),'','Two pictures on blue: a tennis tee close, and a full stretch on the court.',0,'50% 12%'],
+  wide:[GR[0],
+   [one('phw-1.jpg'),'','Two pictures on blue: a tennis tee close, and a full stretch on the court.',0,'50% 12%'],
    [one('phw-2.jpg'),'','Two pictures on blue: tennis balls flying past the lens, and lying across the court lines.',0,'50% 30%'],
    [one('phw-3.jpg'),'','Two pictures on red: a pink tee with a headscarf, and a wide straw hat.',0,'50% 8%'],
    [one('phw-4.jpg'),'','Two pictures on brown: holding a curly dog, and walking it.',0,'50% 40%'],
    [one('phw-5.jpg'),'','She leans back on a red floor in brown sportswear, boxing gloves beside her.',0,'50% 40%'],
-   [one('phw-6.jpg'),'','Two pictures on red: standing with arms raised, and a glove thrown at the lens.',0,'50% 15%'],
-   GR[0]]},
+   [one('phw-6.jpg'),'','Two pictures on red: standing with arms raised, and a glove thrown at the lens.',0,'50% 15%']]},
  {name:'retouching',note:'',frames:[
    [['rew-1.jpg','re-1.jpg'],'','Close: face, shoulder and skin on red.',0,'50% 20%'],
    [['rew-2.jpg','re-2.jpg'],'','Close: a face behind a raised boxing glove.',0,'50% 20%'],
