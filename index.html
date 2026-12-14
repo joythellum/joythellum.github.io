@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='59';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='60';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -956,7 +956,7 @@ let listAway=false;   // the visitor pulled the titles down on the home to see o
 const pinned=()=>!full&&!listAway&&!sheet.classList.contains('quick')&&view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
 let qT,peekT,peeking=false;
 function peekTitles(){
-  clearTimeout(peekT); if(full) return;
+  clearTimeout(peekT); if(full||enq.classList.contains('on')) return;   // with the form open the titles never show: picking a service in the form only changes the work
   if(view==='project'){ peeking=true; menu(true); peeking=false; }
   peekT=setTimeout(()=>{
     if(full||enq.classList.contains('on')||sheet.classList.contains('dragging')||sheet.classList.contains('quick')) return;
