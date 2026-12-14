@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='51';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='52';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -166,6 +166,7 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <button type="button" class="sections" id="sections" aria-label="Sections" aria-controls="sheet" aria-expanded="false">
 <span class="where" id="where" aria-hidden="true"></span><i></i><i></i><i></i></button>
 <button type="button" class="leave" id="leave" aria-label="Exit fullscreen"><i></i><i></i></button>
+<button type="button" class="snd off" id="snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wav" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M15.5 8.5l6 7"/></svg></button>
 <button type="button" class="fsb" id="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 <a class="igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener" aria-label="joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="24" height="24" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <h1><button id="name" aria-label="joythellum, back to the start">joythellum</button></h1>
@@ -248,6 +249,29 @@ html body .sheet.quick.on{transform:none;opacity:1;visibility:visible;transition
 .fsb svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.fsb:hover{opacity:1;transform:scale(1.1)}}
 main.back .fsb,body.enq-on .fsb,body.typing .fsb{opacity:0;pointer-events:none}
+/* full screen: the work at its own shape (no crop), on black; turning the phone fades it across */
+body.full .slide{background:#000}
+body.full .slide img,body.full .slide video{object-fit:contain;transition:opacity .38s ease}
+main.turn .slide img,main.turn .slide video{opacity:0;transition:none}
+.snd{display:none;position:absolute;z-index:7;right:max(calc(10*var(--u)),env(safe-area-inset-right,calc(0*var(--u))));bottom:max(calc(10*var(--u)),env(safe-area-inset-bottom,calc(0*var(--u))));width:calc(44*var(--u));height:calc(44*var(--u));place-items:center;color:#fff;opacity:.85;filter:drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 0 0/.45))}
+body.full.vid .snd{display:grid}
+.snd svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd .spk{fill:currentColor}
+.snd .mute{display:none}.snd.off .mute{display:inline}.snd.off .wav{display:none}
+.tapnote{position:absolute;z-index:7;left:50%;top:50%;width:calc(64*var(--u));height:calc(64*var(--u));margin:calc(-32*var(--u)) 0 0 calc(-32*var(--u));border-radius:50%;background:rgb(0 0 0/.35);display:grid;place-items:center;opacity:0;pointer-events:none;transform:scale(.9)}
+.tapnote svg{width:calc(26*var(--u));height:calc(26*var(--u));fill:#fff}
+.tapnote.go{animation:tapnote .7s ease-out}
+@keyframes tapnote{0%{opacity:0;transform:scale(.85)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+/* the mail button is only the envelope now: no circle, a little bigger */
+.talk,.talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.talk canvas{display:none}
+.talk svg{width:80%;height:80%}
+/* a small quiet chevron above the titles on the home: pull them down (or tap it) to see only the work */
+.away{display:none;align-self:flex-start;width:calc(34*var(--u));height:calc(26*var(--u));margin:0 0 calc(-2*var(--u)) calc(-8*var(--u));place-items:center;color:#fff;opacity:.7;pointer-events:auto}
+body.pin .away{display:grid}
+.away svg{width:calc(18*var(--u));height:calc(18*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:awayNudge 7s ease-in-out 2.5s infinite}
+@keyframes awayNudge{0%,14%,100%{transform:none}5%{transform:translateY(calc(4*var(--u)))}9%{transform:translateY(calc(1*var(--u)))}11.5%{transform:translateY(calc(3*var(--u)))}}
+@media (hover:hover){.away:hover{opacity:1}}
 .sections.intro .where{transform:none;opacity:1;pointer-events:auto;transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.25,1)}
 .sections.intro i{scale:.2 1;opacity:0}
 @media (min-aspect-ratio:11/10){.sections{left:calc(clamp(calc(16*var(--u)),2.6vmin,calc(30*var(--u))) - calc(10*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(9*var(--u)))}.where{font-size:var(--sm)}}
@@ -278,7 +302,7 @@ body.full main>:is(.talk,.igc,.sections,.fsb,.bar,.note,h1,.cue),body.full main:
   .cue.film,.film .grab{transition:opacity .2s}
   .open .seek{transition:opacity .2s}
   .where,.sections i{transition:opacity .24s}
-  .sections.tuck .where,.sections.tuck i,.sheet.quick.on .big{animation:none}
+  .sections.tuck .where,.sections.tuck i,.sheet.quick.on .big,.away svg,.tapnote.go{animation:none}
 }
 @keyframes hintText{0%,37%,88%,100%{opacity:0}44%,82%{opacity:.8}}
 /* phones: the bar never grows into the service name or the two buttons */
@@ -287,6 +311,7 @@ body.full main>:is(.talk,.igc,.sections,.fsb,.bar,.note,h1,.cue),body.full main:
 <button class="scrim" id="scrim" aria-label="Back to the work"></button>
 <nav class="sheet" id="sheet" aria-label="Services">
 <button class="top" id="shut" aria-label="joythellum, back to the start"><i></i><span>joythellum</span></button>
+<button type="button" class="away" id="away" aria-label="Hide the titles and see only the work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
 <button class="big" id="all" data-go="home" hidden>all work</button>
 <button class="big" data-go="0">color grading</button>
 <button class="big" data-go="1">photography</button>
@@ -536,13 +561,13 @@ function clock(v){
   seek.setAttribute('aria-valuetext',stamp(t)+' of '+stamp(v.duration));
 }
 function foldLater(){
-  clearTimeout(foldT);return;   // the timeline stays open on every video (Llum, 10:41)
+  clearTimeout(foldT);   // the timeline shows for 5 s, then gives the space back to the work (Llum, 11:46)
   if(videoHere()&&!hovering&&seeking===null)foldT=setTimeout(()=>{
     if(!videoHere()||hovering||seeking!==null||(kbd&&document.activeElement===seek))return;
     if(document.activeElement===seek)seek.blur();
     cue.classList.remove('open');
     handle.hidden=false;
-  },3200);
+  },5000);
 }
 function unfold(){
   if(!videoHere()||full)return;
@@ -622,14 +647,39 @@ sections.addEventListener('click',()=>{
   menu(open,open);
 });
 const fsb=$('fsb');
+main.addEventListener('pointerdown',()=>{ if(videoHere()&&!full) unfold(); });
+main.addEventListener('touchstart',()=>{ if(videoHere()&&!full) unfold(); },{passive:true});
+main.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!videoHere()||full||cue.classList.contains('open'))return; const r=main.getBoundingClientRect(); if(e.clientY>r.bottom-r.height*.28) unfold(); });
 ['pointerdown','pointerup','touchstart','touchend'].forEach(n=>fsb.addEventListener(n,e=>e.stopPropagation(),{passive:true}));
 fsb.addEventListener('click',e=>{e.stopPropagation();fullscreen(true);});
+const snd=$('snd'),tallNow=()=>matchMedia('(max-aspect-ratio:11/10)').matches;
+let builtTall=null;
+function sndSync(){ const v=videoHere(); document.body.classList.toggle('vid',!!v); snd.classList.toggle('off',!v||v.muted); snd.setAttribute('aria-label',v&&!v.muted?'Mute':'Turn sound on'); }
+['pointerdown','pointerup','touchstart','touchend'].forEach(n=>snd.addEventListener(n,e=>e.stopPropagation(),{passive:true}));
+snd.addEventListener('click',e=>{ e.stopPropagation(); const v=videoHere(); if(!v)return; v.muted=!v.muted; if(v.paused) v.play().catch(()=>{}); sndSync(); });
+const tapnote=document.createElement('div');tapnote.className='tapnote';tapnote.setAttribute('aria-hidden','true');main.appendChild(tapnote);
+function flashNote(paused){ tapnote.innerHTML=paused?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'; tapnote.classList.remove('go'); void tapnote.offsetWidth; tapnote.classList.add('go'); }
+// in full screen the phone may turn: show the film made for that shape, at its own aspect, and fade across
+function fitTurn(){
+  if(!full)return;
+  main.classList.add('turn'); requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.remove('turn')));
+  const v=videoHere(); if(!v)return;
+  const want=V[tallNow()?1:0]; if(v.currentSrc.split('#')[0].endsWith(want)) return;
+  const t=v.currentTime,m=v.muted,play=!v.paused;
+  v.poster=R[tallNow()?1:0]; v.src=want+'#t='+Math.max(t,T0).toFixed(3);
+  const back=()=>{ v.removeEventListener('loadedmetadata',back); try{ v.currentTime=Math.max(t,T0); }catch(e){} v.muted=m; if(play){ const p=v.play(); if(p&&p.catch) p.catch(err=>{ if(err&&err.name==='NotAllowedError'){ v.muted=true; v.play().catch(()=>{}); sndSync(); } }); } };
+  v.addEventListener('loadedmetadata',back);
+}
+addEventListener('resize',()=>{ if(full) fitTurn(); });
+document.addEventListener('volumechange',()=>sndSync(),true);   // the speaker always shows the real sound state
 function fullscreen(on,native=true){
   if(full===on)return;
   cancelTap();full=on;clearTimeout(endT);
   document.body.classList.toggle('full',on);
   menu(false);
   if(on){
+    const v=videoHere();
+    if(v){ v._wasMuted=v.muted; v.muted=false; const p=v.play(); if(p&&p.catch) p.catch(err=>{ if(err&&err.name==='NotAllowedError'){ v.muted=true; v.play().catch(()=>{}); sndSync(); } }); sndSync(); }
     leave.focus({preventScroll:true});
     const root=document.documentElement;
     // Native video fullscreen would replace our swipe surface with the player's controls.
@@ -638,6 +688,8 @@ function fullscreen(on,native=true){
     }
   }else{
     if(native&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    const v=videoHere(); if(v&&v._wasMuted!=null){ v.muted=v._wasMuted; v._wasMuted=null; if(v.paused) v.play().catch(()=>{}); }
+    if(builtTall!==tallNow()){ const keep=cur; show(view,svc); if(keep<count){ cur=keep; align(); mark(keep); } }
     if(kbd)nameBtn.focus({preventScroll:true});
     if(videoHere())unfold();
     endCheck();
@@ -661,6 +713,7 @@ function mediaTap(e,dismiss=false){
   if(taps&&Math.hypot(e.clientX-taps.x,e.clientY-taps.y)>36*unit())cancelTap();
   if(!taps)taps={x:e.clientX,y:e.clientY,n:0};
   clearTimeout(tapT);
+  if(full&&v){ cancelTap(); if(v.paused){ v.play().catch(()=>{}); } else v.pause(); flashNote(v.paused); return; }   // full screen film: one tap pauses or plays
   if(++taps.n===(v?3:2)){fullscreen(!full);return;}
   tapT=setTimeout(()=>{
     const single=taps.n===1;cancelTap();if(dismiss||!single)return;
@@ -678,7 +731,7 @@ function build(frames,label){
   // let go of the old films properly, so the phone is free to play the new one at once
   track.querySelectorAll('video').forEach(v=>{ try{ v._gone=1; v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} });
   track.innerHTML='';
-  const tall=matchMedia('(max-aspect-ratio:11/10)').matches;
+  const tall=matchMedia('(max-aspect-ratio:11/10)').matches;builtTall=tall;
   frames.forEach(([src,cls,alt,ch,pos],fi)=>{
     const s=document.createElement('div');s.className='slide';
     if(src===V){
@@ -726,7 +779,7 @@ function mark(i){
   [...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});
   talk.classList.toggle('done',i===count-1);
   [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){if(seeking===null)v.play().catch(()=>{});}else v.pause();});
-  updateCue();
+  updateCue();sndSync();
   if(view==='home')titleIntro(false);   // each home slide is one service: its name shows when it changes
 }
 function go(i){
@@ -813,10 +866,12 @@ function markHere(){
   sheet.querySelectorAll('.big[data-go]').forEach(b=>{ const g=b.dataset.go; if(!/^\d$/.test(g)) return; b.classList.add('svc'); const on=+g===i; b.classList.toggle('here',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   sheet.classList.toggle('has-here',i>=0&&i<=2);
 }
-const pinned=()=>!full&&!sheet.classList.contains('quick')&&view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
+let listAway=false;   // the visitor pulled the titles down on the home to see only the work
+const pinned=()=>!full&&!listAway&&!sheet.classList.contains('quick')&&view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
 let qT;
 function menu(open,quick=false){
   cancelTap();
+  if(open&&!quick&&listAway&&view==='home') listAway=false;   // bringing the list back up on the home pins it again
   if(full)open=quick=false;
   clearTimeout(qT);
   if(!open&&!quick&&sheet.classList.contains('quick')&&sheet.classList.contains('on')){
@@ -923,11 +978,14 @@ $('form').addEventListener('submit',e=>{
 let pulled=-1e9;
 const atStart=()=>view==='home'&&cur===0&&!enq.classList.contains('on')&&!sheet.classList.contains('on');
 // back to what a visitor sees on arrival: home, the reel first, nothing open
+function hideList(){ if(!pinned())return; listAway=true; pulled=performance.now(); menu(false); }
+$('away').addEventListener('click',e=>{e.stopPropagation();hideList();});
 function home(){
+  listAway=false;
   const same=view==='home'&&cur===0;
   if(enq.classList.contains('on')) inquire(false);
   if(sheet.classList.contains('on')) menu(false);
-  if(!same) show('home');
+  if(!same) show('home'); else listPin();
 }
 nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled<=450) return; home(); });   // the name always leads back to the start
 scrim.addEventListener('click',e=>{ if(performance.now()-pulled<450) return; menu(false); if(e.detail)mediaTap(e,true); });
@@ -1010,13 +1068,21 @@ addEventListener('wheel',e=>{
     if(dir>0&&e.target.closest&&e.target.closest('main')){ wAcc+=dy; if(wAcc>36){ wDone=true; toServices(); } }
     return;
   }
-  if(pinned()) return;
+  if(pinned()){ if(dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; hideList(); } } return; }
   const open=sheet.classList.contains('on');
   if(!open&&dir>0){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
   else if(open&&dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; menu(false); } }
 },{passive:false});
 // swipe up anywhere on the work to open it. The sheet follows the finger.
 let pu=null;
+let pd=null;
+const pdStart=e=>{ if(pinned()&&!e.target.closest('.talk,.bar,.sections,.igc,.fsb,.cue')) pd={x:e.clientX,y:e.clientY,id:e.pointerId}; };
+main.addEventListener('pointerdown',pdStart);sheet.addEventListener('pointerdown',pdStart);
+addEventListener('pointermove',e=>{ if(!pd||e.pointerId!==pd.id)return; const mx=e.clientX-pd.x,my=e.clientY-pd.y; if(my>44*unit()&&my>Math.abs(mx)*1.2){ pd=null; hideList(); } else if(Math.abs(mx)>24*unit()||my<-24*unit()) pd=null; });
+addEventListener('pointerup',()=>{pd=null;});addEventListener('pointercancel',e=>{ if(pd&&e.pointerType==='touch'){ /* the browser took the gesture: decide from the touch instead */ } });
+track.addEventListener('touchstart',e=>{ if(pinned()){const t=e.touches[0];pd2={x:t.clientX,y:t.clientY};} },{passive:true});
+let pd2=null;
+track.addEventListener('touchend',e=>{ if(!pd2)return; const t=e.changedTouches[0],mx=t.clientX-pd2.x,my=t.clientY-pd2.y;pd2=null; if(pinned()&&my>44*unit()&&my>Math.abs(mx)*1.2) hideList(); },{passive:true});
 main.addEventListener('pointerdown',e=>{
   if(full||sheet.classList.contains('on')||e.target.closest('.talk,.bar,.sections,.leave,.cue,.igc')) return;
   pu={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,h:sheetH(),enq:enq.classList.contains('on'),done:false};
@@ -1139,11 +1205,11 @@ function frame(now){
   aim.y=clamp((gyro.on?gyro.y:0)+touch.y*finger*(gyro.on?.35:1)+swing.y*(gyro.on?.4:1)+dy,-1.3,1.3);
   if(window.__tilt){ aim.x=window.__tilt[0]; aim.y=window.__tilt[1]; }
   const ease=gyro.on?.16:.085; tilt.x+=(aim.x-tilt.x)*ease; tilt.y+=(aim.y-tilt.y)*ease;
-  if(B&&!full&&!enq.classList.contains('on')){ try{ drawGlass(); }catch(e){} }
+
 }
 // pinching must not change the layout either
 ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
-addEventListener('pointerdown',e=>{ if(e.target.closest('.cue')||seeking!==null)return; const v=track.children[cur]&&track.children[cur].querySelector('video'); if(v&&v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },{passive:true});
+addEventListener('pointerdown',e=>{ if(full||e.target.closest('.cue,.snd')||seeking!==null)return; const v=track.children[cur]&&track.children[cur].querySelector('video'); if(v&&v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },{passive:true});
 // a film that says it is playing but has not left its first picture for about eight seconds gets a fresh start (twice at most)
 setInterval(()=>{ const v=track.children[cur]&&track.children[cur].querySelector('video'); if(!v||v.paused||v._gone||document.hidden) return;
   if(v.currentTime>T0+1||v.currentTime!==v._lt){ v._lt=v.currentTime; v._st=0; return; }
