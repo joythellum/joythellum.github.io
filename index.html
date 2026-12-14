@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='48';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='49';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -330,7 +330,7 @@ html[data-enq=stack] body.typing .enq-top{line-height:calc(32*var(--u))}
 </div>
 <label class="field"><span>your name</span><input id="fName" name="name" autocomplete="name" enterkeyhint="next"></label>
 <label class="field"><span>subject</span><input id="fSubject" name="subject" enterkeyhint="next"></label>
-<label class="field"><span>what do you need?</span><textarea id="fNeed" name="message" rows="3"></textarea></label>
+<label class="field"><span>let's talk</span><textarea id="fNeed" name="message" rows="3"></textarea></label>
 <button class="send" id="send" type="submit">email</button>
 <a class="dm" id="dm" href="https://ig.me/m/joythellum" target="_blank" rel="noopener" aria-label="Message joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="20" height="20" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <p class="fine">[placeholder: this opens the visitor's mail app with the message filled in. Your address is not set yet.]</p>
@@ -505,7 +505,7 @@ function clock(v){
   seek.setAttribute('aria-valuetext',stamp(t)+' of '+stamp(v.duration));
 }
 function foldLater(){
-  clearTimeout(foldT);
+  clearTimeout(foldT);return;   // the timeline stays open on every video (Llum, 10:41)
   if(videoHere()&&!hovering&&seeking===null)foldT=setTimeout(()=>{
     if(!videoHere()||hovering||seeking!==null||(kbd&&document.activeElement===seek))return;
     if(document.activeElement===seek)seek.blur();
@@ -529,7 +529,7 @@ function updateCue(){
   cue.classList.toggle('film',film);handle.hidden=!film;
   if(film){
     cue.classList.add('wait');clock(media);
-    previewT=setTimeout(unfold,calm()?800:2360);
+    previewT=setTimeout(unfold,calm()?0:350);
   }
 }
 handle.addEventListener('click',()=>{unfold();if(kbd)seek.focus({preventScroll:true});});
@@ -797,6 +797,7 @@ const atEnd=()=>cur===count-1&&track.scrollLeft>=track.scrollWidth-track.clientW
 // color grading: after 25 seconds of the reel the form comes in by itself, once per visit
 let reelAsked=false;
 function reelWatch(v){
+  return;   // switched off at Llum's request (10:41): the form never opens by itself
   if(full||taps||seeking!==null||reelAsked||view!=='project'||count!==1||v.paused||v.currentTime<T0+25) return;
   if(enq.classList.contains('on')){ reelAsked=true; return; }
   if(sheet.classList.contains('on')) return;                      // wait until the list is away
@@ -916,18 +917,21 @@ scrim.addEventListener('pointerup',drop);scrim.addEventListener('pointercancel',
 /* trackpad (two fingers) and mouse wheel.
    Up anywhere on the work opens the services. Down anywhere closes them. Sideways still moves through the pictures.
    One action per gesture: the glide that follows on a Mac never opens and closes in a row. */
-let wAcc=0,wLast=0,wDir=0,wDone=false,hAcc=0,hLast=-1e9,hDir=0,hDone=false;
+let wAcc=0,wLast=0,wDir=0,wDone=false,hAcc=0,hLast=-1e9,hDir=0,hDone=false,hEdge=false;
 addEventListener('wheel',e=>{
   if(e.ctrlKey) return;                                             // pinch, not a swipe
   const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dy=e.deltaY*k,dx=e.deltaX*k,now=performance.now();
   if(Math.abs(dx)>Math.abs(dy)&&dx){
     if(enq.classList.contains('on'))return;
-    if(e.cancelable)e.preventDefault();
     const dir=Math.sign(dx);
-    if(now-hLast>180||dir!==hDir){hAcc=0;hDone=false;}
+    // a new gesture decides once: follow the fingers natively (smooth, at the person's own speed),
+    // or, at an edge where there is nothing to scroll to, take one step for the whole gesture
+    if(now-hLast>180||dir!==hDir){hAcc=0;hDone=false;hEdge=count===1||(dir>0&&atEnd());}
     hLast=now;hDir=dir;
+    if(!hEdge)return;
+    if(e.cancelable)e.preventDefault();
     hAcc+=Math.abs(dx);
-    if(!hDone&&hAcc>(dir>0&&count>1&&atEnd()?90:36)){hDone=true;step(dir);}
+    if(!hDone&&hAcc>(count===1?36:90)){hDone=true;step(dir);}
     return;
   }
   if(full)return;
