@@ -24,14 +24,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='47';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='48';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
 <style>
 main{position:relative;z-index:1;width:100%;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;animation:reveal 1.4s cubic-bezier(.22,.7,.25,1) backwards;touch-action:pan-x;
--webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease),width .65s var(--ease),height .65s var(--ease)}
-/* enquire open: the whole frame gets narrower and stays on the left. The work is never hidden. */
+-webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease),width .65s var(--ease),height .65s var(--ease),border-radius .42s var(--ease)}
+/* inquire open: the whole frame gets narrower and stays on the left. The work is never hidden. */
 body.enq-on main{width:calc(100%*var(--ew,var(--f)));height:calc(100%*var(--eh,1))}
 /* services open: the picture ends just above the sheet and keeps its round corners */
 main.back{-webkit-clip-path:inset(0 0 var(--sh,calc(0*var(--u))) 0 round var(--r));clip-path:inset(0 0 var(--sh,calc(0*var(--u))) 0 round var(--r))}
@@ -63,13 +63,53 @@ main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;b
 .bar i{display:block;width:clamp(calc(14*var(--u)),1.9vmin,calc(20*var(--u)));height:clamp(calc(5*var(--u)),.7vmin,calc(7*var(--u)));background:#fff;opacity:.5;transition:background-color .45s linear,opacity .45s}
 .bar button.lit i{opacity:1;background:var(--c,#fff)}
 .note{position:absolute;z-index:4;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(44*var(--u)));left:var(--pad);right:var(--pad);text-align:center;font-size:calc(11*var(--u));font-weight:500;letter-spacing:.02em;text-shadow:0 calc(1*var(--u)) calc(4*var(--u)) rgb(0 0 0/.45)}
-h1{--nm:clamp(calc(20*var(--u)),4.6vmin,calc(40*var(--u)));position:absolute;z-index:4;left:0;right:0;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(30*var(--u)));margin:0;text-align:center;font:660 var(--nm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .03em .18em rgb(8 22 4/.4);pointer-events:none}
+h1{--nm:clamp(calc(20*var(--u)),4.6vmin,calc(40*var(--u)));position:absolute;z-index:4;left:0;right:0;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(30*var(--u)));margin:0;text-align:center;font:660 var(--nm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .03em .18em rgb(8 22 4/.4);pointer-events:none}
 h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.45em .7em .5em}
-.grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - calc(9*var(--u)));width:calc(30*var(--u));height:calc(3*var(--u));margin-left:calc(-15*var(--u));border-radius:calc(2*var(--u));background:#fff;opacity:.75;pointer-events:none;transform-origin:50% 100%;animation:fade .8s 2.6s backwards,hop 3.8s 3.2s infinite}
-h1,.grab,.note{transition:opacity .5s,transform .8s cubic-bezier(.3,.7,.2,1)}
-/* nobody has touched anything for 5 seconds: the name fades away so the work is seen whole. Any touch brings it back. */
-body.idle h1{opacity:0;transition:opacity 1.4s}
-@media (max-aspect-ratio:11/10){body.enq-on h1,body.enq-on h1 button,body.enq-on .grab,body.enq-on .note{opacity:0;pointer-events:none}}
+/* One handle. The reel unfolds to a seek control, the stills point in both directions. */
+.cue{position:absolute;z-index:6;left:50%;bottom:calc(1*var(--u));transform:translateX(-50%);width:calc(90*var(--u));height:calc(44*var(--u));display:grid;place-items:center;pointer-events:none;transition:opacity .25s;filter:drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 0 0/.55))}
+.cue[hidden],.cue [hidden]{display:none}
+.cue.film{transition:width .34s var(--ease);pointer-events:auto;touch-action:none;cursor:pointer}
+#handle{position:absolute;inset:0;width:100%;height:100%}
+.cue.film.open{transition:none;width:min(86%,calc(510*var(--u)))}
+.grab{position:relative;display:block;width:calc(30*var(--u));height:calc(3*var(--u));border-radius:calc(2*var(--u));background:#fff;opacity:.8;transform-origin:center bottom}
+.cue small,.cue time{font:500 calc(11*var(--u))/1.1 Jost,sans-serif;letter-spacing:.015em;white-space:nowrap;opacity:.85}
+.cue small{position:absolute;top:calc(27*var(--u))}
+.cue small+small{opacity:0}
+.cue:not(.film) .grab::before,.cue:not(.film) .grab::after{content:"";position:absolute;top:50%;width:calc(6*var(--u));height:calc(6*var(--u));border:solid white;border-width:calc(2*var(--u)) calc(2*var(--u)) 0 0;opacity:0}
+.grab::before{left:0;transform:translateY(-50%) rotate(-135deg)}
+.grab::after{right:0;transform:translateY(-50%) rotate(45deg)}
+.cue:not(.film) .grab{animation:hop 5.4s infinite}
+.cue:not(.film) .grab::before,.cue:not(.film) .grab::after,.cue:not(.film) small+small{animation:arrows 5.4s infinite}
+.cue:not(.film) small:first-of-type{animation:upText 5.4s infinite}
+@keyframes arrows{0%,44%,87%,100%{opacity:0;scale:0}51%,80%{opacity:1;scale:1}}
+@keyframes upText{0%,41%,89%,100%{opacity:.85}45%,85%{opacity:0}}
+@keyframes hop{
+  0%,16%,43%,90%,100%{transform:none}
+  19%{transform:scale(1.28,.6)}
+  25%{transform:translateY(calc(-12*var(--u))) scale(.82,1.5)}
+  30%{transform:scale(1.34,.55)}
+  35%{transform:translateY(calc(-5*var(--u))) scale(.94,1.15)}
+  39%{transform:scale(1.12,.82)}
+  52%,80%{transform:scaleX(1.45)}
+}
+.cue.film.wait .grab{animation:hop 5.4s 1}
+.cue.film small{display:none}
+.seek{display:flex;align-items:center;width:100%;height:100%;gap:calc(9*var(--u));position:absolute;visibility:hidden;opacity:0;transition:opacity .18s,visibility 0s .2s}
+.seek time{font-variant-numeric:tabular-nums;min-width:calc(26*var(--u));text-align:center}
+.rail{position:relative;flex:1;height:calc(3*var(--u));border-radius:calc(2*var(--u));background:linear-gradient(to right,#fff var(--played,0%),rgb(255 255 255/.45) 0)}
+.rail::before{content:"";position:absolute;inset:calc(-20*var(--u)) calc(-6*var(--u));cursor:ew-resize}
+.rail::after{content:"";position:absolute;pointer-events:none;top:50%;left:var(--played,0%);width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+#seek{pointer-events:none;position:absolute;inset:calc(-20*var(--u)) 0;width:100%;height:calc(43*var(--u));opacity:0;margin:0;cursor:ew-resize;touch-action:none}
+html.kbd .rail:focus-within{outline:calc(2*var(--u)) solid white;outline-offset:calc(7*var(--u))}
+.film .grab{transition:width .34s var(--ease),opacity .16s .08s}
+.film.open .grab{transition:none;width:calc(100% - calc(70*var(--u)));opacity:0;animation:stretch .48s both}
+.open .seek{visibility:visible;opacity:1;transition:opacity .2s .21s}
+@keyframes stretch{0%{transform:scale(.1,1);opacity:.85}19%{transform:scale(.07,1.75)}
+64%{transform:scale(1.06,.7);opacity:.9}84%{transform:scale(.95,1.13)}100%{transform:none;opacity:0}}
+main.back .cue,body.typing .cue{visibility:hidden;opacity:0;pointer-events:none}
+h1,.note{transition:opacity .5s,transform .8s cubic-bezier(.3,.7,.2,1)}
+@media (max-aspect-ratio:11/10){body.enq-on .note{opacity:0;pointer-events:none}
+html[data-enq=stack] body.typing h1{top:50%;transform:translateY(-50%)}}
 @keyframes reveal{from{opacity:0;transform:scale(.975)}}
 @keyframes settle{from{transform:scale(1.045)}}
 @keyframes lift{40%{transform:translateY(calc(-7*var(--u)))}}
@@ -78,16 +118,7 @@ body.idle h1{opacity:0;transition:opacity 1.4s}
 /* "Reduce Motion" on the device: the page stays smooth. The slides and fades that show where things go are kept,
    as the device itself keeps them. Only the extra moves are dropped: the zoom-in on arrival, the nudge of the name. */
 @keyframes fade2{from{opacity:0}}
-/* the small line at the bottom of a service: every few seconds it crouches, hops, lands with a squash and a small second hop, then rests.
-   It says: swipe up here, the services are below. */
-@keyframes hop{0%,62%,100%{transform:none}
-66%{transform:scale(1.28,.6)}
-73%{transform:translateY(calc(-12*var(--u))) scale(.82,1.5)}
-80%{transform:scale(1.34,.55)}
-86%{transform:translateY(calc(-5*var(--u))) scale(.94,1.15)}
-92%{transform:scale(1.12,.82)}
-96%{transform:none}}
-@media (prefers-reduced-motion:reduce){main{animation-name:fade}main.cut{animation-name:fade2}.track,h1 button,.grab{animation:none}}
+@media (prefers-reduced-motion:reduce){main{animation-name:fade}main.cut{animation-name:fade2}}
 </style>
 <main id="main" aria-label="joythellum" aria-roledescription="carousel">
 <div class="track" id="track">
@@ -107,9 +138,9 @@ box-shadow:0 calc(5*var(--u)) calc(16*var(--u)) rgb(0 10 20/.22),0 calc(1*var(--
 .talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .talk:active{transform:scale(1.08)}
 body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
-@media (min-aspect-ratio:11/10){.talk{--s:clamp(calc(37*var(--u)),4.6vmin,calc(46*var(--u)));width:var(--s);height:var(--s);top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(31*var(--u)) - var(--s)/2);right:calc(clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u))) + calc(45*var(--u)))}
+@media (min-aspect-ratio:11/10){.talk{--s:clamp(calc(37*var(--u)),4.6vmin,calc(46*var(--u)));width:var(--s);height:var(--s);top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(31*var(--u)) - var(--s)/2);right:calc(clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u))) + calc(45*var(--u)))}
 .talk::after{content:"";position:absolute;inset:calc(-4*var(--u))}}
-@media (max-aspect-ratio:11/10){.talk{width:calc(30*var(--u));height:calc(30*var(--u));right:calc(49*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(11*var(--u)))}
+@media (max-aspect-ratio:11/10){.talk{width:calc(30*var(--u));height:calc(30*var(--u));right:calc(49*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(11*var(--u)))}
 .talk::after{content:"";position:absolute;inset:calc(-6*var(--u)) calc(-2*var(--u)) calc(-6*var(--u)) calc(-6*var(--u))}}   /* smaller to look at, still easy to hit */
 .talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
 .talk svg{width:56%;height:56%;overflow:visible;filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgb(0 10 20/.35))}
@@ -121,10 +152,17 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <path d="M3.55 8.15 14 15.6 24.45 8.15"/></svg>
 </button>
 
-<span class="where" id="where" aria-hidden="true"></span>
+<button type="button" class="sections" id="sections" aria-label="Sections" aria-controls="sheet" aria-expanded="false">
+<span class="where" id="where" aria-hidden="true"></span><i></i><i></i><i></i></button>
+<button type="button" class="leave" id="leave" aria-label="Exit fullscreen"><i></i><i></i></button>
 <a class="igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener" aria-label="joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="24" height="24" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <h1><button id="name" aria-label="joythellum, back to the start">joythellum</button></h1>
-<i class="grab"></i>
+<div class="cue" id="cue">
+<i class="grab" aria-hidden="true"></i>
+<small>swipe up</small><small>swipe left or right</small>
+<button id="handle" aria-label="Show video timeline" hidden></button>
+<div class="seek"><time id="elapsed">0:00</time><div class="rail" id="rail"><input type="range" id="seek" min="0" max="1" value="0" step="0.1" aria-label="Video position"></div><time id="length">0:00</time></div>
+</div>
 </main>
 
 <style>
@@ -141,16 +179,11 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 .dim{color:#6f6f6f}
 /* services with the work still in view. ?sheet=type (default) | glass | letters | cut */
 html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u))));padding-bottom:var(--pad);transform:translateY(calc(100% + calc(60*var(--u))))}
-html:not([data-sheet=cut]) main.back .grab{opacity:0}
 /* on the home the services are always there. Only the words take taps; everywhere else the work underneath is still swiped and tapped. */
-body.pin .grab{opacity:0}
-html[data-enq=stack] body.enq-on:not(.typing) .grab{opacity:.75}
 body.pin .sheet{pointer-events:none}
 body.pin .sheet .big{pointer-events:auto}
 .sheet .big{align-self:flex-start}   /* a word is only as wide as itself, so the work beside it stays free */
 body.pin .sheet .top{display:none}
-/* while the services are shown the name steps out, so nothing sits over the middle of the work.
-   It fades back on the work when the list closes. Only the small handle line stays above the list. */
 html:not([data-sheet=cut]) .sheet .top span{display:none}
 /* the service you are looking at stays bright in the list; the other two step back a little */
 .sheet .big.svc{transition:opacity .35s}
@@ -168,18 +201,55 @@ html:not([data-sheet=cut]) .sheet .top span{display:none}
 [data-sheet=letters] .top i{background:#000;opacity:1}
 [data-sheet=letters] .dim{color:#4a4a4a}
 html .sheet.on{transform:none}
+.sheet:not(.on){pointer-events:none}
 #all[hidden]{display:none}
 .ig{display:inline-block;align-self:flex-start;margin-top:calc(14*var(--u));font-size:var(--sm);line-height:calc(30*var(--u));color:inherit;text-decoration:none;opacity:.62;-webkit-tap-highlight-color:transparent}
 .enq .ig{align-self:center;margin-top:calc(8*var(--u));color:#4c4c4c;opacity:1;font-weight:500}
-.igc{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(4*var(--u)));right:calc(6*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;font-size:var(--sm);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s,transform .25s var(--ease);animation:fade .8s 1.6s backwards}
+.igc{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(4*var(--u)));right:calc(6*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;font-size:var(--sm);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s,transform .25s var(--ease);animation:fade .8s 1.6s backwards}
 .igc img{display:block;width:calc(22*var(--u));height:calc(22*var(--u));filter:invert(1) drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 10 20/.4))}
 .igc:active{transform:scale(.92)}
-@media (min-aspect-ratio:11/10){.igc{top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)));right:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)))}.igc img{width:calc(25*var(--u));height:calc(25*var(--u))}}
+@media (min-aspect-ratio:11/10){.igc{top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(9*var(--u)));right:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)))}.igc img{width:calc(25*var(--u));height:calc(25*var(--u))}}
 body.enq-on .igc{opacity:0;pointer-events:none}
-/* top left: the name of the service whose work is on screen */
-.where{position:absolute;z-index:5;left:calc(16*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(26*var(--u)));transform:translateY(-50%);font-size:calc(14*var(--u));line-height:1;color:#fff;white-space:nowrap;text-shadow:0 .03em .2em rgb(8 22 4/.45);pointer-events:none;opacity:0;transition:opacity .4s}
-.where.on{opacity:1}
-@media (min-aspect-ratio:11/10){.where{left:clamp(calc(16*var(--u)),2.6vmin,calc(30*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(31*var(--u)));font-size:var(--sm)}}
+/* The title and the three strokes share a single tap target. */
+.sections,.leave{position:absolute;z-index:6;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(4*var(--u)));left:calc(6*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;filter:drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 0 0/.38))}
+.sections i,.leave i{position:absolute;display:block;width:calc(24*var(--u));height:calc(3*var(--u));background:currentColor;border-radius:calc(2*var(--u));opacity:.85;transition:transform .4s var(--ease),opacity .25s}
+.sections i:first-of-type{transform:translateY(calc(-7*var(--u)))}
+.sections i:last-of-type{transform:translateY(calc(7*var(--u)))}
+.sections[aria-expanded=true] i:first-of-type,.leave i:first-child{transform:rotate(45deg)}
+.sections[aria-expanded=true] i:nth-of-type(2){opacity:0}
+.sections[aria-expanded=true] i:last-of-type,.leave i:last-child{transform:rotate(-45deg)}
+.where{position:absolute;left:calc(10*var(--u));white-space:nowrap;font-size:calc(14*var(--u));line-height:1;transform-origin:left center;transform:scale(.16,.3);opacity:0;transition:opacity .25s,transform .42s var(--ease);pointer-events:none}
+.sections.intro .where{transform:none;opacity:1;pointer-events:auto}
+.sections.intro i{transform:scaleX(.2);opacity:0}
+@media (min-aspect-ratio:11/10){.sections{left:calc(clamp(calc(16*var(--u)),2.6vmin,calc(30*var(--u))) - calc(10*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(9*var(--u)))}.where{font-size:var(--sm)}}
+body.enq-on .sections,body.enq-on.typing .bar{visibility:hidden}
+.scrim.on{--head:calc(max(var(--edge),env(safe-area-inset-top,calc(0*var(--u)))) + max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(54*var(--u)) + clamp(calc(20*var(--u)),4.6vmin,calc(40*var(--u))));top:var(--head);height:calc(100% - var(--head))}
+html body .sheet.quick{inset:calc(max(var(--edge),env(safe-area-inset-top,calc(0*var(--u)))) + max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(53*var(--u))) auto auto calc(max(var(--edge),env(safe-area-inset-left,calc(0*var(--u)))) + calc(6*var(--u)));padding:calc(5*var(--u)) calc(10*var(--u));background:transparent;box-shadow:none;color:white;text-shadow:0 calc(1*var(--u)) calc(6*var(--u)) rgb(0 0 0/.6);mix-blend-mode:normal;backdrop-filter:none;-webkit-backdrop-filter:none;animation:fade .25s;transition:none}
+.quick #all,.quick .top{display:none}
+.quick .big{font-size:calc(19*var(--u));line-height:calc(42*var(--u));color:white}
+main.quick-on::after{background:linear-gradient(130deg,rgb(0 0 0/.55),transparent 65%)}
+body.pin .sheet{padding-bottom:max(var(--pad),calc(46*var(--u)))}
+/* Move the home gradient under the controls without changing the links' hit areas. */
+html[data-sheet=type] body.pin .sheet{background:none}
+html[data-sheet=type] body.pin main::before{content:"";position:absolute;z-index:3;inset:auto 0 0;height:var(--home-shade,50%);background:linear-gradient(transparent,rgb(6 17 4/.24) 36%,rgb(6 17 4/.44));pointer-events:none}
+/* Keep the same track and media alive in both browser and in-page fullscreen. */
+.leave{display:none;left:auto;right:max(calc(8*var(--u)),env(safe-area-inset-right,calc(0*var(--u))));top:max(calc(8*var(--u)),env(safe-area-inset-top,calc(0*var(--u))))}
+.leave i{width:calc(18*var(--u));height:calc(2*var(--u))}
+body{transition:padding .42s var(--ease)}
+body.full{padding:0;background:#000}
+body.full main{--r:calc(0*var(--u))}
+body.full .leave{display:grid}
+body.full main>:is(.talk,.igc,.sections,.bar,.note,h1,.cue),body.full main::after,body.full .sheet,body.full .scrim{display:none}
+.track{overscroll-behavior-x:contain}
+.slide.wrap{order:-1}
+@media (prefers-reduced-motion:reduce){
+  .track,h1 button,.cue .grab,.cue.film.wait .grab,.cue.film.open .grab,.cue:not(.film) .grab,.cue:not(.film) .grab::before,.cue:not(.film) .grab::after{animation:none}
+  .cue:not(.film) small+small{animation-name:hintText}
+  .cue.film,.film .grab{transition:opacity .2s}
+  .open .seek{transition:opacity .2s}
+  .where,.sections i{transition:opacity .24s}
+}
+@keyframes hintText{0%,44%,87%,100%{opacity:0}51%,80%{opacity:.85}}
 /* phones: the bar never grows into the service name or the two buttons */
 @media (max-aspect-ratio:11/10){.bar{max-width:calc(166*var(--u))}.bar button{flex:0 1 auto;min-width:0}.bar i{flex:0 1 auto;min-width:0}}
 </style>
@@ -190,11 +260,11 @@ body.enq-on .igc{opacity:0;pointer-events:none}
 <button class="big" data-go="0">color grading</button>
 <button class="big" data-go="1">photography</button>
 <button class="big" data-go="2">retouching</button>
-<button class="big dim" data-go="enquire">enquire</button>
+<button class="big dim" data-go="inquire">inquire</button>
 </nav>
 
 <style>
-/* enquire: a quiet form on the white, to the right of the picture. Lowercase, no boxes. */
+/* inquire: a quiet form on the white, to the right of the picture. Lowercase, no boxes. */
 .enq{position:absolute;z-index:3;top:0;bottom:0;right:0;left:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--f));box-sizing:border-box;color:var(--ink);container-type:inline-size;
 padding:calc(var(--edge) + env(safe-area-inset-top,calc(0*var(--u)))) calc(var(--pad)*.7 + env(safe-area-inset-right,calc(0*var(--u)))) calc(var(--pad) + env(safe-area-inset-bottom,calc(0*var(--u)))) calc(var(--pad)*.7);
 display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateX(calc(26*var(--u)));visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
@@ -227,10 +297,6 @@ html[data-enq=stack] .field{margin-bottom:calc(8*var(--u))}
 html[data-enq=stack] .field textarea{height:2.7em}
 html[data-enq=stack] .send,html[data-enq=stack] .dm{height:calc(46*var(--u));font-size:calc(15*var(--u))}
 html[data-enq=stack] .dm{margin-top:calc(7*var(--u))}
-/* the name stays on the picture; it only steps back while someone types */
-html[data-enq=stack] body.enq-on:not(.typing) h1{opacity:1}
-html[data-enq=stack] body.enq-on:not(.typing) h1 button{opacity:1;pointer-events:auto}
-html[data-enq=stack] body.enq-on.idle:not(.typing) h1{opacity:0}
 /* typing: the change is instant, so the phone measures the field where it will really be when the keyboard comes up */
 body.typing main,body.typing .enq.on{transition:none}
 html[data-enq=stack] body.typing .enq-list button{font-size:calc(18*var(--u))}
@@ -254,8 +320,8 @@ html[data-enq=stack] body.typing .enq-top{line-height:calc(32*var(--u))}
 .dm img{display:block;width:calc(20*var(--u));height:calc(20*var(--u))}
 .fine{margin:calc(10*var(--u)) 0 0;font-size:calc(11*var(--u));font-weight:500;line-height:1.35;color:#8a8a8a}
 </style>
-<aside class="enq" id="enq" aria-label="Enquire" aria-hidden="true">
-<div class="enq-top"><span>enquire</span><button id="enqShut" type="button">close</button></div>
+<aside class="enq" id="enq" aria-label="Inquire" aria-hidden="true">
+<div class="enq-top"><span>inquire</span><button id="enqShut" type="button">close</button></div>
 <form id="form" novalidate>
 <div class="enq-list" id="picks" role="group" aria-label="Which service">
 <button type="button" aria-pressed="true">color grading</button>
@@ -265,8 +331,8 @@ html[data-enq=stack] body.typing .enq-top{line-height:calc(32*var(--u))}
 <label class="field"><span>your name</span><input id="fName" name="name" autocomplete="name" enterkeyhint="next"></label>
 <label class="field"><span>subject</span><input id="fSubject" name="subject" enterkeyhint="next"></label>
 <label class="field"><span>what do you need?</span><textarea id="fNeed" name="message" rows="3"></textarea></label>
-<button class="send" id="send" type="submit">send by email</button>
-<a class="dm" id="dm" href="https://ig.me/m/joythellum" target="_blank" rel="noopener" aria-label="or DM me on Instagram">or dm me on <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="instagram" width="20" height="20" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
+<button class="send" id="send" type="submit">email</button>
+<a class="dm" id="dm" href="https://ig.me/m/joythellum" target="_blank" rel="noopener" aria-label="Message joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="20" height="20" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <p class="fine">[placeholder: this opens the visitor's mail app with the message filled in. Your address is not set yet.]</p>
 </form>
 </aside>
@@ -425,6 +491,135 @@ function paint(){
   });
 }
 
+/* ---------- the bottom line ---------- */
+const cue=$('cue'),seek=$('seek'),handle=$('handle'),rail=$('rail');
+const videoHere=()=>track.children[cur]?.querySelector('video');
+let currentMedia,previewT,foldT,seeking=null,hovering=false;
+const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function clock(v){
+  if(v!==currentMedia||!Number.isFinite(v.duration)) return;
+  const t=clamp(v.currentTime,0,v.duration);
+  seek.max=v.duration; seek.value=t;
+  rail.style.setProperty('--played',(100*t/v.duration)+'%');
+  $('elapsed').textContent=stamp(t); $('length').textContent=stamp(v.duration);
+  seek.setAttribute('aria-valuetext',stamp(t)+' of '+stamp(v.duration));
+}
+function foldLater(){
+  clearTimeout(foldT);
+  if(videoHere()&&!hovering&&seeking===null)foldT=setTimeout(()=>{
+    if(!videoHere()||hovering||seeking!==null||(kbd&&document.activeElement===seek))return;
+    if(document.activeElement===seek)seek.blur();
+    cue.classList.remove('open');
+    handle.hidden=false;
+  },3200);
+}
+function unfold(){
+  if(!videoHere()||full)return;
+  clearTimeout(previewT);
+  cue.classList.remove('wait');cue.classList.add('open');handle.hidden=true;
+  clock(videoHere());foldLater();
+}
+function updateCue(){
+  const media=track.children[cur]?.querySelector('video,img');
+  if(media===currentMedia)return;
+  currentMedia=media;clearTimeout(previewT);clearTimeout(foldT);
+  hovering=false;seeking=null;
+  const film=!!videoHere();
+  cue.className='cue';void cue.offsetWidth;
+  cue.classList.toggle('film',film);handle.hidden=!film;
+  if(film){
+    cue.classList.add('wait');clock(media);
+    previewT=setTimeout(unfold,calm()?800:2360);
+  }
+}
+handle.addEventListener('click',()=>{unfold();if(kbd)seek.focus({preventScroll:true});});
+cue.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&videoHere()){hovering=true;unfold();}});
+cue.addEventListener('pointerleave',()=>{hovering=false;foldLater();});
+cue.addEventListener('focusout',foldLater);
+function scrub(e){
+  const v=videoHere();if(!v||!Number.isFinite(v.duration))return;
+  const r=rail.getBoundingClientRect();
+  v.currentTime=clamp((e.clientX-r.left)/r.width*v.duration,T0,v.duration-.05);
+  clock(v);
+}
+rail.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||!videoHere())return;
+  e.preventDefault();clearTimeout(foldT);seeking=e.pointerId;
+  rail.setPointerCapture(e.pointerId);videoHere().pause();scrub(e);
+});
+rail.addEventListener('pointermove',e=>{if(e.pointerId===seeking)scrub(e);});
+function releaseSeek(e){
+  if(e.pointerId!==seeking)return;
+  if(e.type==='pointerup')scrub(e);
+  seeking=null;foldLater();
+  const v=videoHere();if(v)v.play().catch(()=>{});
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>rail.addEventListener(n,releaseSeek));
+seek.addEventListener('input',()=>{
+  const v=videoHere();if(v&&Number.isFinite(v.duration)){v.currentTime=clamp(+seek.value,T0,v.duration-.05);clock(v);}
+  foldLater();
+});
+
+/* ---------- sections and fullscreen ---------- */
+const sections=$('sections'),leave=$('leave');
+let titleT,full=false;
+function titleIntro(proj){
+  clearTimeout(titleT);
+  $('where').textContent=proj?SV[svc].name:'';
+  sections.setAttribute('aria-label',proj?'Sections, '+SV[svc].name:'Sections');
+  sections.classList.toggle('intro',proj&&!full);
+  titleT=setTimeout(()=>sections.classList.remove('intro'),1500);
+}
+sections.addEventListener('click',()=>{
+  const open=sections.getAttribute('aria-expanded')!=='true';
+  menu(open,open);
+});
+function fullscreen(on,native=true){
+  if(full===on)return;
+  cancelTap();full=on;clearTimeout(endT);
+  document.body.classList.toggle('full',on);
+  menu(false);
+  if(on){
+    leave.focus({preventScroll:true});
+    const root=document.documentElement;
+    // Native video fullscreen would replace our swipe surface with the player's controls.
+    if(native&&document.fullscreenEnabled&&root.requestFullscreen){
+      try{root.requestFullscreen({navigationUI:'hide'}).catch(()=>{});}catch(e){}
+    }
+  }else{
+    if(native&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    if(kbd)nameBtn.focus({preventScroll:true});
+    if(videoHere())unfold();
+    endCheck();
+  }
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fullscreen(false,false);});
+leave.addEventListener('click',()=>fullscreen(false));
+new ResizeObserver(()=>{
+  if(!track.clientWidth||!track.children.length)return;
+  align();sizeAll();
+}).observe(main);
+
+/* The first click waits for its companions. A swipe or change of slide cancels the group. */
+let taps=null,tapT;
+function cancelTap(){clearTimeout(tapT);taps=null;}
+function mediaTap(e,dismiss=false){
+  if(performance.now()-pulled<350)return;
+  if(enq.classList.contains('on')){inquire(false);return;}
+  const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=videoHere();
+  if(taps&&Math.hypot(e.clientX-taps.x,e.clientY-taps.y)>36*unit())cancelTap();
+  if(!taps)taps={x:e.clientX,y:e.clientY,n:0};
+  clearTimeout(tapT);
+  if(++taps.n===(v?3:2)){fullscreen(!full);return;}
+  tapT=setTimeout(()=>{
+    const single=taps.n===1;cancelTap();if(dismiss||!single)return;
+    if(v&&(count===1||(x>.33&&x<.67))){
+      v.muted=!v.muted;
+      v.play().catch(()=>{if(!v._gone){v.muted=true;v.play().catch(()=>{});}});
+    }else step(x<.5?-1:1);
+  },320);
+}
+
 /* ---------- slides ---------- */
 const split=n=>n===1?[7]:n===3?[2,3,2]:Array(n).fill(2);
 function build(frames,label){
@@ -436,7 +631,7 @@ function build(frames,label){
   frames.forEach(([src,cls,alt,ch,pos],fi)=>{
     const s=document.createElement('div');s.className='slide';
     if(src===V){
-      // the reel plays muted and loops. In a service each slide is one chapter of it.
+      // The reel plays muted and loops.
       const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload=fi?'metadata':'auto';v.poster=R[tall?1:0];v.src=V[tall?1:0]+'#t='+T0.toFixed(3);v.className=cls;v.setAttribute('aria-label',alt);
       const a=ch<=0?T0:CH[ch],b=ch<0||ch===CH.length-1?1e9:CH[ch+1];
       v.addEventListener('loadedmetadata',()=>{ if(v.currentTime<a-.02) v.currentTime=a; });
@@ -445,9 +640,10 @@ function build(frames,label){
       // the first picture of the film lies on top until the film itself is really moving, so there is never a black blink
       const drop=()=>{ if(v.currentTime>a+.03&&v.readyState>=2&&!v.seeking){ v.removeEventListener('timeupdate',drop); hold.style.opacity=0; setTimeout(()=>hold.remove(),320); } };
       v.addEventListener('timeupdate',drop);
-      v.addEventListener('error',()=>{ if(!v.isConnected||v._gone) return; v.removeEventListener('timeupdate',drop); hold.style.opacity='';hold.alt=alt; if(!hold.isConnected) s.append(hold); v.remove(); paint(); });
+      v.addEventListener('error',()=>{ if(!v.isConnected||v._gone) return; v.removeEventListener('timeupdate',drop); hold.style.opacity='';hold.alt=alt; if(!hold.isConnected) s.append(hold); v.remove(); updateCue();paint(); });
       s.append(v,hold);
-      v.addEventListener('timeupdate',()=>{ reelWatch(v); if(v.currentTime>=Math.min(b,v.duration-.4)){ v.currentTime=a; reelEnd(); } });
+      v.addEventListener('durationchange',()=>clock(v));
+      v.addEventListener('timeupdate',()=>{ clock(v);if(seeking!==null||v._gone)return; reelWatch(v); if(v.currentTime>=Math.min(b,v.duration-.4)){ v.currentTime=a; reelEnd(); } });
       // if it ever runs to its very end, start it again. The reel never stops on its last picture.
       v.addEventListener('ended',()=>{ v.currentTime=a; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); });
     }else{
@@ -464,33 +660,87 @@ function build(frames,label){
     for(let j=0;j<k;j++) b.append(document.createElement('i'));
     b.addEventListener('click',()=>go(i));bar.append(b);
   });
-  track.scrollLeft=0;mark(0);paint();
+  // A copy of the final still sits immediately before slide one, outside the colour bar.
+  if(view==='project'&&count>1){
+    const copy=track.lastElementChild.cloneNode(true);
+    copy.classList.add('wrap');copy.setAttribute('aria-hidden','true');track.append(copy);
+  }
+  cur=0;align();mark(0);paint();
 }
-function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});talk.classList.toggle('done',i===count-1);
-  [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}else v.pause();});}
-function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i);here();}
-track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count){mark(i);here();}},{passive:true});
-track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;if(enq.classList.contains('on')){enquire(false);return;}const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=track.children[cur]&&track.children[cur].querySelector('video');
-  if(v&&(count===1||(x>.33&&x<.67))){v.muted=!v.muted;return;}
-  if(x>=.5&&cur===count-1){ask();return;}
-  go(cur+(x<.5?-1:1));});
-// a finger that keeps swiping left on the last picture: there is nothing more, so the form comes in instead of a bounce
-let ts=null;
-track.addEventListener('touchstart',e=>{ const t=e.touches[0]; ts=e.touches.length===1?{x:t.clientX,y:t.clientY,end:cur===count-1}:null; },{passive:true});
-track.addEventListener('touchend',e=>{ if(!ts) return; const t=e.changedTouches[0],mx=t.clientX-ts.x,my=t.clientY-ts.y,was=ts.end; ts=null;
-  if(was&&mx<-56*unit()&&Math.abs(mx)>Math.abs(my)*1.4&&!enq.classList.contains('on')&&cur===count-1){ pulled=performance.now(); ask(); } },{passive:true});
-track.addEventListener('touchcancel',()=>{ ts=null; },{passive:true});
-let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
+const wraps=()=>view==='project'&&count>1;
+function align(){track.scrollLeft=track.children[cur]?.offsetLeft||0;}
+function mark(i){
+  if(i!==cur)cancelTap();
+  cur=i;
+  [...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});
+  talk.classList.toggle('done',i===count-1);
+  [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){if(seeking===null)v.play().catch(()=>{});}else v.pause();});
+  updateCue();
+}
+function go(i){
+  const back=i<0&&wraps();
+  i=(i+count)%count;
+  const dest=back?track.lastElementChild:track.children[i];
+  track.scrollTo({left:dest.offsetLeft,behavior:'smooth'});
+  if(!back){mark(i);here();}
+}
+function step(dir){
+  if(enq.classList.contains('on'))return;
+  if(!pinned()&&sheet.classList.contains('on'))menu(false);
+  if(view==='project'&&svc===0){show('project',dir>0?1:2);return;}
+  if(dir>0&&cur===count-1){ask();return;}
+  if(wraps()&&cur===count-1&&track.scrollLeft<track.clientWidth/2)align();
+  go(cur+dir);
+}
+// Wait until native momentum and snapping have stopped before swapping identical frames.
+let wrapT,ts=null;
+function recenter(){
+  if(wraps()&&cur===count-1&&!ts&&Math.abs(track.scrollLeft)<2){align();swing.sp=null;}
+}
+track.addEventListener('scrollend',recenter);
+track.addEventListener('scroll',()=>{
+  const i=Math.round(track.scrollLeft/track.clientWidth)-(wraps()?1:0);
+  const index=i===-1&&wraps()?count-1:i;
+  if(index!==cur&&index>=0&&index<count){mark(index);here();}
+  clearTimeout(wrapT);if(i===-1)wrapT=setTimeout(recenter,130);
+},{passive:true});
+track.addEventListener('click',e=>mediaTap(e));
+track.addEventListener('touchstart',e=>{
+  const t=e.touches[0];ts=e.touches.length===1?{x:t.clientX,y:t.clientY,end:atEnd()}:null;
+},{passive:true});
+track.addEventListener('touchend',e=>{
+  if(!ts)return;
+  const t=e.changedTouches[0],mx=t.clientX-ts.x,my=t.clientY-ts.y,was=ts.end;ts=null;
+  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.4){
+    cancelTap();pulled=performance.now();
+    if(count===1||(was&&mx<-56*unit()&&cur===count-1))step(mx<0?1:-1);
+  }
+  recenter();
+},{passive:true});
+track.addEventListener('touchcancel',()=>{ts=null;recenter();},{passive:true});
+let mouseStart,mouseY;
+track.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button===0){mouseStart=e.clientX;mouseY=e.clientY;track.setPointerCapture(e.pointerId);}
+});
+track.addEventListener('pointerup',e=>{
+  if(mouseStart==null||e.pointerType!=='mouse')return;
+  const dx=e.clientX-mouseStart;mouseStart=null;
+  if(Math.abs(dx)>36*unit()&&Math.abs(dx)>Math.abs(e.clientY-mouseY)*1.3){
+    cancelTap();pulled=performance.now();step(dx<0?1:-1);
+  }
+});
+track.addEventListener('pointercancel',()=>{mouseStart=null;});
+let rz;window.addEventListener('resize',()=>{align();clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
 
 function show(next,n){
-  view=next;if(n!=null)svc=n;
+  cancelTap();seeking=null;view=next;if(n!=null)svc=n;
   const proj=view==='project';
   build(proj?framesOf(SV[svc]):HOME,proj?'Frame':'Slide');
   bar.setAttribute('aria-label',proj?SV[svc].name+' frames':'Choose a slide');
   note.hidden=!(proj&&SV[svc].note);note.textContent=proj?SV[svc].note:'';
   $('all').hidden=!proj;
   main.classList.remove('cut');void main.offsetWidth;main.classList.add('cut');
-  $('where').textContent=proj?SV[svc].name:'';$('where').classList.toggle('on',proj);
+  titleIntro(proj);
   clearTimeout(endT);menu(pinned());      // a new view starts with the list where it belongs: shown on the home, away inside a service
 }
 const SHEET=(new URLSearchParams(location.search).get('sheet')||'type').toLowerCase();
@@ -504,73 +754,80 @@ addEventListener('keydown',e=>{ if(e.key==='Tab'||e.key.startsWith('Arrow')||e.k
 ['pointerdown','touchstart'].forEach(n=>addEventListener(n,()=>{ kbd=false; document.documentElement.classList.remove('kbd'); },{capture:true,passive:true}));
 document.documentElement.dataset.ig=(new URLSearchParams(location.search).get('ig')||'').toLowerCase();
 // v = how many px of the sheet are on screen. The picture is cut that far up, plus the white gap.
-function reveal(v){ if(!CUT){ main.style.setProperty('--sh','0px'); return; } const mb=main.getBoundingClientRect(); main.style.setProperty('--sh',Math.max(0,v-(innerHeight-mb.bottom)+mb.left).toFixed(1)+'px'); }
+function reveal(v){ if(pinned())main.style.setProperty('--home-shade',sheet.offsetHeight+'px'); if(!CUT){ main.style.setProperty('--sh','0px'); return; } const mb=main.getBoundingClientRect(); main.style.setProperty('--sh',Math.max(0,v-(innerHeight-mb.bottom)+mb.left).toFixed(1)+'px'); }
 // which service is on screen: inside a service it is that service; on the home each slide is one service, in list order
 function markHere(){
   const i=view==='project'?svc:cur;
   sheet.querySelectorAll('.big[data-go]').forEach(b=>{ const g=b.dataset.go; if(!/^\d$/.test(g)) return; b.classList.add('svc'); const on=+g===i; b.classList.toggle('here',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   sheet.classList.toggle('has-here',i>=0&&i<=2);
 }
-const pinned=()=>view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
-function menu(open){
+const pinned=()=>!full&&!sheet.classList.contains('quick')&&view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
+function menu(open,quick=false){
+  cancelTap();
+  if(full)open=quick=false;
+  sheet.classList.toggle('quick',quick);
+  main.classList.toggle('quick-on',quick);
+  if(open&&!pinned())sections.classList.remove('intro');
   const pin=pinned(); if(pin) open=true;
   const was=sheet.classList.contains('on');
   document.body.classList.toggle('pin',pin);
+  sections.setAttribute('aria-expanded',open&&!pin);
   if(open) markHere();
-  if(open&&!pin) enquire(false);
+  if(open&&!pin) inquire(false);
   sheet.classList.remove('dragging');main.classList.remove('live');
   sheet.classList.toggle('on',open);scrim.classList.toggle('on',open&&!pin);main.classList.toggle('back',open&&!pin);
   sheet.style.transform='';sheet.style.visibility='';
-  if(open){reveal(sheetH());if(kbd&&!pin)$('shut').focus({preventScroll:true});}
+  if(open){reveal(quick?0:sheetH());if(kbd&&!pin)(quick?sheet.querySelector('[data-go="0"]'):$('shut')).focus({preventScroll:true});}
   if(was!==open) kick(0,open?-.7:.5);
 }
-// keep the list where it belongs after the view changes: always there on the home, away while enquire is open
+// keep the list where it belongs after the view changes: always there on the home, away while inquire is open
 function listPin(){ if(pinned()) menu(true); else if(document.body.classList.contains('pin')) menu(false); }
 // the end of a service: the list rises by itself, over the work, to offer the next thing to see
 let endT=0;
 function endCheck(){
   clearTimeout(endT);
-  if(view!=='project'||count<2||cur!==count-1) return;
-  endT=setTimeout(()=>{ if(view==='project'&&cur===count-1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')&&!sheet.classList.contains('dragging')) menu(true); },900);
+  if(full||view!=='project'||count<2||cur!==count-1) return;
+  endT=setTimeout(()=>{ if(!full&&!taps&&view==='project'&&cur===count-1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')&&!sheet.classList.contains('dragging')) menu(true); },900);
 }
-// open the enquire form from anywhere; and leave it for the services
-function ask(){ if(enq.classList.contains('on')) return; menu(false); enquire(true); }
-function toServices(){ enquire(false); if(view==='project') menu(true); }
+// open the inquire form from anywhere; and leave it for the services
+function ask(){ if(full)fullscreen(false); if(enq.classList.contains('on')) return; menu(false); inquire(true); }
+function toServices(){ inquire(false); if(view==='project') menu(true); }
 // is the last picture fully on screen? (one video counts as its own last picture)
 const atEnd=()=>cur===count-1&&track.scrollLeft>=track.scrollWidth-track.clientWidth-2;
 // color grading: after 25 seconds of the reel the form comes in by itself, once per visit
 let reelAsked=false;
 function reelWatch(v){
-  if(reelAsked||view!=='project'||count!==1||v.paused||v.currentTime<T0+25) return;
+  if(full||taps||seeking!==null||reelAsked||view!=='project'||count!==1||v.paused||v.currentTime<T0+25) return;
   if(enq.classList.contains('on')){ reelAsked=true; return; }
   if(sheet.classList.contains('on')) return;                      // wait until the list is away
   reelAsked=true; ask();
 }
-function reelEnd(){ if(view==='project'&&count===1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')) menu(true); }
+function reelEnd(){ if(!full&&!taps&&view==='project'&&count===1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')) menu(true); }
 function here(){ if(pinned()) markHere(); endCheck(); }
 const ENQ=(new URLSearchParams(location.search).get('enq')||'stack').toLowerCase();
 document.documentElement.dataset.enq=['stagger','stack','corner','side'].includes(ENQ)?ENQ:'stack';
 // while the frame changes shape, keep the same picture in place and the glass lens true
-function settle(){const t1=performance.now();(function hold(){track.scrollLeft=cur*track.clientWidth;srcOf=new WeakMap();if(performance.now()-t1<850)requestAnimationFrame(hold);else{paint();sizeAll();}})();}
+function settle(){clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();},850);}
 let cycle=0,typeT=0;
 function typing(on){if(document.body.classList.contains('typing')===on)return;document.body.classList.toggle('typing',on);settle();}
 enq.addEventListener('focusin',e=>{if(e.target.matches('input,textarea')){clearTimeout(typeT);typing(true);}});
 enq.addEventListener('focusout',()=>{clearTimeout(typeT);typeT=setTimeout(()=>{const a=document.activeElement;if(!(a&&enq.contains(a)&&a.matches('input,textarea')))typing(false);},140);});
-function enquire(open){
+function inquire(open){
+  if(open)cancelTap();
   if(open===enq.classList.contains('on')) return;
   document.body.classList.toggle('enq-on',open);enq.classList.toggle('on',open);enq.setAttribute('aria-hidden',!open);
   if(open)[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',view==='project'&&i===svc));   // from the home nothing is chosen yet
   else if(document.activeElement&&enq.contains(document.activeElement)) document.activeElement.blur();
   if(!open) document.body.classList.remove('typing');
-  sdBind(main,open);                                  // while enquire is open, a swipe down on the picture closes it too
+  sdBind(main,open);                                  // while inquire is open, a swipe down on the picture closes it too
   settle();
   // the work keeps moving while someone writes to you
-  clearInterval(cycle);if(open&&!calm())cycle=setInterval(()=>{const v=track.children[cur]&&track.children[cur].querySelector('video');if(!v||v.paused)go(cur+1);},5200);
+  clearInterval(cycle);if(open&&!calm())cycle=setInterval(()=>{const v=track.children[cur]&&track.children[cur].querySelector('video');if(seeking===null&&(!v||v.paused))go(cur+1);},5200);
   kick(open?.5:-.4,open?-.8:.6);listPin();
 }
-// phones: swipe down on the form, or on the picture, closes enquire. The form follows the finger.
+// phones: swipe down on the form, or on the picture, closes inquire. The form follows the finger.
 let sd=null;
-function sdStart(e){ if(!enq.classList.contains('on')||!matchMedia('(max-aspect-ratio:11/10)').matches) return; const t=e.touches[0]; sd={x:t.clientX,y:t.clientY,top:enq.scrollTop,drag:false,inForm:enq.contains(e.target)}; }
+function sdStart(e){ if(e.target.closest('.cue')||!enq.classList.contains('on')||!matchMedia('(max-aspect-ratio:11/10)').matches) return; const t=e.touches[0]; sd={x:t.clientX,y:t.clientY,top:enq.scrollTop,drag:false,inForm:enq.contains(e.target)}; }
 function sdMove(e){
   if(!sd) return; const t=e.touches[0],dx=t.clientX-sd.x,dy=t.clientY-sd.y;
   if(!sd.drag){
@@ -584,7 +841,7 @@ function sdEnd(e){
   if(!sd) return; const was=sd.drag,t=e.changedTouches&&e.changedTouches[0],dy=t?t.clientY-sd.y:0; sd=null;
   if(!was) return;
   enq.style.transition='';enq.style.transform='';enq.style.opacity='';pulled=performance.now();
-  if(e.type==='touchend'&&dy>70*unit()) enquire(false);
+  if(e.type==='touchend'&&dy>70*unit()) inquire(false);
 }
 function sdBind(el,on){ const f=on?'addEventListener':'removeEventListener'; el[f]('touchstart',sdStart,{passive:true}); el[f]('touchmove',sdMove,{passive:false}); el[f]('touchend',sdEnd); el[f]('touchcancel',sdEnd); }
 sdBind(enq,true);
@@ -592,7 +849,7 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const EMAIL='';                                    // placeholder: Llum's address goes here
   const pick=[...$('picks').children].find(b=>b.getAttribute('aria-pressed')==='true');
-  const sub=($('fSubject').value.trim()||'enquiry')+(pick?' · '+pick.textContent:'');
+  const sub=($('fSubject').value.trim()||'inquiry')+(pick?' · '+pick.textContent:'');
   const body=$('fNeed').value.trim()+'\n\n'+$('fName').value.trim();
   location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
 });
@@ -601,22 +858,20 @@ const atStart=()=>view==='home'&&cur===0&&!enq.classList.contains('on')&&!sheet.
 // back to what a visitor sees on arrival: home, the reel first, nothing open
 function home(){
   const same=view==='home'&&cur===0;
-  if(enq.classList.contains('on')) enquire(false);
+  if(enq.classList.contains('on')) inquire(false);
   if(sheet.classList.contains('on')) menu(false);
   if(!same) show('home');
-  nameLabel();
 }
-function nameLabel(){}
 nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled<=450) return; home(); });   // the name always leads back to the start
-scrim.addEventListener('click',()=>{ if(performance.now()-pulled<450) return; menu(false); });
+scrim.addEventListener('click',e=>{ if(performance.now()-pulled<450) return; menu(false); if(e.detail)mediaTap(e,true); });
 $('shut').addEventListener('click',()=>home());   // the name on the list does the same: back to the start
-talk.addEventListener('click',e=>{e.stopPropagation();menu(false);enquire(true);});
+talk.addEventListener('click',e=>{e.stopPropagation();menu(false);inquire(true);});
 sheet.addEventListener('click',e=>{
   const b=e.target.closest('[data-go]');if(!b)return;
   const g=b.dataset.go;menu(false);
-  if(g==='enquire')enquire(true);else if(g==='home')show('home');else show('project',+g);
+  if(g==='inquire')inquire(true);else if(g==='home')show('home');else show('project',+g);
 });
-$('enqShut').addEventListener('click',()=>enquire(false));
+$('enqShut').addEventListener('click',()=>inquire(false));
 // a tap on any empty place (beside the fields, on the white margin) also closes the form.
 // Phones send no click for a tap on empty space, so this listens to the finger itself: down and up on an empty place, without moving.
 // A tap on a field makes the form jump up under the finger; that never counts, because the finger went down on the field.
@@ -629,7 +884,7 @@ addEventListener('pointerup',e=>{ const d=tapDown; tapDown=null;
   if(!d||e.pointerId!==d.id||!enq.classList.contains('on')||performance.now()-pulled<450) return;
   if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10*unit()||performance.now()-d.t>700||!EMPTYSPOT(e.target)) return;   // a swipe or a long press is not a tap
   if(d.typing){ const a=document.activeElement; if(a&&a.blur&&enq.contains(a)) a.blur(); return; }
-  enquire(false);
+  inquire(false);
 },{passive:true});
 addEventListener('pointercancel',()=>{ tapDown=null; },{passive:true});
 $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const all=[...$('picks').children],i=all.indexOf(b);all.forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -640,32 +895,42 @@ $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let y0=null,dy=0;
 let sx0=0,sy0=0,swiped=-1e9;
 sheet.addEventListener('pointerdown',e=>{sx0=e.clientX;sy0=e.clientY;dy=0;y0=pinned()?null:e.clientY;});   // on the home the list does not pull down
-// on the home a sideways swipe that starts on the words still moves to the next picture
-sheet.addEventListener('pointerup',e=>{ if(!pinned()) return; const mx=e.clientX-sx0,my=e.clientY-sy0;
-  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.3){ const t=cur+(mx<0?1:-1); if(t>=0&&t<count){ swiped=performance.now(); go(t); } else if(t>=count){ swiped=performance.now(); ask(); } } });
+// A horizontal swipe on the words still belongs to the gallery.
+sheet.addEventListener('pointerup',e=>{
+  const mx=e.clientX-sx0,my=e.clientY-sy0;
+  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.3){
+    swiped=performance.now();y0=null;
+    if(!pinned()||mx<0||cur>0)step(mx<0?1:-1);
+  }
+});
 sheet.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
 const drop=()=>{if(y0==null)return;y0=null;sheet.classList.remove('dragging');main.classList.remove('live');if(dy>70){menu(false);}else{sheet.style.transform='';reveal(sheetH());}};
 sheet.addEventListener('pointerup',drop);sheet.addEventListener('pointercancel',drop);sheet.addEventListener('pointerleave',drop);
 // the same pull works from anywhere on the work above the list, not only on the list
 scrim.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;sx0=e.clientX;sy0=e.clientY;});
 scrim.addEventListener('pointerup',e=>{ const mx=e.clientX-sx0,my=e.clientY-sy0;
-  if(view==='project'&&cur===count-1&&mx<-56*unit()&&Math.abs(mx)>Math.abs(my)*1.4){ pulled=performance.now(); ask(); } });
+  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.4){ pulled=performance.now();y0=null;step(mx<0?1:-1); } });
 scrim.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
 scrim.addEventListener('pointerup',drop);scrim.addEventListener('pointercancel',drop);
 
 /* trackpad (two fingers) and mouse wheel.
    Up anywhere on the work opens the services. Down anywhere closes them. Sideways still moves through the pictures.
    One action per gesture: the glide that follows on a Mac never opens and closes in a row. */
-let wAcc=0,wLast=0,wDir=0,wDone=false,hAcc=0,hLast=0,hOK=false,hDone=false;
+let wAcc=0,wLast=0,wDir=0,wDone=false,hAcc=0,hLast=-1e9,hDir=0,hDone=false;
 addEventListener('wheel',e=>{
   if(e.ctrlKey) return;                                             // pinch, not a swipe
   const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dy=e.deltaY*k,dx=e.deltaX*k,now=performance.now();
-  if(Math.abs(dx)>Math.abs(dy)&&dx){                                // sideways: the pictures, as before
-    if(now-hLast>220){ hAcc=0; hDone=false; hOK=dx>0&&atEnd(); }     // a new push that starts on the last picture
-    hLast=now;
-    if(hOK&&!hDone&&dx>0&&!enq.classList.contains('on')){ hAcc+=dx; if(hAcc>90){ hDone=true; ask(); } }
+  if(Math.abs(dx)>Math.abs(dy)&&dx){
+    if(enq.classList.contains('on'))return;
+    if(e.cancelable)e.preventDefault();
+    const dir=Math.sign(dx);
+    if(now-hLast>180||dir!==hDir){hAcc=0;hDone=false;}
+    hLast=now;hDir=dir;
+    hAcc+=Math.abs(dx);
+    if(!hDone&&hAcc>(dir>0&&count>1&&atEnd()?90:36)){hDone=true;step(dir);}
     return;
   }
+  if(full)return;
   if(!dy) return;
   const dir=Math.sign(dy);
   if(now-wLast>200||dir!==wDir){ wAcc=0; wDone=false; }             // a new gesture
@@ -679,11 +944,11 @@ addEventListener('wheel',e=>{
   const open=sheet.classList.contains('on');
   if(!open&&dir>0){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
   else if(open&&dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; menu(false); } }
-},{passive:true});
+},{passive:false});
 // swipe up anywhere on the work to open it. The sheet follows the finger.
 let pu=null;
 main.addEventListener('pointerdown',e=>{
-  if(sheet.classList.contains('on')||e.target.closest('.talk,.bar')) return;
+  if(full||sheet.classList.contains('on')||e.target.closest('.talk,.bar,.sections,.leave,.cue,.igc')) return;
   pu={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false,h:sheetH(),enq:enq.classList.contains('on'),done:false};
 });
 addEventListener('pointermove',e=>{
@@ -709,10 +974,9 @@ sheet.addEventListener('click',e=>{if(dy>6||performance.now()-swiped<400){e.stop
 
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='Escape'){if(enq.classList.contains('on'))enquire(false);else menu(false);}
-  if(sheet.classList.contains('on')||enq.classList.contains('on'))return;
-  if(e.key==='ArrowLeft')go(cur-1);
-  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='Escape'){if(full)fullscreen(false);else if(enq.classList.contains('on'))inquire(false);else menu(false);return;}
+  if(e.target===seek||enq.classList.contains('on'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}
 });
 
 /* ---------- tilt: the real gyroscope, with finger and swipes as a second hand ---------- */
@@ -797,7 +1061,7 @@ function frame(now){
   const t=(now-t0)/1000,idle=calm()?0:1;
   const finger=clamp(1-(now-touch.t)/2600,0,1);                          // a touch fades out after a moment
   const sp=track.scrollLeft/Math.max(1,track.clientWidth);               // swiping pictures throws the light sideways
-  if(swing.sp!=null) swing.x+=clamp((sp-swing.sp)*5.5,-.6,.6); swing.sp=sp;
+  if(!calm()&&swing.sp!=null) swing.x+=clamp((sp-swing.sp)*5.5,-.6,.6); swing.sp=sp;
   swing.x=clamp(swing.x,-1.1,1.1)*.93; swing.y=clamp(swing.y,-1.1,1.1)*.93;
   const still=idle*(gyro.on?0:1);                                        // with a real gyroscope the hand itself is the drift
   const dx=still*(.20*Math.sin(t*.31)+.07*Math.sin(t*1.27+1.3)),dy=still*(.17*Math.cos(t*.23)+.06*Math.sin(t*1.61+.4));
@@ -805,24 +1069,16 @@ function frame(now){
   aim.y=clamp((gyro.on?gyro.y:0)+touch.y*finger*(gyro.on?.35:1)+swing.y*(gyro.on?.4:1)+dy,-1.3,1.3);
   if(window.__tilt){ aim.x=window.__tilt[0]; aim.y=window.__tilt[1]; }
   const ease=gyro.on?.16:.085; tilt.x+=(aim.x-tilt.x)*ease; tilt.y+=(aim.y-tilt.y)*ease;
-  if(B&&!enq.classList.contains('on')){ try{ drawGlass(); }catch(e){} }
+  if(B&&!full&&!enq.classList.contains('on')){ try{ drawGlass(); }catch(e){} }
 }
 // pinching must not change the layout either
 ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
-// the name fades away when nobody has touched anything for 5 seconds, and returns on the next touch
-let idleT=0;
-function awake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(()=>document.body.classList.add('idle'),5000); }
-['pointerdown','pointermove','touchstart','keydown','wheel'].forEach(n=>addEventListener(n,awake,{passive:true}));
-track.addEventListener('scroll',()=>{ if(!enq.classList.contains('on')) awake(); },{passive:true});
-awake();
-addEventListener('pointerdown',()=>{ const v=track.children[cur]&&track.children[cur].querySelector('video'); if(v&&v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },{passive:true});
+addEventListener('pointerdown',e=>{ if(e.target.closest('.cue')||seeking!==null)return; const v=track.children[cur]&&track.children[cur].querySelector('video'); if(v&&v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },{passive:true});
 // a film that says it is playing but has not left its first picture for about eight seconds gets a fresh start (twice at most)
 setInterval(()=>{ const v=track.children[cur]&&track.children[cur].querySelector('video'); if(!v||v.paused||v._gone||document.hidden) return;
   if(v.currentTime>T0+1||v.currentTime!==v._lt){ v._lt=v.currentTime; v._st=0; return; }
   v._st=(v._st||0)+1; if(v._st>=5&&(v._rl||0)<2){ v._st=0; v._rl=(v._rl||0)+1; v.load(); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },1500);
-matchMedia('(max-aspect-ratio:11/10)').addEventListener('change',()=>{ const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; show(view,svc); });
-addEventListener('load',awake);                                   // the 5 seconds start once the page is really there
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) awake(); });
+matchMedia('(max-aspect-ratio:11/10)').addEventListener('change',()=>{ if(full)return; const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; show(view,svc); });
 build(HOME,'Slide');
 listPin();
 sizeAll();
