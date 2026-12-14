@@ -21,15 +21,15 @@ button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </head>
 <body>
 <script>
-(function(){var BUILD='27';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='28';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
 <style>
 main{position:relative;z-index:1;width:100%;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;animation:reveal 1.4s cubic-bezier(.22,.7,.25,1) backwards;touch-action:pan-x;
--webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease),width .65s var(--ease)}
+-webkit-clip-path:inset(0 0 0 0 round var(--r));clip-path:inset(0 0 0 0 round var(--r));transition:clip-path .5s var(--ease),-webkit-clip-path .5s var(--ease),width .65s var(--ease),height .65s var(--ease)}
 /* enquire open: the whole frame gets narrower and stays on the left. The work is never hidden. */
-body.enq-on main{width:calc(100%*var(--f))}
+body.enq-on main{width:calc(100%*var(--ew,var(--f)));height:calc(100%*var(--eh,1))}
 /* services open: the picture ends just above the sheet and keeps its round corners */
 main.back{-webkit-clip-path:inset(0 0 var(--sh,0px) 0 round var(--r));clip-path:inset(0 0 var(--sh,0px) 0 round var(--r))}
 main.live{transition:none}
@@ -116,7 +116,7 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 .big{display:block;font-size:var(--big);line-height:1.08}
 @media (min-aspect-ratio:11/10){.sheet .big{font-size:clamp(40px,8.2vmin,76px)}.top{margin-bottom:calc(var(--pad)*.6)}}
 .dim{color:#6f6f6f}
-/* services with the work still in view. ?sheet=glass (default) | type | letters | cut */
+/* services with the work still in view. ?sheet=type (default) | glass | letters | cut */
 html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,0px));padding-bottom:var(--pad);transform:translateY(calc(100% + 60px))}
 html:not([data-sheet=cut]) main.back h1,html:not([data-sheet=cut]) main.back .grab{opacity:0}
 /* glass: a pane of frosted glass inside the frame. The picture or the reel keeps playing through it. */
@@ -148,7 +148,25 @@ html .sheet.on{transform:none}
 .enq{position:absolute;z-index:3;top:0;bottom:0;right:0;left:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--f));box-sizing:border-box;color:var(--ink);container-type:inline-size;
 padding:calc(var(--edge) + env(safe-area-inset-top,0px)) calc(var(--pad)*.7 + env(safe-area-inset-right,0px)) calc(var(--pad) + env(safe-area-inset-bottom,0px)) calc(var(--pad)*.7);
 display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateX(26px);visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
-.enq.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .65s var(--ease) .1s,visibility 0s}
+.enq.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .65s var(--ease) .1s,visibility 0s,top .65s var(--ease),left .65s var(--ease)}
+/* phones: three ways to keep a lot of the picture while someone writes. While typing, the picture gets
+   smaller and the form moves up, so the keyboard never covers the fields. */
+@media (max-aspect-ratio:11/10){
+html[data-enq=side] body{--ew:.34;--eh:1}
+html[data-enq=stack] body{--ew:1;--eh:.46}
+html[data-enq=stagger] body{--ew:.68;--eh:.45}
+html[data-enq=corner] body{--ew:.56;--eh:.3}
+html[data-enq=stack] body.typing,html[data-enq=stagger] body.typing{--eh:.2}
+html[data-enq=corner] body.typing{--ew:.34}
+html[data-enq=corner] body.enq-on main{height:calc((100vw - var(--edge)*2)*var(--ew))}
+html[data-enq=stack] .enq{left:0;top:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--eh));padding-top:0}
+html[data-enq=stagger] .enq,html[data-enq=corner] .enq{right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,0px));background:#f2f2f1;border-radius:var(--r);padding:4px calc(var(--pad)*.7) var(--pad)}
+html[data-enq=stagger] .enq{left:26%;top:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--eh))}
+html[data-enq=corner] .enq{left:calc(var(--edge) + (100vw - var(--edge)*2)*var(--ew));top:calc(var(--edge) + (100vw - var(--edge)*2)*var(--ew))}
+html[data-enq=corner] .field input,html[data-enq=corner] .field textarea{font-size:16px}
+html[data-enq=stack] .enq-list button,html[data-enq=stagger] .enq-list button{font-size:clamp(22px,11.5cqi,36px)}
+html[data-enq=stack] .enq-list,html[data-enq=stagger] .enq-list{margin:2px 0 14px}
+}
 .enq-top{display:flex;justify-content:space-between;line-height:44px}
 .enq form{display:flex;flex-direction:column;width:100%;max-width:540px;margin:0}
 .enq-list{display:flex;flex-direction:column;margin:clamp(4px,2vmin,22px) 0 clamp(16px,3.2vmin,34px)}
@@ -246,7 +264,7 @@ const G=['grass-wide.jpg','grass-tall.jpg'],R=['reel-wide.jpg','reel-tall.jpg'];
 const V=['reel.mp4','reel-portrait.mp4'];            // the colour reel, landscape and portrait
 const CH=[0,749/24,1441/24];                         // where its three chapters start, in seconds
 const SV=[
- {name:'color grading',note:'',frames:[[V,'','Colour reel, chapter one.',0],[V,'','Colour reel, chapter two.',1],[V,'','Colour reel, chapter three.',2]]},
+ {name:'color grading',note:'',frames:[[V,'','The colour reel.',-1]]},
  {name:'photography',note:'',frames:[[G,'g','A person falling back into windswept grass beneath a blue sky.'],[G,'shoes','Brown shoes and yellow socks lifted above the grass.'],[G,'sleeve','A hand reaching up from the tall grass.']]},
  {name:'retouching',note:'placeholder · no retouch work supplied yet',frames:[[G,'zface','Placeholder retouch detail: the face, close.'],[G,'zlace','Placeholder retouch detail: laces and leather, close.'],[G,'zhand','Placeholder retouch detail: the hand, close.']]}
 ];
@@ -277,7 +295,7 @@ function paletteOf(img,n){
   const x=c.getContext('2d',{willReadFrequently:true});
   try{ x.drawImage(img,src[0],src[1],src[2],src[3],0,0,S,S); var d=x.getImageData(0,0,S,S).data; }catch(e){ return null; }
   const px=[]; for(let i=0;i<d.length;i+=4) px.push([d[i],d[i+1],d[i+2]]);
-  const K=6,by=px.slice().sort((a,b)=>(a[0]*3+a[1]*6+a[2])-(b[0]*3+b[1]*6+b[2]));
+  const K=Math.max(6,n),by=px.slice().sort((a,b)=>(a[0]*3+a[1]*6+a[2])-(b[0]*3+b[1]*6+b[2]));
   let cen=[...Array(K)].map((_,i)=>by[Math.floor((i+.5)/K*by.length)].slice()),cnt;
   for(let it=0;it<9;it++){
     const sum=cen.map(()=>[0,0,0]); cnt=cen.map(()=>0);
@@ -304,7 +322,7 @@ function paint(){
 }
 
 /* ---------- slides ---------- */
-const split=n=>n===3?[2,3,2]:Array(n).fill(2);
+const split=n=>n===1?[7]:n===3?[2,3,2]:Array(n).fill(2);
 function build(frames,label){
   for(const k of [...texs.keys()]) if(k.tagName){ B&&B.g.deleteTexture(texs.get(k)); texs.delete(k); }   // old video frames
   track.innerHTML='';
@@ -339,7 +357,7 @@ function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-cu
 function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:calm()?'auto':'smooth'});mark(i);}
 track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count)mark(i);},{passive:true});
 track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;if(enq.classList.contains('on')){enquire(false);return;}const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=track.children[cur]&&track.children[cur].querySelector('video');
-  if(v&&x>.33&&x<.67){v.muted=!v.muted;return;}go(cur+(x<.5?-1:1));});
+  if(v&&(count===1||(x>.33&&x<.67))){v.muted=!v.muted;return;}go(cur+(x<.5?-1:1));});
 let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
 
 function show(next,n){
@@ -351,8 +369,8 @@ function show(next,n){
   $('all').hidden=!proj;
   main.classList.remove('cut');void main.offsetWidth;main.classList.add('cut');
 }
-const SHEET=(new URLSearchParams(location.search).get('sheet')||'glass').toLowerCase();
-document.documentElement.dataset.sheet=['glass','type','letters','cut'].includes(SHEET)?SHEET:'glass';
+const SHEET=(new URLSearchParams(location.search).get('sheet')||'type').toLowerCase();
+document.documentElement.dataset.sheet=['glass','type','letters','cut'].includes(SHEET)?SHEET:'type';
 const CUT=document.documentElement.dataset.sheet==='cut';
 const sheetH=()=>sheet.offsetHeight+(CUT?0:60);
 // v = how many px of the sheet are on screen. The picture is cut that far up, plus the white gap.
@@ -365,14 +383,21 @@ function menu(open){
   if(open){reveal(sheetH());$('shut').focus({preventScroll:true});}
   kick(0,open?-.7:.5);
 }
-let cycle=0;
+const ENQ=(new URLSearchParams(location.search).get('enq')||'stagger').toLowerCase();
+document.documentElement.dataset.enq=['stagger','stack','corner','side'].includes(ENQ)?ENQ:'stagger';
+// while the frame changes shape, keep the same picture in place and the glass lens true
+function settle(){const t1=performance.now();(function hold(){track.scrollLeft=cur*track.clientWidth;srcOf=new WeakMap();if(performance.now()-t1<850)requestAnimationFrame(hold);else{paint();sizeAll();}})();}
+let cycle=0,typeT=0;
+function typing(on){if(document.body.classList.contains('typing')===on)return;document.body.classList.toggle('typing',on);settle();}
+enq.addEventListener('focusin',e=>{if(e.target.matches('input,textarea')){clearTimeout(typeT);typing(true);}});
+enq.addEventListener('focusout',()=>{clearTimeout(typeT);typeT=setTimeout(()=>{const a=document.activeElement;if(!(a&&enq.contains(a)&&a.matches('input,textarea')))typing(false);},140);});
 function enquire(open){
   if(open===enq.classList.contains('on')) return;
   document.body.classList.toggle('enq-on',open);enq.classList.toggle('on',open);enq.setAttribute('aria-hidden',!open);
   if(open)[...$('picks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(view==='project'?svc:0)));
   else if(document.activeElement&&enq.contains(document.activeElement)) document.activeElement.blur();
-  // while the frame changes width, keep the same picture in place and the glass lens true
-  const t1=performance.now();(function hold(){track.scrollLeft=cur*track.clientWidth;srcOf=new WeakMap();if(performance.now()-t1<850)requestAnimationFrame(hold);else{paint();sizeAll();}})();
+  if(!open) document.body.classList.remove('typing');
+  settle();
   // the work keeps moving while someone writes to you
   clearInterval(cycle);if(open&&!calm())cycle=setInterval(()=>{const v=track.children[cur]&&track.children[cur].querySelector('video');if(!v||v.paused)go(cur+1);},5200);
   kick(open?.5:-.4,open?-.8:.6);
