@@ -25,7 +25,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='39';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='40';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -128,6 +128,10 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 /* services with the work still in view. ?sheet=type (default) | glass | letters | cut */
 html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u))));padding-bottom:var(--pad);transform:translateY(calc(100% + calc(60*var(--u))))}
 html:not([data-sheet=cut]) main.back h1,html:not([data-sheet=cut]) main.back .grab{opacity:0}
+/* while the services are shown the name steps out, so nothing sits over the middle of the work.
+   It fades back on the work when the list closes. Only the small handle line stays above the list. */
+html:not([data-sheet=cut]) .sheet .top span{display:none}
+.scrim{touch-action:none}
 /* glass: a pane of frosted glass inside the frame. The picture or the reel keeps playing through it. */
 [data-sheet=glass] .sheet{border-radius:var(--r);background:rgb(255 255 255/.5);-webkit-backdrop-filter:blur(calc(20*var(--u))) saturate(1.8);backdrop-filter:blur(calc(20*var(--u))) saturate(1.8);box-shadow:inset 0 0 0 calc(1*var(--u)) rgb(255 255 255/.5),inset 0 calc(1*var(--u)) 0 rgb(255 255 255/.85),0 calc(-6*var(--u)) calc(30*var(--u)) rgb(0 10 20/.14)}
 [data-sheet=glass] .dim{color:rgb(22 22 22/.55)}
@@ -550,6 +554,27 @@ sheet.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;});
 sheet.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
 const drop=()=>{if(y0==null)return;y0=null;sheet.classList.remove('dragging');main.classList.remove('live');if(dy>70){menu(false);}else{sheet.style.transform='';reveal(sheetH());}};
 sheet.addEventListener('pointerup',drop);sheet.addEventListener('pointercancel',drop);sheet.addEventListener('pointerleave',drop);
+// the same pull works from anywhere on the work above the list, not only on the list
+scrim.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;});
+scrim.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
+scrim.addEventListener('pointerup',drop);scrim.addEventListener('pointercancel',drop);
+
+/* trackpad (two fingers) and mouse wheel.
+   Up over the name opens the services. Down anywhere closes them. Sideways still moves through the pictures.
+   One action per gesture: the glide that follows on a Mac never opens and closes in a row. */
+let wAcc=0,wLast=0,wDir=0,wDone=false;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey) return;                                             // pinch, not a swipe
+  const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1,dy=e.deltaY*k,dx=e.deltaX*k,now=performance.now();
+  if(Math.abs(dy)<=Math.abs(dx)||!dy) return;                       // sideways: the pictures, as before
+  const dir=Math.sign(dy);
+  if(now-wLast>200||dir!==wDir){ wAcc=0; wDone=false; }             // a new gesture
+  wLast=now; wDir=dir;
+  if(wDone||enq.classList.contains('on')) return;
+  const open=sheet.classList.contains('on');
+  if(!open&&dir>0&&e.clientY>=nameBtn.getBoundingClientRect().top-26*unit()){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
+  else if(open&&dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; menu(false); } }
+},{passive:true});
 // swipe up from the name or the little line to open it. The sheet follows the finger.
 let pu=null;
 main.addEventListener('pointerdown',e=>{
