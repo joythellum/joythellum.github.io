@@ -2,26 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <title>joythellum · open the name</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&amp;display=swap">
 <style>
-:root{--f:.56;--edge:clamp(5px,.85vmin,10px);--r:clamp(16px,3vmin,34px);--wm:10.1vmin;--wb:max(16px,2.45vmin);--pad:clamp(20px,3.4vmin,40px);--sm:clamp(15px,2.1vmin,21px);--big:clamp(40px,11.5vmin,104px);--ink:#161616;--ease:cubic-bezier(.22,.72,.24,1)}
+:root{--u:1px;--f:.56;--edge:clamp(calc(5*var(--u)),.85vmin,calc(10*var(--u)));--r:clamp(calc(16*var(--u)),3vmin,calc(34*var(--u)));--wm:10.1vmin;--wb:max(calc(16*var(--u)),2.45vmin);--pad:clamp(calc(20*var(--u)),3.4vmin,calc(40*var(--u)));--sm:clamp(calc(15*var(--u)),2.1vmin,calc(21*var(--u)));--big:clamp(calc(40*var(--u)),11.5vmin,calc(104*var(--u)));--ink:#161616;--ease:cubic-bezier(.22,.72,.24,1)}
 html,body{margin:0;height:100%;background:#fff;overscroll-behavior:none;overflow:clip}
 body{height:100dvh;box-sizing:border-box;position:relative;color:#fff;font:660 var(--sm)/1.2 Jost,sans-serif;letter-spacing:-.012em;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
-padding:max(var(--edge),env(safe-area-inset-top,0px)) max(var(--edge),env(safe-area-inset-right,0px)) max(var(--edge),env(safe-area-inset-bottom,0px)) max(var(--edge),env(safe-area-inset-left,0px))}
+padding:max(var(--edge),env(safe-area-inset-top,calc(0*var(--u)))) max(var(--edge),env(safe-area-inset-right,calc(0*var(--u)))) max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u)))) max(var(--edge),env(safe-area-inset-left,calc(0*var(--u))))}
 button{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:left}
-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-@media (max-aspect-ratio:11/10){:root{--f:.34}}
+button:focus-visible{outline:calc(2*var(--u)) solid currentColor;outline-offset:calc(2*var(--u))}
+@media (max-aspect-ratio:11/10){:root{--f:.34;--u:calc(100vw/390)}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <script>
-(function(){var BUILD='29';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='30';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -31,7 +32,7 @@ main{position:relative;z-index:1;width:100%;height:100%;border-radius:var(--r);o
 /* enquire open: the whole frame gets narrower and stays on the left. The work is never hidden. */
 body.enq-on main{width:calc(100%*var(--ew,var(--f)));height:calc(100%*var(--eh,1))}
 /* services open: the picture ends just above the sheet and keeps its round corners */
-main.back{-webkit-clip-path:inset(0 0 var(--sh,0px) 0 round var(--r));clip-path:inset(0 0 var(--sh,0px) 0 round var(--r))}
+main.back{-webkit-clip-path:inset(0 0 var(--sh,calc(0*var(--u))) 0 round var(--r));clip-path:inset(0 0 var(--sh,calc(0*var(--u))) 0 round var(--r))}
 main.live{transition:none}
 main.cut{animation:cut .5s var(--ease)}
 .track{position:absolute;inset:0;touch-action:pan-x;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;animation:settle 2s cubic-bezier(.22,.7,.25,1) backwards}
@@ -54,19 +55,22 @@ main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;b
 .zhand{object-position:50% 50%;transform:scale(4);transform-origin:78% 44%}
 }
 /* progress bar: every picture owns a few segments and fills them with its own colours */
-.bar{position:absolute;z-index:4;top:max(2px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex}
-.bar button{display:flex;height:44px;align-items:center}
-.bar i{display:block;width:clamp(14px,1.9vmin,20px);height:clamp(5px,.7vmin,7px);background:#fff;opacity:.5;transition:background-color .45s linear,opacity .45s}
+.bar{position:absolute;z-index:4;top:max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u))));left:50%;transform:translateX(-50%);display:flex}
+.bar button{display:flex;height:calc(44*var(--u));align-items:center}
+.bar i{display:block;width:clamp(calc(14*var(--u)),1.9vmin,calc(20*var(--u)));height:clamp(calc(5*var(--u)),.7vmin,calc(7*var(--u)));background:#fff;opacity:.5;transition:background-color .45s linear,opacity .45s}
 .bar button.lit i{opacity:1;background:var(--c,#fff)}
-.note{position:absolute;z-index:4;top:calc(max(2px,env(safe-area-inset-top,0px)) + 44px);left:var(--pad);right:var(--pad);text-align:center;font-size:11px;font-weight:500;letter-spacing:.02em;text-shadow:0 1px 4px rgb(0 0 0/.45)}
+.note{position:absolute;z-index:4;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(44*var(--u)));left:var(--pad);right:var(--pad);text-align:center;font-size:calc(11*var(--u));font-weight:500;letter-spacing:.02em;text-shadow:0 calc(1*var(--u)) calc(4*var(--u)) rgb(0 0 0/.45)}
 h1{position:absolute;z-index:4;left:0;right:0;bottom:var(--wb);margin:0;text-align:center;font:660 var(--wm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .025em .12em rgb(8 22 4/.22);pointer-events:none}
 h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.12em .2em 0;animation:lift 1.3s 2.4s cubic-bezier(.3,.6,.3,1) 1}
-.grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - 9px);width:30px;height:3px;margin-left:-15px;border-radius:2px;background:#fff;opacity:.75;pointer-events:none;animation:fade .8s 2.6s backwards}
-h1,.grab,.note{transition:opacity .35s}
+.grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - calc(9*var(--u)));width:calc(30*var(--u));height:calc(3*var(--u));margin-left:calc(-15*var(--u));border-radius:calc(2*var(--u));background:#fff;opacity:.75;pointer-events:none;animation:fade .8s 2.6s backwards}
+h1,.grab,.note{transition:opacity .5s}
+/* nobody has touched anything for 5 seconds: the name steps back so the work is seen whole. It never goes away. */
+body.idle h1{opacity:.3;transition:opacity 1.6s}
+body.idle .grab{opacity:.25;transition:opacity 1.6s}
 @media (max-aspect-ratio:11/10){body.enq-on h1,body.enq-on h1 button,body.enq-on .grab,body.enq-on .note{opacity:0;pointer-events:none}}
 @keyframes reveal{from{opacity:0;transform:scale(.975)}}
 @keyframes settle{from{transform:scale(1.045)}}
-@keyframes lift{40%{transform:translateY(-7px)}}
+@keyframes lift{40%{transform:translateY(calc(-7*var(--u)))}}
 @keyframes fade{from{opacity:0}}
 @keyframes cut{from{opacity:0;transform:scale(.975)}}
 </style>
@@ -82,24 +86,25 @@ h1,.grab,.note{transition:opacity .35s}
 <style>
 /* contact: liquid glass. A WebGL lens draws the picture behind the button and bends it at the rim,
    the way a thick piece of clear glass does. No colour is added. If WebGL is missing it falls back to a soft blur. */
-.talk{position:absolute;z-index:5;top:calc(max(2px,env(safe-area-inset-top,0px)) + 4px);right:clamp(8px,1.6vmin,18px);width:clamp(44px,5.8vmin,54px);height:clamp(44px,5.8vmin,54px);border-radius:50%;display:grid;place-items:center;isolation:isolate;
-background:rgb(255 255 255/.12);-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);
-box-shadow:0 5px 16px rgb(0 10 20/.22),0 1px 3px rgb(0 10 20/.18);transition:transform .3s var(--ease);animation:fade .8s 1.6s backwards}
+.talk{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(4*var(--u)));right:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)));width:clamp(calc(44*var(--u)),5.8vmin,calc(54*var(--u)));height:clamp(calc(44*var(--u)),5.8vmin,calc(54*var(--u)));border-radius:50%;display:grid;place-items:center;isolation:isolate;
+background:rgb(255 255 255/.12);-webkit-backdrop-filter:blur(calc(6*var(--u))) saturate(1.5);backdrop-filter:blur(calc(6*var(--u))) saturate(1.5);
+box-shadow:0 calc(5*var(--u)) calc(16*var(--u)) rgb(0 10 20/.22),0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 10 20/.18);transition:transform .3s var(--ease);animation:fade .8s 1.6s backwards}
 .talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .talk:active{transform:scale(1.08)}
 body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
+@media (max-aspect-ratio:11/10){.talk{width:calc(58*var(--u));height:calc(58*var(--u));right:calc(10*var(--u))}}
 .talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
-.talk svg{width:58%;height:58%;overflow:visible;filter:drop-shadow(0 1px 2px rgb(0 10 20/.35))}
+.talk svg{width:56%;height:56%;overflow:visible;filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgb(0 10 20/.35))}
 </style>
 <button class="talk" id="talk" aria-label="Contact joythellum">
 <canvas id="lg" aria-hidden="true"></canvas>
 <svg viewBox="0 0 24 24" aria-hidden="true">
-<path d="M12.4 3.6c4.7 0 8.4 3.1 8.4 7s-3.7 7-8.4 7c-1.2 0-2.3-.2-3.3-.55" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
-<path d="M5.7 14.9C4.6 13.7 4 12.2 4 10.6c0-3.9 3.7-7 8.4-7" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
-<path d="M5.2 14.3 9.6 17.3 1.6 22.4z" fill="#fff"/>
+<rect x="3.2" y="5.6" width="17.6" height="12.8" rx="3.4" fill="none" stroke="#fff" stroke-width="1.7"/>
+<path d="M5.6 9.1Q12 15.2 18.4 9.1" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
 </svg>
 </button>
 
+<a class="ig igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener">instagram</a>
 <h1><button id="name" aria-label="joythellum, open services" aria-expanded="false">joythellum</button></h1>
 <i class="grab"></i>
 </main>
@@ -107,20 +112,20 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <style>
 .scrim{position:absolute;inset:0;z-index:10;width:100%;height:100%;display:none}
 .scrim.on{display:block}
-.sheet{position:absolute;z-index:12;left:0;right:0;bottom:0;background:#fff;color:var(--ink);isolation:isolate;border-radius:calc(var(--r) + var(--edge)) calc(var(--r) + var(--edge)) 0 0;box-sizing:border-box;padding:10px calc(var(--pad) + var(--edge)) calc(var(--pad) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;transform:translateY(102%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;touch-action:none;box-shadow:0 -10px 40px rgb(0 0 0/.08)}
+.sheet{position:absolute;z-index:12;left:0;right:0;bottom:0;background:#fff;color:var(--ink);isolation:isolate;border-radius:calc(var(--r) + var(--edge)) calc(var(--r) + var(--edge)) 0 0;box-sizing:border-box;padding:calc(10*var(--u)) calc(var(--pad) + var(--edge)) calc(var(--pad) + env(safe-area-inset-bottom,calc(0*var(--u))));display:flex;flex-direction:column;transform:translateY(102%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;touch-action:none;box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgb(0 0 0/.08)}
 .sheet.on{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
 .sheet.dragging{transition:none}
-.top{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-bottom:var(--pad);text-align:center}
-.top i{display:block;width:30px;height:3px;border-radius:2px;background:var(--ink);opacity:.3}
+.top{display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--u));width:100%;margin-bottom:var(--pad);text-align:center}
+.top i{display:block;width:calc(30*var(--u));height:calc(3*var(--u));border-radius:calc(2*var(--u));background:var(--ink);opacity:.3}
 .top span{font-size:var(--wm);line-height:1}
 .big{display:block;font-size:var(--big);line-height:1.08}
-@media (min-aspect-ratio:11/10){.sheet .big{font-size:clamp(40px,8.2vmin,76px)}.top{margin-bottom:calc(var(--pad)*.6)}}
+@media (min-aspect-ratio:11/10){.sheet .big{font-size:clamp(calc(40*var(--u)),8.2vmin,calc(76*var(--u)))}.top{margin-bottom:calc(var(--pad)*.6)}}
 .dim{color:#6f6f6f}
 /* services with the work still in view. ?sheet=type (default) | glass | letters | cut */
-html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,0px));padding-bottom:var(--pad);transform:translateY(calc(100% + 60px))}
+html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u))));padding-bottom:var(--pad);transform:translateY(calc(100% + calc(60*var(--u))))}
 html:not([data-sheet=cut]) main.back h1,html:not([data-sheet=cut]) main.back .grab{opacity:0}
 /* glass: a pane of frosted glass inside the frame. The picture or the reel keeps playing through it. */
-[data-sheet=glass] .sheet{border-radius:var(--r);background:rgb(255 255 255/.5);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5),inset 0 1px 0 rgb(255 255 255/.85),0 -6px 30px rgb(0 10 20/.14)}
+[data-sheet=glass] .sheet{border-radius:var(--r);background:rgb(255 255 255/.5);-webkit-backdrop-filter:blur(calc(20*var(--u))) saturate(1.8);backdrop-filter:blur(calc(20*var(--u))) saturate(1.8);box-shadow:inset 0 0 0 calc(1*var(--u)) rgb(255 255 255/.5),inset 0 calc(1*var(--u)) 0 rgb(255 255 255/.85),0 calc(-6*var(--u)) calc(30*var(--u)) rgb(0 10 20/.14)}
 [data-sheet=glass] .dim{color:rgb(22 22 22/.55)}
 /* type: no panel at all. White words straight on the work, over a soft shadow. */
 [data-sheet=type] .sheet{border-radius:0 0 var(--r) var(--r);background:linear-gradient(transparent,rgb(6 17 4/.5) 26%,rgb(6 17 4/.74));box-shadow:none;color:#fff;padding-top:14vh;text-shadow:0 .03em .16em rgb(8 22 4/.3)}
@@ -132,6 +137,11 @@ html:not([data-sheet=cut]) main.back h1,html:not([data-sheet=cut]) main.back .gr
 [data-sheet=letters] .dim{color:#4a4a4a}
 html .sheet.on{transform:none}
 #all[hidden]{display:none}
+.ig{display:inline-block;align-self:flex-start;margin-top:calc(14*var(--u));font-size:var(--sm);line-height:calc(30*var(--u));color:inherit;text-decoration:none;opacity:.62;-webkit-tap-highlight-color:transparent}
+.enq .ig{align-self:center;margin-top:calc(8*var(--u));color:#4c4c4c;opacity:1;font-weight:500}
+.igc{display:none;position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(12*var(--u)));left:var(--pad);margin:0;opacity:.9;text-shadow:0 calc(1*var(--u)) calc(4*var(--u)) rgb(0 0 0/.35);transition:opacity .3s}
+html[data-ig=corner] .igc{display:block}
+body.enq-on .igc,main.back .igc{opacity:0;pointer-events:none}
 </style>
 <button class="scrim" id="scrim" aria-label="Back to the work"></button>
 <nav class="sheet" id="sheet" aria-label="Services">
@@ -141,59 +151,64 @@ html .sheet.on{transform:none}
 <button class="big" data-go="1">photography</button>
 <button class="big" data-go="2">retouching</button>
 <button class="big dim" data-go="enquire">enquire</button>
+<a class="ig" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener">instagram</a>
 </nav>
 
 <style>
 /* enquire: a quiet form on the white, to the right of the picture. Lowercase, no boxes. */
 .enq{position:absolute;z-index:3;top:0;bottom:0;right:0;left:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--f));box-sizing:border-box;color:var(--ink);container-type:inline-size;
-padding:calc(var(--edge) + env(safe-area-inset-top,0px)) calc(var(--pad)*.7 + env(safe-area-inset-right,0px)) calc(var(--pad) + env(safe-area-inset-bottom,0px)) calc(var(--pad)*.7);
-display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateX(26px);visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
+padding:calc(var(--edge) + env(safe-area-inset-top,calc(0*var(--u)))) calc(var(--pad)*.7 + env(safe-area-inset-right,calc(0*var(--u)))) calc(var(--pad) + env(safe-area-inset-bottom,calc(0*var(--u)))) calc(var(--pad)*.7);
+display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateX(calc(26*var(--u)));visibility:hidden;transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
 .enq.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s .2s,transform .65s var(--ease) .1s,visibility 0s,top .65s var(--ease),left .65s var(--ease)}
 /* phones: three ways to keep a lot of the picture while someone writes. While typing, the picture gets
    smaller and the form moves up, so the keyboard never covers the fields. */
 @media (max-aspect-ratio:11/10){
 html[data-enq=side] body{--ew:.34;--eh:1}
-html[data-enq=stack] body{--ew:1;--eh:.46}
-html[data-enq=stack] body.typing{--eh:.16}
+html[data-enq=stack] body{--ew:1;--eh:.44}
+html[data-enq=stack] body.typing{--eh:.13}
 html[data-enq=stagger] body{--ew:.68;--eh:.45}
 html[data-enq=corner] body{--ew:.56;--eh:.3}
 html[data-enq=stagger] body.typing{--eh:.2}
 html[data-enq=corner] body.typing{--ew:.34}
 html[data-enq=corner] body.enq-on main{height:calc((100vw - var(--edge)*2)*var(--ew))}
 html[data-enq=stack] .enq{left:0;top:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--eh));padding-top:0}
-html[data-enq=stagger] .enq,html[data-enq=corner] .enq{right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,0px));background:#f2f2f1;border-radius:var(--r);padding:4px calc(var(--pad)*.7) var(--pad)}
+html[data-enq=stagger] .enq,html[data-enq=corner] .enq{right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u))));background:#f2f2f1;border-radius:var(--r);padding:calc(4*var(--u)) calc(var(--pad)*.7) var(--pad)}
 html[data-enq=stagger] .enq{left:26%;top:calc(var(--edge)*2 + (100% - var(--edge)*2)*var(--eh))}
 html[data-enq=corner] .enq{left:calc(var(--edge) + (100vw - var(--edge)*2)*var(--ew));top:calc(var(--edge) + (100vw - var(--edge)*2)*var(--ew))}
-html[data-enq=corner] .field input,html[data-enq=corner] .field textarea{font-size:16px}
-html[data-enq=stagger] .enq-list button{font-size:clamp(22px,11.5cqi,36px)}
-html[data-enq=stagger] .enq-list{margin:2px 0 14px}
-/* picture on top (the chosen phone layout) */
-html[data-enq=stack] .enq-list button{font-size:clamp(22px,8.4cqi,34px)}
-html[data-enq=stack] .enq-list{margin:0 0 12px}
-html[data-enq=stack] .field{margin-bottom:10px}
-html[data-enq=stack] .field textarea{height:3.5em}
+html[data-enq=corner] .field input,html[data-enq=corner] .field textarea{font-size:calc(16*var(--u))}
+html[data-enq=stagger] .enq-list button{font-size:clamp(calc(22*var(--u)),11.5cqi,calc(36*var(--u)))}
+html[data-enq=stagger] .enq-list{margin:calc(2*var(--u)) 0 calc(14*var(--u))}
+/* picture on top (the chosen phone layout). Inside the form one unit follows the screen width AND its height,
+   so the send button is on screen on short phones too, at any page zoom. */
+html[data-enq=stack] .enq{--u:min(calc(100vw/390),calc(100vh/820));--u:min(calc(100vw/390),calc(100svh/820))}
+html[data-enq=stack] .enq-top{line-height:calc(38*var(--u));font-size:calc(15*var(--u))}
+html[data-enq=stack] .enq-list button{font-size:calc(28*var(--u))}
+html[data-enq=stack] .enq-list{margin:0 0 calc(8*var(--u))}
+html[data-enq=stack] .field{margin-bottom:calc(8*var(--u))}
+html[data-enq=stack] .field textarea{height:2.7em}
+html[data-enq=stack] .enq .ig{font-size:calc(15*var(--u))}
 /* the name stays on the picture; it only steps back while someone types */
 html[data-enq=stack] body.enq-on:not(.typing) h1{opacity:1}
 html[data-enq=stack] body.enq-on:not(.typing) h1 button{opacity:1;pointer-events:auto}
 html[data-enq=stack] body.enq-on:not(.typing) .grab{opacity:.75}
 /* typing: the change is instant, so the phone measures the field where it will really be when the keyboard comes up */
 body.typing main,body.typing .enq.on{transition:none}
-html[data-enq=stack] body.typing .enq-list button{font-size:22px}
-html[data-enq=stack] body.typing .enq-list{margin:0 0 6px}
-html[data-enq=stack] body.typing .enq-top{line-height:34px}
+html[data-enq=stack] body.typing .enq-list button{font-size:calc(18*var(--u))}
+html[data-enq=stack] body.typing .enq-list{margin:0 0 calc(6*var(--u))}
+html[data-enq=stack] body.typing .enq-top{line-height:calc(32*var(--u))}
 }
-.enq-top{display:flex;justify-content:space-between;line-height:44px}
-.enq form{display:flex;flex-direction:column;width:100%;max-width:540px;margin:0}
-.enq-list{display:flex;flex-direction:column;margin:clamp(4px,2vmin,22px) 0 clamp(16px,3.2vmin,34px)}
-.enq-list button{font-size:26px;font-size:clamp(22px,13.2cqi,66px);line-height:1.1;color:#a3a3a3;transition:color .2s}
+.enq-top{display:flex;justify-content:space-between;line-height:calc(44*var(--u))}
+.enq form{display:flex;flex-direction:column;width:100%;max-width:calc(540*var(--u));margin:0}
+.enq-list{display:flex;flex-direction:column;margin:clamp(calc(4*var(--u)),2vmin,calc(22*var(--u))) 0 clamp(calc(16*var(--u)),3.2vmin,calc(34*var(--u)))}
+.enq-list button{font-size:calc(26*var(--u));font-size:clamp(calc(22*var(--u)),13.2cqi,calc(66*var(--u)));line-height:1.1;color:#a3a3a3;transition:color .2s}
 .enq-list [aria-pressed=true]{color:var(--ink)}
-.field{display:block;margin:0 0 14px}
-.field span{display:block;font-size:12px;font-weight:500;color:#8a8a8a;letter-spacing:.01em}
-.field input,.field textarea{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid #dcdcdc;border-radius:0;background:none;padding:5px 0 8px;margin:0;font:500 17px/1.3 Jost,sans-serif;letter-spacing:0;color:var(--ink);outline:none;resize:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;transition:border-color .2s}
+.field{display:block;margin:0 0 calc(14*var(--u))}
+.field span{display:block;font-size:calc(12*var(--u));font-weight:500;color:#8a8a8a;letter-spacing:.01em}
+.field input,.field textarea{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:calc(1.5*var(--u)) solid #dcdcdc;border-radius:0;background:none;padding:calc(5*var(--u)) 0 calc(8*var(--u));margin:0;font:500 calc(17*var(--u))/1.3 Jost,sans-serif;letter-spacing:0;color:var(--ink);outline:none;resize:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;transition:border-color .2s}
 .field input:focus,.field textarea:focus{border-color:var(--ink)}
-.send{display:grid;place-items:center;width:100%;height:clamp(50px,7vmin,64px);border-radius:999px;margin-top:8px;background:var(--ink);color:#fff;text-align:center;transition:transform .25s var(--ease),background-color .2s}
+.send{display:grid;place-items:center;width:100%;height:clamp(calc(50*var(--u)),7vmin,calc(64*var(--u)));border-radius:calc(999*var(--u));margin-top:calc(8*var(--u));background:var(--ink);color:#fff;text-align:center;transition:transform .25s var(--ease),background-color .2s}
 .send:active{transform:scale(.985)}
-.fine{margin:10px 0 0;font-size:11px;font-weight:500;line-height:1.35;color:#8a8a8a}
+.fine{margin:calc(10*var(--u)) 0 0;font-size:calc(11*var(--u));font-weight:500;line-height:1.35;color:#8a8a8a}
 </style>
 <aside class="enq" id="enq" aria-label="Enquire" aria-hidden="true">
 <div class="enq-top"><span>enquire</span><button id="enqShut" type="button">close</button></div>
@@ -207,6 +222,7 @@ html[data-enq=stack] body.typing .enq-top{line-height:34px}
 <label class="field"><span>subject</span><input id="fSubject" name="subject" enterkeyhint="next"></label>
 <label class="field"><span>what do you need?</span><textarea id="fNeed" name="message" rows="3"></textarea></label>
 <button class="send" id="send" type="submit">send by email</button>
+<a class="ig" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener">or write to me on instagram</a>
 <p class="fine">[placeholder: this opens the visitor's mail app with the message filled in. Your address is not set yet.]</p>
 </form>
 </aside>
@@ -387,7 +403,9 @@ function show(next,n){
 const SHEET=(new URLSearchParams(location.search).get('sheet')||'type').toLowerCase();
 document.documentElement.dataset.sheet=['glass','type','letters','cut'].includes(SHEET)?SHEET:'type';
 const CUT=document.documentElement.dataset.sheet==='cut';
-const sheetH=()=>sheet.offsetHeight+(CUT?0:60);
+const unit=()=>matchMedia('(max-aspect-ratio:11/10)').matches?innerWidth/390:1;   // the size of one design pixel right now
+const sheetH=()=>sheet.offsetHeight+(CUT?0:60*unit());
+document.documentElement.dataset.ig=(new URLSearchParams(location.search).get('ig')||'').toLowerCase();
 // v = how many px of the sheet are on screen. The picture is cut that far up, plus the white gap.
 function reveal(v){ if(!CUT){ main.style.setProperty('--sh','0px'); return; } const mb=main.getBoundingClientRect(); main.style.setProperty('--sh',Math.max(0,v-(innerHeight-mb.bottom)+mb.left).toFixed(1)+'px'); }
 function menu(open){
@@ -570,6 +588,14 @@ function frame(now){
   const ease=gyro.on?.16:.085; tilt.x+=(aim.x-tilt.x)*ease; tilt.y+=(aim.y-tilt.y)*ease;
   if(B&&!enq.classList.contains('on')){ try{ drawGlass(); }catch(e){} }
 }
+// pinching must not change the layout either
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+// the name steps back when nobody has touched anything for 5 seconds, and returns on the next touch
+let idleT=0;
+function awake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(()=>document.body.classList.add('idle'),5000); }
+['pointerdown','pointermove','touchstart','keydown','wheel'].forEach(n=>addEventListener(n,awake,{passive:true}));
+track.addEventListener('scroll',()=>{ if(!enq.classList.contains('on')) awake(); },{passive:true});
+awake();
 build(HOME,'Slide');
 sizeAll();
 requestAnimationFrame(frame);
