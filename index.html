@@ -72,8 +72,8 @@ h1 button{pointer-events:auto;text-align:center;padding:.12em .2em 0;animation:l
 <div class="note" id="note" hidden></div>
 
 <style>
-/* contact: clear glass. No pattern inside it. It bends and brightens whatever picture sits behind it,
-   and only its rim catches the grating colours. */
+/* contact: clear glass. No pattern inside it. It bends and brightens whatever picture sits behind it.
+   Its rim is a bevel of grating, drawn by the shader on the #rim canvas. */
 .talk{position:absolute;z-index:5;top:calc(max(2px,env(safe-area-inset-top,0px)) + 4px);right:clamp(8px,1.6vmin,18px);width:clamp(42px,5.8vmin,54px);height:clamp(42px,5.8vmin,54px);border-radius:50%;display:grid;place-items:center;overflow:hidden;isolation:isolate;
 background:linear-gradient(140deg,rgb(255 255 255/.20),rgb(255 255 255/.03) 46%,rgb(255 255 255/.11));
 -webkit-backdrop-filter:blur(7px) saturate(1.9) brightness(1.14) contrast(1.06);backdrop-filter:blur(7px) saturate(1.9) brightness(1.14) contrast(1.06);
@@ -81,13 +81,10 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 7px 9px -7px rgb(255 255
 .talk:hover{background-color:rgb(255 255 255/.08)}
 .talk:active{transform:scale(.93)}
 .talk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(60% 46% at calc(32% + var(--tx)*9%) calc(20% + var(--ty)*7%),rgb(255 255 255/.5),transparent 70%),radial-gradient(55% 40% at calc(70% - var(--tx)*8%) 88%,rgb(255 255 255/.22),transparent 70%)}
-.talk .rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;padding:1.5px;background:conic-gradient(from calc(210deg + var(--tx)*140deg + var(--ty)*90deg),transparent 0 8%,#8a6bff 12%,#3fd0ff 16%,#62e08a 20%,#f4ee5a 24%,#ffb13d 28%,#ff5b7f 32%,transparent 38% 58%,#ff5b7f 62%,#f4ee5a 67%,#3fd0ff 72%,transparent 78%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.55;transition:opacity .6s}
-.talk.done .rim{opacity:1;animation:ring 2.4s var(--ease) 1}
 .talk svg{width:60%;height:60%;overflow:visible;filter:drop-shadow(0 1px 2px rgb(0 10 20/.35))}
 @keyframes ring{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 </style>
 <button class="talk" id="talk" aria-label="Contact joythellum">
-<span class="rim"></span>
 <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a86f2"/><stop offset=".3" stop-color="#ff4b5c"/><stop offset=".55" stop-color="#ffae2b"/><stop offset=".75" stop-color="#93dd69"/><stop offset="1" stop-color="#4fd2c4"/></linearGradient></defs>
 <path d="M12.4 3.6c4.7 0 8.4 3.1 8.4 7s-3.7 7-8.4 7c-1.2 0-2.3-.2-3.3-.55" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
 <path d="M5.7 14.9C4.6 13.7 4 12.2 4 10.6c0-3.9 3.7-7 8.4-7" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/>
@@ -98,6 +95,9 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 7px 9px -7px rgb(255 255
 <h1><button id="name" aria-label="joythellum, open services" aria-expanded="false">joythellum</button></h1>
 <i class="grab"></i>
 </main>
+
+<!-- edges: the frame of the picture and the rim of the glass button are bevels of diffraction grating -->
+<canvas id="rim" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;animation:fade 1.6s .9s backwards"></canvas>
 
 <style>
 .scrim{position:absolute;inset:0;z-index:10;width:100%;height:100%;display:none}
@@ -156,7 +156,11 @@ uniform vec4 uRect;   // target rectangle in page px (x, y, w, h)
 uniform vec2 uPage;   // page size in px
 uniform vec2 uTilt;   // how far the surface is tilted, about -1..1 on each axis
 uniform float uTime;
-uniform float uMode;  // 0 = soft light on white (background), 1 = holographic foil
+uniform float uMode;  // 0 = soft light on white (background), 1 = holographic foil, 2 = bevelled edges
+uniform vec4 uFrame;  // mode 2: the picture frame in page px (x, y, w, h)
+uniform float uRad;   // mode 2: its corner radius in px
+uniform vec3 uBtn;    // mode 2: the glass button (centre x, centre y, radius) in px
+uniform float uBoost; // mode 2: extra strength for the button rim
 varying vec2 vUv;
 
 // wavelength in nanometres -> approximate RGB. Walks the hue circle the way a real spectrum does:
@@ -172,16 +176,69 @@ float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 
+// Turning the phone does not move the grooves. It moves the lamp and the eye as the screen sees them.
+// a = the real tilt in radians (left-right, front-back).
+vec3 turn(vec3 v, vec2 a){
+  float cx=cos(a.x), sx=sin(a.x), cy=cos(a.y), sy=sin(a.y);
+  v = vec3(cx*v.x - sx*v.z, v.y, sx*v.x + cx*v.z);
+  return vec3(v.x, cy*v.y + sy*v.z, cy*v.z - sy*v.y);
+}
+// One bevelled edge. sd = distance to the edge in px (inside is negative), n2 = which way the edge faces.
+// The grooves run along the edge, so the colour depends on where around the frame you look,
+// and the bright spot slides along the edge as the phone turns.
+vec4 bevel(float sd, vec2 n2, vec2 p, vec3 Lp, vec3 Ep, float wIn, float gain){
+  if(sd>9.||sd<-wIn) return vec4(0.);
+  vec2 n = vec2(n2.x,-n2.y);
+  vec3 N = normalize(vec3(n*.62,.78));                // a bevel leaning outwards by about 38 degrees
+  vec3 T = vec3(-n.y,n.x,0.);                         // along the grooves
+  vec3 G = normalize(cross(N,T));                     // across the grooves
+  vec3 P = vec3(p,0.);
+  vec3 L = normalize(Lp-P), V = normalize(Ep-P);
+  float u = dot(L,G)+dot(V,G), w = dot(L,T)+dot(V,T);
+  vec3 col = vec3(0.);
+  for(int k=0;k<3;k++){
+    float uu = abs(u + (float(k)-1.)*.022);
+    for(int m=1;m<=3;m++){ col += spectrum(1650.*uu/float(m))/(float(m)*float(m)*.55+.45); }
+  }
+  col *= .333;
+  float streak = .27+.73*exp(-w*w*1.3);                 // a room is one lamp plus a lot of soft light from everywhere
+  float zero = exp(-u*u*60.)*exp(-w*w*6.);
+  float mx = max(col.r,max(col.g,col.b));
+  vec3 hue = col/max(mx,1e-3);
+  float prof = sd<=0. ? 1.-smoothstep(0.,wIn,-sd) : exp(-sd/2.4)*.42;   // sharp on the edge, a soft cast on the white
+  float al = clamp(mx*streak*gain,0.,1.)*prof;
+  float wz = clamp(zero*.85,0.,1.)*prof;
+  return vec4(hue*al+vec3(wz), clamp(al+wz,0.,1.));
+}
+
 void main(){
   vec2 px = uRect.xy + vec2(vUv.x, 1.-vUv.y)*uRect.zw;
   float s = min(uPage.x,uPage.y);
   vec2 p = (px - .5*uPage)/s;                         // the surface, centred, short side = 1
   p.y = -p.y;
+  vec2 tiltA = uTilt*.4887;                           // tilt of 1 = 28 degrees
+  vec3 Lp = turn(vec3(.75,1.25,1.7),tiltA);           // the lamp
+  vec3 Ep = turn(vec3(0.,0.,2.3),tiltA);              // the eye
+
+  if(uMode>1.5){
+    // the picture frame: a rounded rectangle
+    vec2 c = uFrame.xy+.5*uFrame.zw, e = px-c, qd = abs(e)-(.5*uFrame.zw-uRad);
+    float sd = length(max(qd,0.))+min(max(qd.x,qd.y),0.)-uRad;
+    vec2 n2 = (qd.x>0.||qd.y>0.) ? normalize(max(qd,0.)) : (qd.x>qd.y ? vec2(1.,0.) : vec2(0.,1.));
+    n2 *= vec2(e.x<0.?-1.:1., e.y<0.?-1.:1.);
+    vec4 o = bevel(sd,n2,p,Lp,Ep,2.6,1.9);
+    // the glass button: a circle
+    vec2 eb = px-uBtn.xy; float lb = length(eb);
+    vec4 b = bevel(lb-uBtn.z, eb/max(lb,1e-3), p,Lp,Ep,2.2,1.5*uBoost);
+    b.a = min(b.a,1.); b *= step(lb,uBtn.z+.5);       // the button rim stays on the button
+    gl_FragColor = clamp(o+b*(1.-o.a),0.,1.);
+    return;
+  }
 
   // 1. The surface. Foil is never flat: a slow bump field bends the normal a little.
   vec2 q = p*mix(1.25,2.6,uMode);
   vec2 bump = vec2(noise(q+vec2(3.1,1.7)+.025*uTime)-.5, noise(q+vec2(7.3,9.2)-.02*uTime)-.5)*mix(.16,.30,uMode);
-  vec3 N = normalize(vec3(uTilt.x*.62+bump.x, -uTilt.y*.62+bump.y, 1.));
+  vec3 N = normalize(vec3(bump, 1.));
 
   // 2. The grooves. They run on a diagonal and drift in direction from patch to patch.
   float ang = .96 + (noise(p*1.1+11.)-.5)*mix(.7,1.5,uMode);
@@ -191,8 +248,8 @@ void main(){
 
   // 3. One light, one eye. Each point of the surface sees them at slightly different angles.
   vec3 P = vec3(p,0.);
-  vec3 L = normalize(vec3(.75,1.25,1.7)-P);
-  vec3 V = normalize(vec3(0.,0.,2.3)-P);
+  vec3 L = normalize(Lp-P);
+  vec3 V = normalize(Ep-P);
 
   // 4. The grating equation: d (sin a + sin b) = m * wavelength.
   //    u is (sin a + sin b) measured across the grooves; w is the mismatch along them.
@@ -219,7 +276,7 @@ void main(){
   if(uMode<.5){
     float k = clamp(max(col.r,max(col.g,col.b)),0.,1.);
     vec3 hue = col/max(max(col.r,max(col.g,col.b)),1e-3);
-    k = smoothstep(.02,.9,k)*.30;
+    k = smoothstep(.04,.95,k)*.17;                    // quiet: a breath of colour on the white
     outc = mix(vec3(1.), hue, k);                     // tint the white, never darken it much
     outc = mix(outc, vec3(1.), zero*.6);
   } else {
@@ -365,19 +422,33 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(cur+1);
 });
 
-/* ---------- tilt: gyroscope first, finger or pointer otherwise ---------- */
+/* ---------- tilt: the real gyroscope, with finger and swipes as a second hand ---------- */
 const tilt={x:0,y:0},aim={x:0,y:0},touch={x:0,y:0,t:-1e9},gyro={x:0,y:0,on:false,base:null},swing={x:0,y:0,sp:null};
 const kick=(x,y)=>{ if(!calm()){ swing.x+=x; swing.y+=y; } };
 function onOrient(e){
   if(e.beta==null||e.gamma==null) return;
-  if(!gyro.base) gyro.base={b:e.beta,g:e.gamma};
-  // the resting angle slowly becomes the new zero, so the light answers movement, not posture
-  gyro.base.b+=(e.beta-gyro.base.b)*.006; gyro.base.g+=(e.gamma-gyro.base.g)*.006;
-  gyro.x=clamp((e.gamma-gyro.base.g)/28,-1,1); gyro.y=clamp((e.beta-gyro.base.b)/28,-1,1); gyro.on=true;
+  // which way is the screen turned? keep left-right and front-back true in landscape too
+  const ang=(screen.orientation&&screen.orientation.angle)||0;
+  let g=e.gamma,b=e.beta;
+  if(ang===90){ g=e.beta; b=-e.gamma; } else if(ang===270){ g=-e.beta; b=e.gamma; } else if(ang===180){ g=-e.gamma; b=-e.beta; }
+  if(!gyro.base||Math.abs(g-gyro.base.g)>70||Math.abs(b-gyro.base.b)>70) gyro.base={b,g};
+  // the way the phone is held slowly becomes the new zero, so the light answers movement, not posture
+  gyro.base.b+=(b-gyro.base.b)*.0016; gyro.base.g+=(g-gyro.base.g)*.0016;
+  gyro.x=clamp((g-gyro.base.g)/28,-1.25,1.25); gyro.y=clamp((b-gyro.base.b)/28,-1.25,1.25); gyro.on=true;
 }
-// No permission prompt, ever. Where a browser hands over tilt silently we use it; where it would
-// need a popup (iPhone), we simply never ask, and the light runs on swipes, finger and its own drift.
 addEventListener('deviceorientation',onOrient);
+// iPhone only hands over the gyroscope after its own system question, and only from a tap.
+// So the first tap anywhere asks once. Other phones send it without asking. If the answer is no,
+// the light keeps running on swipes, the finger and its own slow drift.
+let asking=false;
+function askMotion(){
+  const D=window.DeviceOrientationEvent;
+  if(asking||gyro.on||!D||typeof D.requestPermission!=='function') return;
+  asking=true;
+  D.requestPermission().then(a=>{ if(a==='granted'){ removeEventListener('deviceorientation',onOrient); addEventListener('deviceorientation',onOrient); } }).catch(()=>{ asking=false; });
+}
+addEventListener('click',askMotion,true);
+addEventListener('touchend',askMotion,true);
 const point=(x,y)=>{ touch.x=clamp(x/innerWidth*2-1,-1,1); touch.y=clamp(y/innerHeight*2-1,-1,1); touch.t=performance.now(); };
 addEventListener('pointermove',e=>point(e.clientX,e.clientY),{passive:true});
 addEventListener('touchmove',e=>{ const t=e.touches[0]; if(t) point(t.clientX,t.clientY); },{passive:true});
@@ -385,22 +456,27 @@ addEventListener('touchmove',e=>{ const t=e.touches[0]; if(t) point(t.clientX,t.
 /* ---------- the grating, drawn live ---------- */
 const targets=[{c:$('bgfl'),mode:0,scale:.22,on:()=>true},{c:$('shfl'),mode:0,scale:.22,on:()=>sheet.classList.contains('on')},{c:$('enfl'),mode:0,scale:.22,on:()=>enq.classList.contains('on')},{c:$('fofl'),mode:1,scale:1,on:()=>enq.classList.contains('on')}];
 const glc=document.createElement('canvas'); glc.width=1024; glc.height=512;
-const gl=glc.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:true});
-let U=null;
-if(gl){
-  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
-  const pr=gl.createProgram();
-  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
-  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,$('fs').textContent));
-  gl.linkProgram(pr);
-  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-    const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    U={};['uRect','uPage','uTilt','uTime','uMode'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
-  }
+const rimc=$('rim');
+const UN=['uRect','uPage','uTilt','uTime','uMode','uFrame','uRad','uBtn','uBoost'];
+function mkGL(canvas,opts){
+  const g=canvas.getContext('webgl',opts); if(!g) return null;
+  const sh=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);return o;};
+  const pr=g.createProgram();
+  g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
+  g.attachShader(pr,sh(g.FRAGMENT_SHADER,$('fs').textContent));
+  g.linkProgram(pr);
+  if(!g.getProgramParameter(pr,g.LINK_STATUS)) return null;
+  g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+  const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+  const u={};UN.forEach(n=>u[n]=g.getUniformLocation(pr,n));
+  return {g,u};
 }
+const A=mkGL(glc,{antialias:false,alpha:false,preserveDrawingBuffer:true});          // soft light and foil
+const B=mkGL(rimc,{antialias:false,alpha:true,premultipliedAlpha:true});             // the edges
+const gl=A&&A.g,U=A&&A.u;
+let mainRad=0,boost=1;
 function sizeAll(){
   const dpr=Math.min(devicePixelRatio||1,2);
   for(const t of targets){
@@ -408,6 +484,8 @@ function sizeAll(){
     const k=t.mode?dpr:t.scale;
     t.c.width=clamp(Math.round(r.width*k),2,1024); t.c.height=clamp(Math.round(r.height*k),2,512); t.x=t.c.getContext('2d');
   }
+  rimc.width=Math.round(innerWidth*dpr); rimc.height=Math.round(innerHeight*dpr);
+  mainRad=parseFloat(getComputedStyle(main).borderTopLeftRadius)||0;
 }
 let t0=performance.now();
 function frame(now){
@@ -418,13 +496,23 @@ function frame(now){
   const sp=track.scrollLeft/Math.max(1,track.clientWidth);               // swiping pictures throws the light sideways
   if(swing.sp!=null) swing.x+=clamp((sp-swing.sp)*5.5,-.6,.6); swing.sp=sp;
   swing.x=clamp(swing.x,-1.1,1.1)*.93; swing.y=clamp(swing.y,-1.1,1.1)*.93;
-  const dx=idle*(.20*Math.sin(t*.31)+.07*Math.sin(t*1.27+1.3)),dy=idle*(.17*Math.cos(t*.23)+.06*Math.sin(t*1.61+.4));  // like a hand that is never still
-  aim.x=clamp((gyro.on?gyro.x:0)+touch.x*finger*(gyro.on?.5:1)+swing.x+dx,-1.3,1.3);
-  aim.y=clamp((gyro.on?gyro.y:0)+touch.y*finger*(gyro.on?.5:1)+swing.y+dy,-1.3,1.3);
+  const still=idle*(gyro.on?0:1);                                        // with a real gyroscope the hand itself is the drift
+  const dx=still*(.20*Math.sin(t*.31)+.07*Math.sin(t*1.27+1.3)),dy=still*(.17*Math.cos(t*.23)+.06*Math.sin(t*1.61+.4));
+  aim.x=clamp((gyro.on?gyro.x:0)+touch.x*finger*(gyro.on?.35:1)+swing.x*(gyro.on?.4:1)+dx,-1.3,1.3);
+  aim.y=clamp((gyro.on?gyro.y:0)+touch.y*finger*(gyro.on?.35:1)+swing.y*(gyro.on?.4:1)+dy,-1.3,1.3);
   if(window.__tilt){ aim.x=window.__tilt[0]; aim.y=window.__tilt[1]; }
-  tilt.x+=(aim.x-tilt.x)*.085; tilt.y+=(aim.y-tilt.y)*.085;
+  const ease=gyro.on?.16:.085; tilt.x+=(aim.x-tilt.x)*ease; tilt.y+=(aim.y-tilt.y)*ease;
   document.documentElement.style.setProperty('--tx',tilt.x.toFixed(3));
   document.documentElement.style.setProperty('--ty',tilt.y.toFixed(3));
+  if(B&&!enq.classList.contains('on')){
+    const g=B.g,u=B.u,r=main.getBoundingClientRect(),b=talk.getBoundingClientRect();
+    boost+=((talk.classList.contains('done')?1.7:1)-boost)*.05;          // on the last picture the button rim wakes up
+    g.viewport(0,0,rimc.width,rimc.height);
+    g.uniform2f(u.uPage,innerWidth,innerHeight); g.uniform2f(u.uTilt,tilt.x,tilt.y); g.uniform1f(u.uTime,0); g.uniform1f(u.uMode,2);
+    g.uniform4f(u.uRect,0,0,innerWidth,innerHeight); g.uniform4f(u.uFrame,r.left,r.top,r.width,r.height);
+    g.uniform1f(u.uRad,mainRad*r.width/Math.max(1,main.offsetWidth)); g.uniform3f(u.uBtn,b.left+b.width/2,b.top+b.height/2,b.width/2); g.uniform1f(u.uBoost,boost);
+    g.drawArrays(g.TRIANGLE_STRIP,0,4);
+  }
   if(!U) return;
   gl.uniform2f(U.uPage,innerWidth,innerHeight); gl.uniform2f(U.uTilt,tilt.x,tilt.y); gl.uniform1f(U.uTime,idle?t:0);
   for(const k of targets){
