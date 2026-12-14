@@ -23,7 +23,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='34';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='35';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -190,7 +190,8 @@ html[data-enq=stack] .enq-list button{font-size:calc(28*var(--u))}
 html[data-enq=stack] .enq-list{margin:0 0 calc(8*var(--u))}
 html[data-enq=stack] .field{margin-bottom:calc(8*var(--u))}
 html[data-enq=stack] .field textarea{height:2.7em}
-html[data-enq=stack] .enq .ig{font-size:calc(15*var(--u))}
+html[data-enq=stack] .send,html[data-enq=stack] .dm{height:calc(46*var(--u));font-size:calc(15*var(--u))}
+html[data-enq=stack] .dm{margin-top:calc(7*var(--u))}
 /* the name stays on the picture; it only steps back while someone types */
 html[data-enq=stack] body.enq-on:not(.typing) h1{opacity:1}
 html[data-enq=stack] body.enq-on:not(.typing) h1 button{opacity:1;pointer-events:auto}
@@ -214,6 +215,10 @@ html[data-enq=stack] body.typing .enq-top{line-height:calc(32*var(--u))}
 .field input:focus,.field textarea:focus{border-color:var(--ink)}
 .send{display:grid;place-items:center;width:100%;height:clamp(calc(50*var(--u)),7vmin,calc(64*var(--u)));border-radius:calc(999*var(--u));margin-top:calc(8*var(--u));background:var(--ink);color:#fff;text-align:center;transition:transform .25s var(--ease),background-color .2s}
 .send:active{transform:scale(.985)}
+/* the second way to reach him: a full button of its own, outlined so the email stays first */
+.dm{display:flex;align-items:center;justify-content:center;gap:calc(8*var(--u));box-sizing:border-box;width:100%;height:clamp(calc(50*var(--u)),7vmin,calc(64*var(--u)));border-radius:calc(999*var(--u));margin-top:calc(8*var(--u));border:calc(1.5*var(--u)) solid var(--ink);color:var(--ink);font-weight:660;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease)}
+.dm:active{transform:scale(.985)}
+.dm img{display:block;width:calc(20*var(--u));height:calc(20*var(--u))}
 .fine{margin:calc(10*var(--u)) 0 0;font-size:calc(11*var(--u));font-weight:500;line-height:1.35;color:#8a8a8a}
 </style>
 <aside class="enq" id="enq" aria-label="Enquire" aria-hidden="true">
@@ -228,7 +233,7 @@ html[data-enq=stack] body.typing .enq-top{line-height:calc(32*var(--u))}
 <label class="field"><span>subject</span><input id="fSubject" name="subject" enterkeyhint="next"></label>
 <label class="field"><span>what do you need?</span><textarea id="fNeed" name="message" rows="3"></textarea></label>
 <button class="send" id="send" type="submit">send by email</button>
-<a class="ig" href="https://ig.me/m/joythellum" target="_blank" rel="noopener">or dm me on instagram</a>
+<a class="dm" id="dm" href="https://ig.me/m/joythellum" target="_blank" rel="noopener" aria-label="or DM me on Instagram">or dm me on <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="instagram" width="20" height="20" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <p class="fine">[placeholder: this opens the visitor's mail app with the message filled in. Your address is not set yet.]</p>
 </form>
 </aside>
