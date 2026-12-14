@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='52';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='53';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -167,6 +167,7 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <span class="where" id="where" aria-hidden="true"></span><i></i><i></i><i></i></button>
 <button type="button" class="leave" id="leave" aria-label="Exit fullscreen"><i></i><i></i></button>
 <button type="button" class="snd off" id="snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wav" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M15.5 8.5l6 7"/></svg></button>
+<button type="button" class="upc" id="up" aria-label="Show the titles again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button>
 <button type="button" class="fsb" id="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 <a class="igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener" aria-label="joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="24" height="24" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
 <h1><button id="name" aria-label="joythellum, back to the start">joythellum</button></h1>
@@ -265,10 +266,18 @@ body.full.vid .snd{display:grid}
 /* the mail button is only the envelope now: no circle, a little bigger */
 .talk,.talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .talk canvas{display:none}
-.talk svg{width:80%;height:80%}
+.talk svg{width:calc(31*var(--u));height:calc(31*var(--u))}   /* envelope about as big as the Instagram logo */
+@media (min-aspect-ratio:11/10){.talk svg{width:calc(35*var(--u));height:calc(35*var(--u))}}
+/* titles hidden: a small arrow up in the centre, shown while the cursor moves or after a touch */
+.upc{position:absolute;z-index:6;left:50%;bottom:calc(48*var(--u));width:calc(48*var(--u));height:calc(32*var(--u));margin-left:calc(-24*var(--u));display:grid;place-items:center;color:#fff;opacity:0;visibility:hidden;transform:translateY(calc(6*var(--u)));transition:opacity .45s ease,transform .5s cubic-bezier(.22,.7,.25,1),visibility 0s .5s;filter:drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 0 0/.4))}
+body.uphint .upc{opacity:.8;visibility:visible;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.22,.7,.25,1),visibility 0s}
+.upc svg{width:calc(20*var(--u));height:calc(20*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:upNudge 2.6s ease-in-out infinite}
+@keyframes upNudge{0%,55%,100%{transform:none}18%{transform:translateY(calc(-4*var(--u)))}30%{transform:translateY(calc(-1*var(--u)))}42%{transform:translateY(calc(-3*var(--u)))}}
+@media (hover:hover){.upc:hover{opacity:1}}
+body.full .upc,body.enq-on .upc{display:none}
 /* a small quiet chevron above the titles on the home: pull them down (or tap it) to see only the work */
 .away{display:none;align-self:flex-start;width:calc(34*var(--u));height:calc(26*var(--u));margin:0 0 calc(-2*var(--u)) calc(-8*var(--u));place-items:center;color:#fff;opacity:.7;pointer-events:auto}
-body.pin .away{display:grid}
+body.pin .away,.sheet.on:not(.quick) .away{display:grid}
 .away svg{width:calc(18*var(--u));height:calc(18*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:awayNudge 7s ease-in-out 2.5s infinite}
 @keyframes awayNudge{0%,14%,100%{transform:none}5%{transform:translateY(calc(4*var(--u)))}9%{transform:translateY(calc(1*var(--u)))}11.5%{transform:translateY(calc(3*var(--u)))}}
 @media (hover:hover){.away:hover{opacity:1}}
@@ -302,7 +311,7 @@ body.full main>:is(.talk,.igc,.sections,.fsb,.bar,.note,h1,.cue),body.full main:
   .cue.film,.film .grab{transition:opacity .2s}
   .open .seek{transition:opacity .2s}
   .where,.sections i{transition:opacity .24s}
-  .sections.tuck .where,.sections.tuck i,.sheet.quick.on .big,.away svg,.tapnote.go{animation:none}
+  .sections.tuck .where,.sections.tuck i,.sheet.quick.on .big,.away svg,.upc svg,.tapnote.go{animation:none}
 }
 @keyframes hintText{0%,37%,88%,100%{opacity:0}44%,82%{opacity:.8}}
 /* phones: the bar never grows into the service name or the two buttons */
@@ -893,6 +902,7 @@ function menu(open,quick=false){
   sheet.style.transform='';sheet.style.visibility='';
   if(open){reveal(quick?0:sheetH());if(kbd&&!pin)(quick?sheet.querySelector('[data-go="0"]'):$('shut')).focus({preventScroll:true});}
   if(was!==open) kick(0,open?-.7:.5);
+  if(open) document.body.classList.remove('uphint');
 }
 // keep the list where it belongs after the view changes: always there on the home, away while inquire is open
 function listPin(){ if(pinned()) menu(true); else if(document.body.classList.contains('pin')) menu(false); }
@@ -978,8 +988,16 @@ $('form').addEventListener('submit',e=>{
 let pulled=-1e9;
 const atStart=()=>view==='home'&&cur===0&&!enq.classList.contains('on')&&!sheet.classList.contains('on');
 // back to what a visitor sees on arrival: home, the reel first, nothing open
-function hideList(){ if(!pinned())return; listAway=true; pulled=performance.now(); menu(false); }
-$('away').addEventListener('click',e=>{e.stopPropagation();hideList();});
+function hideList(){ if(!pinned())return; listAway=true; pulled=performance.now(); menu(false); upHint(); }
+$('away').addEventListener('click',e=>{ e.stopPropagation(); if(pinned()) hideList(); else { pulled=performance.now(); menu(false); upHint(); } });
+// when the titles are hidden, a small arrow up says they can come back; it shows while the cursor moves or after a touch
+const upc=$('up');let upT;
+const titlesHidden=()=>!full&&!enq.classList.contains('on')&&!sheet.classList.contains('on')&&!document.body.classList.contains('typing');
+function upHint(){ clearTimeout(upT); if(!titlesHidden()){ document.body.classList.remove('uphint'); return; } document.body.classList.add('uphint'); upT=setTimeout(()=>document.body.classList.remove('uphint'),2600); }
+main.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') upHint(); });
+main.addEventListener('pointerdown',e=>{ if(!e.target.closest('.upc')) setTimeout(upHint,0); });
+['pointerdown','pointerup','touchstart','touchend'].forEach(n=>upc.addEventListener(n,e=>e.stopPropagation(),{passive:true}));
+upc.addEventListener('click',e=>{ e.stopPropagation(); clearTimeout(upT); document.body.classList.remove('uphint'); pulled=performance.now(); menu(true); });
 function home(){
   listAway=false;
   const same=view==='home'&&cur===0;
