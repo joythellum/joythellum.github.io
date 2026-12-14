@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='44';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='45';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -42,7 +42,7 @@ main.cut{animation:cut .5s var(--ease)}
 .slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .slide img.hold{z-index:1;transition:opacity .28s linear}
-main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(6 17 4/.16),transparent 16%,transparent 72%,rgb(6 17 4/.46))}
+main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(6 17 4/.24),transparent 22%,transparent 80%,rgb(6 17 4/.16))}
 .g{object-position:51% 11%}
 .shoes{object-position:51% 11%;transform:scale(1.69);transform-origin:0% 6%}
 .sleeve{object-position:51% 11%;transform:scale(1.85);transform-origin:95% 66%}
@@ -63,16 +63,10 @@ main::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;b
 .bar i{display:block;width:clamp(calc(14*var(--u)),1.9vmin,calc(20*var(--u)));height:clamp(calc(5*var(--u)),.7vmin,calc(7*var(--u)));background:#fff;opacity:.5;transition:background-color .45s linear,opacity .45s}
 .bar button.lit i{opacity:1;background:var(--c,#fff)}
 .note{position:absolute;z-index:4;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,calc(0*var(--u)))) + calc(44*var(--u)));left:var(--pad);right:var(--pad);text-align:center;font-size:calc(11*var(--u));font-weight:500;letter-spacing:.02em;text-shadow:0 calc(1*var(--u)) calc(4*var(--u)) rgb(0 0 0/.45)}
-h1{position:absolute;z-index:4;left:0;right:0;bottom:var(--wb);margin:0;text-align:center;font:660 var(--wm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .025em .12em rgb(8 22 4/.22);pointer-events:none}
-h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.12em .2em 0}
+h1{--nm:clamp(calc(20*var(--u)),4.6vmin,calc(40*var(--u)));position:absolute;z-index:4;left:0;right:0;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(30*var(--u)));margin:0;text-align:center;font:660 var(--nm)/1 Jost,sans-serif;letter-spacing:-.012em;text-shadow:0 .03em .18em rgb(8 22 4/.4);pointer-events:none}
+h1 button{pointer-events:auto;touch-action:none;text-align:center;padding:.45em .7em .5em}
 .grab{position:absolute;z-index:4;left:50%;bottom:calc(var(--wb) - calc(9*var(--u)));width:calc(30*var(--u));height:calc(3*var(--u));margin-left:calc(-15*var(--u));border-radius:calc(2*var(--u));background:#fff;opacity:.75;pointer-events:none;animation:fade .8s 2.6s backwards}
 h1,.grab,.note{transition:opacity .5s,transform .8s cubic-bezier(.3,.7,.2,1)}
-/* the hint on arrival: the name rides up, the services show the top of their first word, then both settle back */
-body.peek-up h1,body.peek-up .grab{transform:translateY(var(--pk,0px))}
-body.peek .sheet{visibility:visible;pointer-events:none;transition:transform .8s cubic-bezier(.3,.7,.2,1),clip-path .8s cubic-bezier(.3,.7,.2,1),-webkit-clip-path .8s cubic-bezier(.3,.7,.2,1)}
-body.peek .sheet .top i{opacity:0}
-/* during the hint the dark fade starts at the word, so the name above it stays pure white */
-html[data-sheet=type] body.peek .sheet{background:linear-gradient(transparent var(--pkg,0px),rgb(6 17 4/.55) calc(var(--pkg,0px) + var(--pkl,60px)*1.3))}
 /* nobody has touched anything for 5 seconds: the name fades away so the work is seen whole. Any touch brings it back. */
 body.idle h1{opacity:0;transition:opacity 1.4s}
 body.idle .grab{opacity:0;transition:opacity 1.4s}
@@ -105,10 +99,10 @@ box-shadow:0 calc(5*var(--u)) calc(16*var(--u)) rgb(0 10 20/.22),0 calc(1*var(--
 .talk.lg{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .talk:active{transform:scale(1.08)}
 body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
-@media (min-aspect-ratio:11/10){.talk{--s:clamp(calc(42*var(--u)),5.2vmin,calc(52*var(--u)));width:var(--s);height:var(--s);top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(31*var(--u)) - var(--s)/2);right:clamp(calc(10*var(--u)),1.5vmin,calc(15*var(--u)))}
+@media (min-aspect-ratio:11/10){.talk{--s:clamp(calc(42*var(--u)),5.2vmin,calc(52*var(--u)));width:var(--s);height:var(--s);top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(31*var(--u)) - var(--s)/2);right:calc(clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u))) + calc(48*var(--u)))}
 .talk::after{content:"";position:absolute;inset:calc(-4*var(--u))}}
-@media (max-aspect-ratio:11/10){.talk{width:calc(34*var(--u));height:calc(34*var(--u));right:calc(11*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)))}
-.talk::after{content:"";position:absolute;inset:calc(-6*var(--u))}}   /* smaller to look at, still easy to hit */
+@media (max-aspect-ratio:11/10){.talk{width:calc(34*var(--u));height:calc(34*var(--u));right:calc(52*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)))}
+.talk::after{content:"";position:absolute;inset:calc(-6*var(--u)) calc(-2*var(--u)) calc(-6*var(--u)) calc(-6*var(--u))}}   /* smaller to look at, still easy to hit */
 .talk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:50%;pointer-events:none}
 .talk svg{width:56%;height:56%;overflow:visible;filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgb(0 10 20/.35))}
 </style>
@@ -119,8 +113,9 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 <path d="M3.55 8.15 14 15.6 24.45 8.15"/></svg>
 </button>
 
+<span class="where" id="where" aria-hidden="true"></span>
 <a class="igc" href="https://www.instagram.com/joythellum/" target="_blank" rel="noopener" aria-label="joythellum on Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg" alt="" width="24" height="24" onerror="this.replaceWith(document.createTextNode('instagram'))"></a>
-<h1><button id="name" aria-label="joythellum, open services" aria-expanded="false">joythellum</button></h1>
+<h1><button id="name" aria-label="joythellum, back to the start">joythellum</button></h1>
 <i class="grab"></i>
 </main>
 
@@ -138,19 +133,25 @@ body.enq-on .talk{opacity:0;pointer-events:none;transition:opacity .3s}
 .dim{color:#6f6f6f}
 /* services with the work still in view. ?sheet=type (default) | glass | letters | cut */
 html:not([data-sheet=cut]) .sheet{left:var(--edge);right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom,calc(0*var(--u))));padding-bottom:var(--pad);transform:translateY(calc(100% + calc(60*var(--u))))}
-html:not([data-sheet=cut]) main.back h1,html:not([data-sheet=cut]) main.back .grab{opacity:0}
+html:not([data-sheet=cut]) main.back .grab{opacity:0}
+/* on the home the services are always there. Only the words take taps; everywhere else the work underneath is still swiped and tapped. */
+body.pin .grab{opacity:0}
+body.pin .sheet{pointer-events:none}
+body.pin .sheet .big{pointer-events:auto}
+.sheet .big{align-self:flex-start}   /* a word is only as wide as itself, so the work beside it stays free */
+body.pin .sheet .top{display:none}
 /* while the services are shown the name steps out, so nothing sits over the middle of the work.
    It fades back on the work when the list closes. Only the small handle line stays above the list. */
 html:not([data-sheet=cut]) .sheet .top span{display:none}
 /* the service you are looking at stays bright in the list; the other two step back a little */
 .sheet .big.svc{transition:opacity .35s}
-.sheet.has-here .big.svc:not(.here){opacity:.42}
+.sheet.has-here .big.svc:not(.here){opacity:.5}
 .scrim{touch-action:none}
 /* glass: a pane of frosted glass inside the frame. The picture or the reel keeps playing through it. */
 [data-sheet=glass] .sheet{border-radius:var(--r);background:rgb(255 255 255/.5);-webkit-backdrop-filter:blur(calc(20*var(--u))) saturate(1.8);backdrop-filter:blur(calc(20*var(--u))) saturate(1.8);box-shadow:inset 0 0 0 calc(1*var(--u)) rgb(255 255 255/.5),inset 0 calc(1*var(--u)) 0 rgb(255 255 255/.85),0 calc(-6*var(--u)) calc(30*var(--u)) rgb(0 10 20/.14)}
 [data-sheet=glass] .dim{color:rgb(22 22 22/.55)}
 /* type: no panel at all. White words straight on the work, over a soft shadow. */
-[data-sheet=type] .sheet{border-radius:0 0 var(--r) var(--r);background:linear-gradient(transparent,rgb(6 17 4/.5) 26%,rgb(6 17 4/.74));box-shadow:none;color:#fff;padding-top:14vh;text-shadow:0 .03em .16em rgb(8 22 4/.3)}
+[data-sheet=type] .sheet{border-radius:0 0 var(--r) var(--r);background:linear-gradient(transparent,rgb(6 17 4/.24) 36%,rgb(6 17 4/.44));box-shadow:none;color:#fff;padding-top:14vh;text-shadow:0 .02em .14em rgb(8 22 4/.5)}
 [data-sheet=type] .top i{background:#fff;opacity:.75}
 [data-sheet=type] .dim{color:rgb(255 255 255/.62)}
 /* letters: a white pane where every letter is a window onto the work. */
@@ -161,11 +162,17 @@ html .sheet.on{transform:none}
 #all[hidden]{display:none}
 .ig{display:inline-block;align-self:flex-start;margin-top:calc(14*var(--u));font-size:var(--sm);line-height:calc(30*var(--u));color:inherit;text-decoration:none;opacity:.62;-webkit-tap-highlight-color:transparent}
 .enq .ig{align-self:center;margin-top:calc(8*var(--u));color:#4c4c4c;opacity:1;font-weight:500}
-.igc{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(4*var(--u)));left:calc(6*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;font-size:var(--sm);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s,transform .25s var(--ease);animation:fade .8s 1.6s backwards}
+.igc{position:absolute;z-index:5;top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(4*var(--u)));right:calc(6*var(--u));width:calc(44*var(--u));height:calc(44*var(--u));display:grid;place-items:center;color:#fff;font-size:var(--sm);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s,transform .25s var(--ease);animation:fade .8s 1.6s backwards}
 .igc img{display:block;width:calc(25*var(--u));height:calc(25*var(--u));filter:invert(1) drop-shadow(0 calc(1*var(--u)) calc(3*var(--u)) rgb(0 10 20/.4))}
 .igc:active{transform:scale(.92)}
-@media (min-aspect-ratio:11/10){.igc{top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)));left:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)))}.igc img{width:calc(28*var(--u));height:calc(28*var(--u))}}
+@media (min-aspect-ratio:11/10){.igc{top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(9*var(--u)));right:clamp(calc(8*var(--u)),1.6vmin,calc(18*var(--u)))}.igc img{width:calc(28*var(--u));height:calc(28*var(--u))}}
 body.enq-on .igc{opacity:0;pointer-events:none}
+/* top left: the name of the service whose work is on screen */
+.where{position:absolute;z-index:5;left:calc(16*var(--u));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(26*var(--u)));transform:translateY(-50%);font-size:calc(14*var(--u));line-height:1;color:#fff;white-space:nowrap;text-shadow:0 .03em .2em rgb(8 22 4/.45);pointer-events:none;opacity:0;transition:opacity .4s}
+.where.on{opacity:1}
+@media (min-aspect-ratio:11/10){.where{left:clamp(calc(16*var(--u)),2.6vmin,calc(30*var(--u)));top:calc(max(calc(2*var(--u)),env(safe-area-inset-top,0px)) + calc(31*var(--u)));font-size:var(--sm)}}
+/* phones: the bar never grows into the service name or the two buttons */
+@media (max-aspect-ratio:11/10){.bar{max-width:calc(166*var(--u))}.bar button{flex:0 1 auto;min-width:0}.bar i{flex:0 1 auto;min-width:0}}
 </style>
 <button class="scrim" id="scrim" aria-label="Back to the work"></button>
 <nav class="sheet" id="sheet" aria-label="Services">
@@ -433,7 +440,7 @@ function build(frames,label){
       v.addEventListener('timeupdate',drop);
       v.addEventListener('error',()=>{ if(!v.isConnected||v._gone) return; v.removeEventListener('timeupdate',drop); hold.style.opacity='';hold.alt=alt; if(!hold.isConnected) s.append(hold); v.remove(); paint(); });
       s.append(v,hold);
-      v.addEventListener('timeupdate',()=>{ if(v.currentTime>=Math.min(b,v.duration-.4)) v.currentTime=a; });
+      v.addEventListener('timeupdate',()=>{ if(v.currentTime>=Math.min(b,v.duration-.4)){ v.currentTime=a; reelEnd(); } });
       // if it ever runs to its very end, start it again. The reel never stops on its last picture.
       v.addEventListener('ended',()=>{ v.currentTime=a; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); });
     }else{
@@ -454,8 +461,8 @@ function build(frames,label){
 }
 function mark(i){cur=i;[...bar.children].forEach((d,n)=>{d.setAttribute('aria-current',n===i);d.classList.toggle('lit',n<=i);});talk.classList.toggle('done',i===count-1);
   [...track.children].forEach((sl,n)=>{const v=sl.querySelector('video');if(!v)return;if(n===i){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}else v.pause();});}
-function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i);}
-track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count){mark(i);nameLabel();}},{passive:true});
+function go(i){i=(i+count)%count;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i);here();}
+track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<count){mark(i);here();}},{passive:true});
 track.addEventListener('click',e=>{if(performance.now()-pulled<450)return;if(enq.classList.contains('on')){enquire(false);return;}const r=track.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,v=track.children[cur]&&track.children[cur].querySelector('video');
   if(v&&(count===1||(x>.33&&x<.67))){v.muted=!v.muted;return;}go(cur+(x<.5?-1:1));});
 let rz;window.addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth;clearTimeout(rz);rz=setTimeout(()=>{paint();sizeAll();if(sheet.classList.contains('on'))reveal(sheetH());},160);});
@@ -468,6 +475,8 @@ function show(next,n){
   note.hidden=!(proj&&SV[svc].note);note.textContent=proj?SV[svc].note:'';
   $('all').hidden=!proj;
   main.classList.remove('cut');void main.offsetWidth;main.classList.add('cut');
+  $('where').textContent=proj?SV[svc].name:'';$('where').classList.toggle('on',proj);
+  clearTimeout(endT);menu(pinned());      // a new view starts with the list where it belongs: shown on the home, away inside a service
 }
 const SHEET=(new URLSearchParams(location.search).get('sheet')||'type').toLowerCase();
 document.documentElement.dataset.sheet=['glass','type','letters','cut'].includes(SHEET)?SHEET:'type';
@@ -487,16 +496,30 @@ function markHere(){
   sheet.querySelectorAll('.big[data-go]').forEach(b=>{ const g=b.dataset.go; if(!/^\d$/.test(g)) return; b.classList.add('svc'); const on=+g===i; b.classList.toggle('here',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   sheet.classList.toggle('has-here',i>=0&&i<=2);
 }
+const pinned=()=>view==='home'&&!enq.classList.contains('on');   // on the home the services are always shown
 function menu(open){
-  peekKill(); if(open) pkDone=true;
+  const pin=pinned(); if(pin) open=true;
+  const was=sheet.classList.contains('on');
+  document.body.classList.toggle('pin',pin);
   if(open) markHere();
-  if(open) enquire(false);
+  if(open&&!pin) enquire(false);
   sheet.classList.remove('dragging');main.classList.remove('live');
-  sheet.classList.toggle('on',open);scrim.classList.toggle('on',open);main.classList.toggle('back',open);
-  nameBtn.setAttribute('aria-expanded',open);sheet.style.transform='';sheet.style.visibility='';
-  if(open){reveal(sheetH());if(kbd)$('shut').focus({preventScroll:true});}
-  kick(0,open?-.7:.5);nameLabel();
+  sheet.classList.toggle('on',open);scrim.classList.toggle('on',open&&!pin);main.classList.toggle('back',open&&!pin);
+  sheet.style.transform='';sheet.style.visibility='';
+  if(open){reveal(sheetH());if(kbd&&!pin)$('shut').focus({preventScroll:true});}
+  if(was!==open) kick(0,open?-.7:.5);
 }
+// keep the list where it belongs after the view changes: always there on the home, away while enquire is open
+function listPin(){ if(pinned()) menu(true); else if(document.body.classList.contains('pin')) menu(false); }
+// the end of a service: the list rises by itself, over the work, to offer the next thing to see
+let endT=0;
+function endCheck(){
+  clearTimeout(endT);
+  if(view!=='project'||count<2||cur!==count-1) return;
+  endT=setTimeout(()=>{ if(view==='project'&&cur===count-1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')&&!sheet.classList.contains('dragging')) menu(true); },900);
+}
+function reelEnd(){ if(view==='project'&&count===1&&!enq.classList.contains('on')&&!sheet.classList.contains('on')) menu(true); }
+function here(){ if(pinned()) markHere(); endCheck(); }
 const ENQ=(new URLSearchParams(location.search).get('enq')||'stack').toLowerCase();
 document.documentElement.dataset.enq=['stagger','stack','corner','side'].includes(ENQ)?ENQ:'stack';
 // while the frame changes shape, keep the same picture in place and the glass lens true
@@ -515,7 +538,7 @@ function enquire(open){
   settle();
   // the work keeps moving while someone writes to you
   clearInterval(cycle);if(open&&!calm())cycle=setInterval(()=>{const v=track.children[cur]&&track.children[cur].querySelector('video');if(!v||v.paused)go(cur+1);},5200);
-  kick(open?.5:-.4,open?-.8:.6);nameLabel();
+  kick(open?.5:-.4,open?-.8:.6);listPin();
 }
 // phones: swipe down on the form, or on the picture, closes enquire. The form follows the finger.
 let sd=null;
@@ -555,8 +578,8 @@ function home(){
   if(!same) show('home');
   nameLabel();
 }
-function nameLabel(){ nameBtn.setAttribute('aria-label',atStart()?'joythellum, open services':'joythellum, back to the start'); }
-nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled<=450) return; if(atStart()) menu(true); else home(); });
+function nameLabel(){}
+nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled<=450) return; home(); });   // the name always leads back to the start
 scrim.addEventListener('click',()=>menu(false));
 $('shut').addEventListener('click',()=>home());   // the name on the list does the same: back to the start
 talk.addEventListener('click',e=>{e.stopPropagation();menu(false);enquire(true);});
@@ -572,7 +595,11 @@ $('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 // pull the sheet down to close it
 let y0=null,dy=0;
-sheet.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;});
+let sx0=0,sy0=0,swiped=-1e9;
+sheet.addEventListener('pointerdown',e=>{sx0=e.clientX;sy0=e.clientY;dy=0;y0=pinned()?null:e.clientY;});   // on the home the list does not pull down
+// on the home a sideways swipe that starts on the words still moves to the next picture
+sheet.addEventListener('pointerup',e=>{ if(!pinned()) return; const mx=e.clientX-sx0,my=e.clientY-sy0;
+  if(Math.abs(mx)>36*unit()&&Math.abs(mx)>Math.abs(my)*1.3){ const t=cur+(mx<0?1:-1); if(t>=0&&t<count){ swiped=performance.now(); go(t); } } });
 sheet.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6){sheet.classList.add('dragging');main.classList.add('live');sheet.style.transform='translateY('+dy+'px)';reveal(sheetH()-dy);}});
 const drop=()=>{if(y0==null)return;y0=null;sheet.classList.remove('dragging');main.classList.remove('live');if(dy>70){menu(false);}else{sheet.style.transform='';reveal(sheetH());}};
 sheet.addEventListener('pointerup',drop);sheet.addEventListener('pointercancel',drop);sheet.addEventListener('pointerleave',drop);
@@ -592,7 +619,7 @@ addEventListener('wheel',e=>{
   const dir=Math.sign(dy);
   if(now-wLast>200||dir!==wDir){ wAcc=0; wDone=false; }             // a new gesture
   wLast=now; wDir=dir;
-  if(wDone||enq.classList.contains('on')) return;
+  if(wDone||enq.classList.contains('on')||pinned()) return;
   const open=sheet.classList.contains('on');
   if(!open&&dir>0){ wAcc+=dy; if(wAcc>36){ wDone=true; menu(true); } }
   else if(open&&dir<0){ wAcc-=dy; if(wAcc>36){ wDone=true; menu(false); } }
@@ -607,7 +634,7 @@ addEventListener('pointermove',e=>{
   if(!pu||e.pointerId!==pu.id) return;
   const mx=e.clientX-pu.x,my=e.clientY-pu.y;
   if(!pu.drag){
-    if(my<-8&&-my>Math.abs(mx)){pu.drag=true;peekKill();pkDone=true;markHere();sheet.classList.add('dragging');sheet.style.visibility='visible';main.classList.add('back','live');}
+    if(my<-8&&-my>Math.abs(mx)){pu.drag=true;markHere();sheet.classList.add('dragging');sheet.style.visibility='visible';main.classList.add('back','live');}
     else{ if(Math.abs(mx)>14) pu=null; return; }
   }
   const v=clamp(-my,0,pu.h);sheet.style.transform='translateY('+(pu.h-v)+'px)';reveal(v);
@@ -620,7 +647,7 @@ const pullEnd=e=>{
   menu(e.type==='pointerup'&&up>52);
 };
 addEventListener('pointerup',pullEnd);addEventListener('pointercancel',pullEnd);
-sheet.addEventListener('click',e=>{if(dy>6){e.stopPropagation();e.preventDefault();dy=0;}},true);
+sheet.addEventListener('click',e=>{if(dy>6||performance.now()-swiped<400){e.stopPropagation();e.preventDefault();dy=0;}},true);
 
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
@@ -735,49 +762,11 @@ addEventListener('pointerdown',()=>{ const v=track.children[cur]&&track.children
 setInterval(()=>{ const v=track.children[cur]&&track.children[cur].querySelector('video'); if(!v||v.paused||v._gone||document.hidden) return;
   if(v.currentTime>T0+1||v.currentTime!==v._lt){ v._lt=v.currentTime; v._st=0; return; }
   v._st=(v._st||0)+1; if(v._st>=5&&(v._rl||0)<2){ v._st=0; v._rl=(v._rl||0)+1; v.load(); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },1500);
-/* a hint on arrival. 1.5 s after the page is there, the services rise just far enough to show the top of their first word,
-   the name rides up with them, and after a moment both settle back. It says: there is something down here. */
-var pkState=0,pkT=0,pkDone=false;                                  // 0 resting, 1 up, 2 going back
-function pkGeom(){
-  const first=[...sheet.querySelectorAll('.big')].find(b=>!b.hidden); if(!first) return null;
-  const B=main.getBoundingClientRect().bottom,sb=document.body.getBoundingClientRect().bottom-(parseFloat(getComputedStyle(sheet).bottom)||0);
-  const H=sheet.offsetHeight,u=unit(),show=first.offsetHeight*.62;   // how much of the first word shows
-  const T=(B-show)-(sb-H+first.offsetTop),Th=H+60*u,g=document.querySelector('.grab').getBoundingClientRect().bottom;
-  sheet.style.setProperty('--pkg',first.offsetTop+'px'); sheet.style.setProperty('--pkl',first.offsetHeight+'px');
-  return {T,Th,cT:sb+T-B,cTh:sb+Th-B,L:Math.max(14*u,g+12*u-(B-show))};
-}
-// the list is cut off at the bottom edge of the picture, so nothing shows on the white margin below it
-const pkClip=v=>{ const c='inset(0 0 '+Math.max(0,v).toFixed(1)+'px 0 round 0 0 var(--r) var(--r))'; sheet.style.webkitClipPath=c; sheet.style.clipPath=c; };
-function peek(){
-  if(pkDone||pkState||CUT||document.hidden||!atStart()) return;
-  const q=pkGeom(); if(!q) return;
-  pkDone=true; pkState=1; markHere(); awake();
-  sheet.style.transition='none'; sheet.style.transform='translateY('+q.Th.toFixed(1)+'px)'; pkClip(q.cTh);
-  document.body.classList.add('peek'); void sheet.offsetWidth; sheet.style.transition='';
-  document.body.style.setProperty('--pk',(-q.L).toFixed(1)+'px');
-  sheet.style.transform='translateY('+q.T.toFixed(1)+'px)'; pkClip(q.cT); document.body.classList.add('peek-up');
-  pkT=setTimeout(peekBack,800+1100);                                // up in 0.8 s, stays 1.1 s
-}
-function peekBack(){
-  if(pkState!==1) return; pkState=2; clearTimeout(pkT);
-  const q=pkGeom(); document.body.classList.remove('peek-up');
-  if(q){ sheet.style.transform='translateY('+q.Th.toFixed(1)+'px)'; pkClip(q.cTh); }
-  pkT=setTimeout(peekKill,850);
-}
-function peekKill(){
-  clearTimeout(pkT); if(!pkState) return; pkState=0;
-  document.body.classList.remove('peek','peek-up');
-  if(!sheet.classList.contains('dragging')) sheet.style.transform='';
-  sheet.style.transition=''; sheet.style.webkitClipPath=''; sheet.style.clipPath='';
-}
-const pkArm=()=>setTimeout(peek,1500);
-if(document.readyState==='complete') pkArm(); else addEventListener('load',pkArm);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!pkDone&&!pkState) pkArm(); });
-['pointerdown','touchstart','wheel','keydown'].forEach(n=>addEventListener(n,peekBack,{capture:true,passive:true}));   // any touch: it steps back at once
 matchMedia('(max-aspect-ratio:11/10)').addEventListener('change',()=>{ const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; show(view,svc); });
 addEventListener('load',awake);                                   // the 5 seconds start once the page is really there
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) awake(); });
 build(HOME,'Slide');
+listPin();
 sizeAll();
 requestAnimationFrame(frame);
 </script>
