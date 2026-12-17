@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-
 </head>
 <body>
 <script>
-(function(){var BUILD='60';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
+(function(){var BUILD='61';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():BUILD;}).then(function(t){t=String(t).trim();if(!t||t===BUILD)return;var u=new URL(location.href);if(u.searchParams.get('b')===t)return;u.searchParams.set('b',t);location.replace(u.href);}).catch(function(){});}catch(e){}})();
 </script>
 
 
@@ -319,6 +319,7 @@ main.unfull{animation:unfull .45s cubic-bezier(.22,.7,.25,1)}
 /* a small quiet chevron above the titles on the home: pull them down (or tap it) to see only the work */
 .away{display:none;align-self:flex-start;width:calc(36*var(--u));height:calc(30*var(--u));margin:0 0 calc(-2*var(--u)) calc(-8*var(--u));place-items:center;color:#fff;opacity:.9;pointer-events:auto}
 body.pin .away,.sheet.on:not(.quick) .away{display:grid}
+html.solo .sheet [data-go="1"],html.solo .sheet [data-go="2"],html.solo #picks>:nth-child(n+2){display:none!important}
 .away{position:relative;overflow:visible}
 .away svg{width:calc(21*var(--u));height:calc(21*var(--u));fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 60%;animation:chevDown 2.4s cubic-bezier(.4,0,.2,1) infinite}
 .away::before{content:"";position:absolute;left:50%;top:calc(50% - 6*var(--u));width:calc(1.6*var(--u));margin-left:calc(-.8*var(--u));height:calc(16*var(--u));transform-origin:50% 0;transform:scaleY(0);border-radius:calc(1*var(--u));background:linear-gradient(transparent,currentColor);animation:trailDown 2.4s cubic-bezier(.4,0,.2,1) infinite;width:calc(2*var(--u));margin-left:calc(-1*var(--u))}
@@ -551,6 +552,10 @@ const SV=[
 const wideNow=()=>!matchMedia('(max-aspect-ratio:11/10)').matches;
 const framesOf=s=>(wideNow()&&s.wide)||s.frames;
 const HOME=[[V,'','The colour reel.',-1],GR[0],SV[2].frames[0]];   // one slide per service: the reel, a photograph, a retouch close-up
+// SOLO: for now the site is only color grading (Llum, 17 Dec). Photography and retouching are all still here:
+// set SOLO to false to bring the three sections back exactly as they were (or open the site with ?all=1 to see them).
+const SOLO=!new URLSearchParams(location.search).has('all');
+document.documentElement.classList.toggle('solo',SOLO);
 let view='home',svc=0,cur=0,count=3;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -861,7 +866,7 @@ function go(i){
 function step(dir){
   if(enq.classList.contains('on'))return;
   if(!pinned()&&sheet.classList.contains('on'))menu(false);
-  if(view==='project'&&svc===0){show('project',dir>0?1:2);return;}
+  if(view==='project'&&svc===0){ if(SOLO){ if(dir>0) ask(); return; } show('project',dir>0?1:2);return;}
   if(dir>0&&cur===count-1){ask();return;}
   if(wraps()&&cur===count-1&&track.scrollLeft<track.clientWidth/2)align();
   go(cur+dir);
@@ -922,6 +927,7 @@ function enterService(i){
   if(t!=null&&nv){ const set=()=>{ try{ nv.currentTime=t; }catch(e){} }; if(nv.readyState>=1) set(); else nv.addEventListener('loadedmetadata',set,{once:true}); }
 }
 function show(next,n,quiet=false){
+  if(SOLO){next='project';n=0;}   // one section: every road leads to color grading
   cancelTap();seeking=null;view=next;if(n!=null)svc=n;
   const proj=view==='project';
   build(proj?framesOf(SV[svc]):HOME,proj?'Frame':'Slide');
@@ -1090,9 +1096,10 @@ main.addEventListener('pointerdown',e=>{ if(!e.target.closest('.upc')) setTimeou
 upc.addEventListener('click',e=>{ e.stopPropagation(); clearTimeout(upT); document.body.classList.remove('uphint'); pulled=performance.now(); menu(true); });
 function home(){
   listAway=false;
-  const same=view==='home'&&cur===0;
+  const same=SOLO?view==='project':(view==='home'&&cur===0);
   if(enq.classList.contains('on')) inquire(false);
   if(sheet.classList.contains('on')) menu(false);
+  if(SOLO&&same){ pulled=performance.now(); peekTitles(); return; }   // already there: just show the titles again for a moment
   if(!same) show('home'); else listPin();
 }
 nameBtn.addEventListener('click',()=>{ if(performance.now()-pulled<=450) return; home(); });   // the name always leads back to the start
@@ -1323,9 +1330,9 @@ setInterval(()=>{ const v=track.children[cur]&&track.children[cur].querySelector
   if(v.currentTime>T0+1||v.currentTime!==v._lt){ v._lt=v.currentTime; v._st=0; return; }
   v._st=(v._st||0)+1; if(v._st>=5&&(v._rl||0)<2){ v._st=0; v._rl=(v._rl||0)+1; v.load(); const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } },1500);
 matchMedia('(max-aspect-ratio:11/10)').addEventListener('change',()=>{ if(full)return; const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; show(view,svc); });
-build(HOME,'Slide');
+if(SOLO) show('project',0,true); else { build(HOME,'Slide');
 listPin();
-peekTitles();   // the home too: titles for 3 s on arrival, then the work alone
+peekTitles(); }   // titles for 3 s on arrival, then the work alone
 sizeAll();
 // the glass lens is no longer drawn, so no per-frame loop runs: every frame is left to scrolling and animation
 </script>
