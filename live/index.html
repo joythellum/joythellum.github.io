@@ -34,36 +34,42 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 #plan{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #big{display:grid;grid-template-columns:2fr 1fr;gap:10px}#big button{min-height:84px;font-size:21px;border-radius:20px}#big .play{background:#fff;color:var(--dark)}#big .rec{background:var(--rec);color:#2b0704}
 #keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#keys button{min-height:54px;font-size:15px;padding:2px 6px}
+#tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:2px 14px;scrollbar-width:none;position:sticky;top:-14px;z-index:1;background:var(--ground);padding-block:8px}#tabs::-webkit-scrollbar{display:none}#tabs button{flex:none;min-height:40px;font-size:15px;border-radius:20px}
+#keys button{line-height:1.15;position:relative}#keys button.star::after{content:"★";position:absolute;right:6px;top:4px;font-size:11px;color:var(--sun)}#keys button.combo{box-shadow:inset 0 0 0 2px var(--sun)}#keys p{grid-column:1/-1;margin:0;color:var(--soft);font-size:14px}#keys .wide{grid-column:1/-1;min-height:44px;background:transparent;box-shadow:inset 0 0 0 2px var(--deep)}
+#mixer{display:grid;gap:6px}#mixer .head{display:grid;grid-template-columns:1fr auto auto;gap:8px}.trk{display:grid;grid-template-columns:1fr 46px 46px 58px;gap:6px;align-items:center;background:var(--deep);border-radius:13px;padding:5px 5px 5px 13px}.trk b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trk button{min-height:42px;padding:0;background:#ffffff24;font-size:15px}.trk .s[aria-pressed=true]{background:var(--sun);color:var(--dark)}.trk .m[aria-pressed=true]{background:#ff9d3f;color:var(--dark)}
+#lock{display:grid;justify-items:center;gap:12px}#lock input{width:210px;text-align:center;font-size:28px;letter-spacing:.25em;min-height:60px}
+#tap.on{background:var(--sun);color:var(--dark)}
 #talk.hear{background:var(--rec);color:#2b0704}
 .full #stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}.full #bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#17151dcc;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.full #panel{display:none}
 @media(orientation:landscape) and (max-height:520px){#stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}#bar{position:fixed;left:env(safe-area-inset-left);bottom:0;z-index:2;background:#17151dcc;border-radius:0 14px 0 0}#panel{display:none}}
 @media(min-width:900px) and (min-height:521px){body{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#stage{flex:1 1 calc(100% - 340px);height:calc(100% - 58px);max-height:none;aspect-ratio:auto}#panel{flex:0 0 340px;height:calc(100% - 58px)}#bar{order:3;flex:1 0 100%;height:58px;justify-content:center}#bar button{flex:none}
 .full #stage{height:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#sheet{position:fixed;inset:0;z-index:5;background:#0009;display:grid;align-items:end;justify-items:center}#sheet>div{background:var(--card);width:min(520px,100%);max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
-#sheet h2{font-size:19px;margin:6px 0 2px;display:flex;justify-content:space-between;align-items:center}#sheet p{margin:4px 0;color:var(--soft);font-size:15px}
+#sheet,.sheet{position:fixed;inset:0;z-index:5;background:#0009;display:grid;align-items:end;justify-items:center}#sheet>div,.sheet>div{background:var(--card);width:min(520px,100%);max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
+#sheet h2,.sheet h2{font-size:19px;margin:6px 0 2px;display:flex;justify-content:space-between;align-items:center}#sheet p{margin:4px 0;color:var(--soft);font-size:15px}
 .pick{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:9px 14px;min-height:56px;line-height:1.3}.pick small{display:block;font-weight:500;font-size:14px;opacity:.85}.pick i{width:20px;height:20px;border:2px solid currentColor;border-radius:50%}.pick[aria-pressed=true]{background:var(--sun)}.pick[aria-pressed=true] i{border-width:6px}
 #delays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#delays button[aria-pressed=true]{background:var(--sun)}
-@media(min-width:900px){#sheet{align-items:center}#sheet>div{border-radius:22px}}
+@media(min-width:900px){#sheet,.sheet{align-items:center}#sheet>div,.sheet>div{border-radius:22px}}
 </style>
 </head>
 <body>
 <div id="stage" tabindex="0" aria-label="Live screen"><video id="v" playsinline autoplay muted></video>
 <div id="info"><span id="dot"></span><span id="state">Connecting…</span></div><div id="hold" hidden></div>
-<div id="cover"><p id="msg">Connecting to your computer…</p><button id="start" class="sun" hidden>Start with sound</button><form id="paste" hidden style="grid-template-columns:1fr auto;width:min(420px,86vw)"><input id="link" placeholder="Paste your link" autocomplete="off"><button class="sun">Open</button></form></div></div>
+<div id="cover"><p id="msg">Connecting to your computer…</p><button id="start" class="sun" hidden>Start with sound</button><form id="lock" hidden style="grid-template-columns:1fr"><input id="code" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="Passcode" placeholder="••••••"><button class="sun">Unlock</button></form><form id="paste" hidden style="grid-template-columns:1fr auto;width:min(420px,86vw)"><input id="link" placeholder="Paste your link" autocomplete="off"><button class="sun">Open</button></form></div></div>
 <div id="bar">
-<button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
+<button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="tap" class="own">Tap: Normal</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
 <button id="smooth" class="own" aria-pressed="false">Smoother</button><button id="next" class="own" hidden>Next screen</button><button id="swap" class="own pc" hidden aria-pressed="true">Ctrl works as ⌘</button><button id="fit" hidden>Fit</button><button id="full">Full screen</button></div>
 <div id="panel">
 <div class="own" style="display:grid;gap:12px">
 <form id="say"><input id="words" autocomplete="off" enterkeyhint="send" aria-label="Say or type a command" placeholder="Mute the kick"><button type="button" id="talk" hidden>Talk</button><button class="sun">Send</button></form>
 <p id="note" role="status">Type a command, or use your keyboard's mic.</p><div id="plan" hidden></div>
-<div id="big"></div><div id="keys"></div>
+<div id="big"></div><div id="tabs" role="tablist"></div><div id="keys"></div><div id="mixer" hidden></div>
 <form id="go"><input id="num" inputmode="numeric" maxlength="4" aria-label="Number" placeholder="Number"><button type="button" id="goBar">Go to bar</button><button type="button" id="goMark">Marker</button></form>
 <form id="type"><input id="typed" autocomplete="off" aria-label="Type on the computer" placeholder="Type on the computer"><button>Type</button><button type="button" id="kEnter">Enter</button><button type="button" id="kEsc">Esc</button></form>
 </div><p id="guest" hidden>You are watching and listening live. Only the owner can control this computer.</p>
 </div>
 <div id="sheet" hidden><div role="dialog" aria-label="Sound quality"><h2>Sound quality<button id="shut">Done</button></h2><div id="modes" style="display:grid;gap:8px"></div><h2>Sound delay</h2><div id="delays"></div><p id="delayText"></p><p id="rate"></p></div></div>
+<div id="tapSheet" class="sheet" hidden><div role="dialog" aria-label="What a tap does"><h2>What a tap does<button id="tapShut">Done</button></h2><div id="taps" style="display:grid;gap:8px"></div></div></div>
 <script>(() => {
 /* ---------- the only things Pro Tools can be told ---------- */
 const pad = { 0: 82, 1: 83, 2: 84, 3: 85, 4: 86, 5: 87, 6: 88, 7: 89, 8: 91, 9: 92 }; // number pad key codes
@@ -76,8 +82,6 @@ const PT = {
   save: { t: "Save", s: ['keystroke "s" using command down'], w: /^save( it| (the )?session)?$|^guarda(r|lo)?$/ },
   undo: { t: "Undo", s: ['keystroke "z" using command down'], w: /^undo( that| it)?$|^deshacer$|^deshaz$/ },
   redo: { t: "Redo", s: ['keystroke "z" using {command down, shift down}'], w: /^redo( that| it)?$|^rehacer$/ },
-  loop: { t: "Loop on / off", s: ['keystroke "l" using {command down, shift down}'], w: /^(turn )?(on |off )?(the )?loop( playback)?( on| off)?$|^bucle$/ },
-  click: { t: "Click on / off", s: ["key code 89"], w: /^(turn )?(on |off )?(the )?(click|metronome)( on| off)?$|^metronomo$/ },
   solo: { t: "Solo track", s: ['keystroke "s" using shift down'], w: /^(un)?solo( (this|the|selected))*( tracks?)?$/ },
   mute: { t: "Mute track", s: ['keystroke "m" using shift down'], w: /^(un)?mute( (this|the|selected))*( tracks?)?$/ },
   arm: { t: "Arm track", s: ['keystroke "r" using shift down'], w: /^(un|dis)?arm( (this|the|selected))*( tracks?)?$/ },
@@ -90,9 +94,6 @@ const PT = {
 const MORE = [
   ["half", "Half-speed play", "key code 49 using {shift down}", "half speed|play half speed|half speed playback|media velocidad"],
   ["discard", "Stop and throw away take", "keystroke \".\" using {command down}", "discard take|throw away take|cancel recording|discard recording|scrap take"],
-  ["looprec", "Loop record on / off", "keystroke \"l\" using {option down}", "loop record|loop recording|turn on loop record|turn off loop record"],
-  ["quick", "QuickPunch on / off", "keystroke \"p\" using {command down, shift down}", "quickpunch|quick punch|turn on quickpunch|turn on quick punch"],
-  ["preroll", "Pre / post-roll on / off", "keystroke \"k\" using {command down}", "pre roll|preroll|post roll|pre and post roll|turn on pre roll|turn off pre roll"],
   ["count", "Count-off on / off", "key code 91", "count off|countoff|count in|turn on count off|turn off count off"],
   ["rewind", "Rewind", "key code 83", "rewind|go back bit|rebobina|rebobinar"],
   ["ffwd", "Fast forward", "key code 84", "fast forward|skip ahead|avanza"],
@@ -144,9 +145,143 @@ const MORE = [
   ["esc", "Escape", "key code 53", "escape|cancel|close dialog|cancela"],
   ["ok", "Press Enter", "key code 36", "enter|press enter|ok|okay|confirm|aceptar"]
 ];
+
+// Picked straight from the Pro Tools menus by name, so nothing depends on keyboard settings.
+// "A|B" means the item can have either name. "+" at the front: an on / off setting that shows a check mark.
+const MENUS = [
+  ["loop", "Loop play", "+Options>Loop Playback", "loop|loop playback|loop play|bucle"],
+  ["looprec", "Loop record", "+Options>Loop Record", "loop record|loop recording"],
+  ["quick", "QuickPunch", "+Options>QuickPunch", "quickpunch|quick punch|punch mode"],
+  ["tpunch", "TrackPunch", "+Options>TrackPunch", "trackpunch|track punch"],
+  ["preroll", "Pre / post-roll", "+Options>Pre/Post-Roll", "pre roll|preroll|post roll|postroll|pre and post roll"],
+  ["click", "Click", "+Options>Click", "click|metronome|metronomo|click track"],
+  ["lowlat", "Low latency", "+Options>Low Latency Monitoring", "low latency|low latency monitoring|low latency mode"],
+  ["pdc", "Delay comp", "+Options>Delay Compensation", "delay compensation|delay comp|pdc"],
+  ["dyntr", "Dynamic transport", "+Options>Dynamic Transport", "dynamic transport"],
+  ["ltime", "Link timeline + edit", "+Options>Link Timeline and Edit Selection", "link timeline|link timeline and edit"],
+  ["ltrack", "Link track + edit", "+Options>Link Track and Edit Selection", "link track|link track and edit"],
+  ["follow", "Stop where I am", "+Options>Insertion Follows Playback", "insertion follows playback|insertion follows|stop where i am"],
+  ["tabtr", "Tab to transient", "+Options>Tab to Transient", "tab to transient|tab to transients"],
+  ["afollow", "Automation follows edit", "+Options>Automation Follows Edit", "automation follows edit"],
+  ["layered", "Layered editing", "+Options>Layered Editing", "layered editing"],
+  ["pfm", "Pre-fader meters", "+Options>Pre-Fader Metering", "pre fader metering|pre fader meters"],
+  ["sip", "Solo: in place", "Options>Solo Mode>SIP (Solo In Place)", "solo in place"],
+  ["afl", "Solo: after fader", "Options>Solo Mode>AFL (After Fader Listen)", "after fader listen|afl"],
+  ["pfl", "Solo: before fader", "Options>Solo Mode>PFL (Pre Fader Listen)", "pre fader listen|pfl"],
+  ["slatch", "Solo adds up", "Options>Solo Mode>Latch", "solo latch|latch solo"],
+  ["sxor", "Solo one at a time", "Options>Solo Mode>X-OR (Cancels Previous Solo)", "solo one at time|x or solo|exclusive solo"],
+  ["clips", "Clear red clip lights", "Track>Clear All Clip Indicators", "clear clip lights|clear clip indicators|clear clips lights|clear red lights|clear peaks|clear meters"],
+  ["bae", "Bypass inserts A-E", "Track>Bypass Inserts>Inserts A-E", "bypass inserts a e|bypass a e|bypass a to e"],
+  ["bfj", "Bypass inserts F-J", "Track>Bypass Inserts>Inserts F-J", "bypass inserts f j|bypass f j|bypass f to j"],
+  ["beq", "Bypass EQs", "Track>Bypass Inserts>EQ", "bypass eq|bypass eqs|bypass all eqs|bypass all eq"],
+  ["bdyn", "Bypass compressors", "Track>Bypass Inserts>Dynamics", "bypass dynamics|bypass compressor|bypass compressors|bypass compression"],
+  ["brev", "Bypass reverbs", "Track>Bypass Inserts>Reverb", "bypass reverb|bypass reverbs"],
+  ["bdel", "Bypass delays", "Track>Bypass Inserts>Delay", "bypass delay|bypass delays"],
+  ["bmod", "Bypass modulation", "Track>Bypass Inserts>Modulation", "bypass modulation|bypass mod|bypass chorus"],
+  ["ms", "Mute sends", "Track>Mute Sends>All", "mute sends|unmute sends|mute all sends|mute send|unmute all sends"],
+  ["msae", "Mute sends A-E", "Track>Mute Sends>Sends A-E", "mute sends a e|mute sends a to e"],
+  ["msfj", "Mute sends F-J", "Track>Mute Sends>Sends F-J", "mute sends f j|mute sends f to j"],
+  ["inact", "Track off / on", "Track>Make Inactive|Make Active", "make inactive|make track inactive|make active|make track active|deactivate track|activate track|make tracks inactive"],
+  ["freeze", "Freeze / unfreeze", "Track>Freeze|Unfreeze", "freeze|unfreeze|freeze track|unfreeze track"],
+  ["mono", "Split into mono", "Track>Split into Mono", "split into mono|split to mono"],
+  ["folder", "Put in new folder", "Track>Move to New Folder", "move to new folder|new folder|put in folder|make folder"],
+  ["tpreset", "Save track preset", "Track>Save Track Preset", "save track preset"],
+  ["mkclick", "Make a click track", "Track>Create Click Track", "create click track|make click track|add click track|new click track"],
+  ["hidefx", "Hide plug-in windows", "+Window>Hide All Floating Windows", "hide plugins|hide all plugins|hide plugin windows|close plugins|close all plugins|hide floating windows|show plugins|hide windows"],
+  ["vall", "Mix view: show all", "View>Mix Window Views>All", "show all mix views|mix view all"],
+  ["vmin", "Mix view: small", "View>Mix Window Views>Minimal", "minimal mix view|small mix view"],
+  ["xsall", "Big sends: show", "View>Expanded Sends>All", "expand sends|expand all sends|show sends big"],
+  ["xsnone", "Big sends: hide", "View>Expanded Sends>None", "collapse sends|collapse all sends"],
+  ["awrite", "Write to selection", "Edit>Automation>Write to Current", "write automation|write to current|write current automation"],
+  ["awrall", "Write all enabled", "Edit>Automation>Write to All Enabled", "write all automation|write to all enabled|write all enabled"],
+  ["atrim", "Trim to selection", "Edit>Automation>Trim to Current", "trim automation|trim to current"],
+  ["aglide", "Glide to here", "Edit>Automation>Glide to Current", "glide automation|glide to current|glide"],
+  ["athin", "Thin automation", "Edit>Automation>Thin", "thin automation"],
+  ["asend", "Copy to send", "Edit>Automation>Copy to Send", "copy to send|copy automation to send|copy fader to send"],
+  ["v2cg", "Volume to clip gain", "Edit>Automation>Convert Volume Automation to Clip Gain", "volume to clip gain|convert volume to clip gain"],
+  ["cg2v", "Clip gain to volume", "Edit>Automation>Convert Clip Gain to Volume Automation", "clip gain to volume|convert clip gain to volume"],
+  ["selall", "Select all", "Edit>Select All", "select all|select everything|selecciona todo"],
+  ["resel", "Get last selection back", "Edit>Restore Last Selection", "restore last selection|restore selection|last selection|reselect"],
+  ["selleft", "Selection: move left", "Edit>Selection>Move Edit Left", "move selection left|selection left|previous section"],
+  ["selright", "Selection: move right", "Edit>Selection>Move Edit Right", "move selection right|selection right|next section"],
+  ["halve", "Selection: half", "Edit>Selection>Halve Edit", "halve selection|half selection|cut selection in half"],
+  ["double", "Selection: double", "Edit>Selection>Double Edit", "double selection"],
+  ["xup", "Add track above", "Edit>Selection>Extend Edit Up", "extend up|extend selection up"],
+  ["xdown", "Add track below", "Edit>Selection>Extend Edit Down", "extend down|extend selection down"],
+  ["repeat", "Repeat…", "Edit>Repeat", "repeat|repeat clip|repeat selection"],
+  ["shift", "Shift…", "Edit>Shift", "shift clip|shift selection"],
+  ["strip", "Strip silence", "Edit>Strip Silence", "strip silence|remove silence"],
+  ["nofade", "Delete fades", "Edit>Fades>Delete", "delete fades|remove fades|delete fade|remove fade"],
+  ["cgroup", "Group clips", "Clip>Group", "clip group|group clips"],
+  ["cungroup", "Ungroup clips", "Clip>Ungroup", "ungroup|ungroup clips|ungroup clip"],
+  ["clock", "Lock / unlock clip", "Clip>Edit Lock/Unlock", "lock clip|unlock clip|lock clips"],
+  ["cname", "Rename clip", "Clip>Rename", "rename clip|rename"],
+  ["cquant", "Quantize clips", "Clip>Quantize to Grid", "quantize|quantize clips|quantize to grid"],
+  ["cgbyp", "Bypass clip gain", "Clip>Clip Gain>Bypass", "bypass clip gain"],
+  ["cgren", "Render clip gain", "Clip>Clip Gain>Render", "render clip gain"],
+  ["elastic", "Elastic properties", "Clip>Elastic Properties", "elastic properties|elastic audio"],
+  ["beat", "Beat Detective", "Event>Beat Detective", "beat detective|open beat detective"],
+  ["idbeat", "Identify beat", "Event>Identify Beat", "identify beat"],
+  ["copyin", "Save a copy…", "File>Save Session Copy In", "save copy in|save session copy|back up session|backup session"],
+  ["template", "Save as template", "File>Save As Template", "save as template|save template"],
+  ["exptr", "Export tracks as session", "File>Export>Selected Tracks as New Session", "export tracks|export selected tracks"],
+  ["exptxt", "Session info as text", "File>Export>Session Info as Text", "export session info|session info as text"],
+  ["whist", "Undo history", "Window>Undo History", "undo history|show undo history|history"],
+  ["wsys", "System usage", "Window>System Usage", "system usage|cpu usage|show cpu|cpu"],
+  ["wdisk", "Disk space", "Window>Disk Usage", "disk usage|disk space"],
+  ["wtask", "Task manager", "Window>Task Manager", "task manager|show tasks"],
+  ["wcolor", "Color palette", "Window>Color Palette", "color palette|colors"],
+  ["wsearch", "Pro Tools search", "Window>Pro Tools Search", "search|open search"],
+  ["wsess", "Session setup", "Setup>Session", "session setup"],
+  ["wio", "I/O setup", "Setup>I/O", "i o setup|io setup|open i o"],
+  ["wengine", "Playback engine", "Setup>Playback Engine", "playback engine|buffer size|change buffer"],
+  ["wclick", "Click and count-off setup", "Setup>Click/Countoff", "click setup|click settings|countoff setup"],
+];
+// More of Avid's own keys: playlists, takes and clip gain.
+const KEYED = [
+  ["newpl", "New playlist", ["key code 42 using {control down}", "delay 0.5", 'if exists (button "OK" of window 1 of process "Pro Tools") then click button "OK" of window 1 of process "Pro Tools"'], "new playlist|create playlist|add playlist"],
+  ["duppl", "Copy to new playlist", ["key code 42 using {command down, control down}", "delay 0.5", 'if exists (button "OK" of window 1 of process "Pro Tools") then click button "OK" of window 1 of process "Pro Tools"'], "duplicate playlist"],
+  ["prevpl", "Take before", ["key code 126 using {shift down}"], "previous playlist|playlist up|previous take|last take|take before"],
+  ["nextpl", "Next take", ["key code 125 using {shift down}"], "next playlist|playlist down|next take"],
+  ["totarget", "Send up to comp", ["key code 126 using {option down, shift down}"], "copy to target playlist|send to comp|copy up to comp|promote|comp this"],
+  ["tonew", "Copy to new comp", ["key code 125 using {option down, shift down}"], "copy to new playlist|copy selection to new playlist"],
+  ["showtarget", "Show comp", ["key code 124 using {shift down}"], "show target playlist|show comp"],
+  ["flippl", "Flip last two takes", ["key code 123 using {shift down}"], "toggle recent playlist|flip takes|compare takes|a b takes"],
+  ["cgup", "Clip gain up", ["key code 126 using {control down, shift down}"], "clip gain up|clip up|raise clip gain|turn clip up"],
+  ["cgdown", "Clip gain down", ["key code 125 using {control down, shift down}"], "clip gain down|clip down|lower clip gain|turn clip down"],
+  ["tab", "Next edit point", ["key code 48"], "tab|next transient|next edit|next clip"],
+  ["tabback", "Edit point before", ["key code 48 using {option down}"], "tab back|previous transient|previous edit|previous clip"],
+  ["ztog", "Zoom toggle", ['keystroke "e" using {control down}'], "zoom toggle|toggle zoom"],
+  ["qmark", "Quick marker", ["key code 76 using {command down}"], "quick marker|drop quick marker"],
+];
+// One press, many steps.
+const COMBOS = [
+  ["punchin", "Punch-in ready", [["quick", true], ["preroll", true]], "punch in ready|set up punch|punch in setup|get ready to punch"],
+  ["vocal", "Vocal recording ready", [["quick", true], ["preroll", true], ["lowlat", true]], "vocal ready|vocal recording ready|get ready to record|tracking mode|recording mode"],
+  ["mixmode", "Back to mixing", [["lowlat", false], ["pdc", true], ["looprec", false]], "mix mode|mixing mode|back to mixing|done recording"],
+  ["loopsec", "Loop this part", [["loop", true], ["playsel"]], "loop this|loop this part|loop section|loop this section|loop selection"],
+  ["again", "Fresh take", [["newpl"], ["record"]], "fresh take|new take|another take|one more take|otra toma"],
+  ["scrapgo", "Scrap it, go again", [["discard"], ["record"]], "scrap that|scrap it|go again|do it again|run it back"],
+  ["check", "Clean ears check", [["clearsolo"], ["clips"], ["hidefx", true], ["start"], ["play"]], "clean check|play it from top clean|full playback|playback check"],
+];
 const WORDS = new Map();
 for (const [k, t, key, words] of MORE) { PT[k] = { t, s: [key] }; for (const w of words.split("|")) WORDS.set(w, k); }
-const CAREFUL = { discard: "This throws away the take and can't be undone." };
+for (const [k, t, path, words] of MENUS) { const on = path[0] === "+"; PT[k] = { t, m: path.replace(/^\+/, "").split(">"), on }; for (const w of words.split("|")) WORDS.set(w, k); }
+for (const [k, t, keys, words] of KEYED) { PT[k] = { t, s: keys }; for (const w of words.split("|")) WORDS.set(w, k); }
+for (const [k, t, list, words] of COMBOS) { PT[k] = { t, x: list.map(([c, on]) => on == null ? { k: c } : { k: c, on }) }; for (const w of words.split("|")) WORDS.set(w, k); }
+PT.discard.s = ['keystroke "." using {command down}', "delay 0.7"]; // time to stop before anything else
+PT.clearsolo = { t: "Clear all solos", c: true }; for (const w of "clear solo|clear solos|clear all solos|unsolo all|unsolo everything|quita los solos".split("|")) WORDS.set(w, "clearsolo");
+// What the phone shows, by the kind of work.
+const BOARDS = [
+  ["Quick", "start save undo loop loopsec clearsolo clips hidefx view marker preroll click qmark"],
+  ["Mix", "solo mute clearsolo clips hidefx view byp beq bdyn brev bdel bmod ms bae bfj msae msfj inact freeze mono commit btrack bounce group folder duptrack narrow vmin vall xsall xsnone sip afl pfl slatch sxor pdc pfm check wsys"],
+  ["Record", "vocal punchin again scrapgo discard arm inmon newpl quick tpunch preroll count click loop looprec lowlat half follow mkclick newtrack mixmode wclick wengine wio"],
+  ["Takes", "prevpl nextpl flippl newpl duppl totarget tonew showtarget loopsec solo xup xdown cons fade"],
+  ["Edit", "undo redo cut copy paste clear dup repeat sep heal trimsel cons fade fadein fadeout nofade strip silence mclip cgup cgdown cgbyp cgren cgroup cungroup clock cname cquant tab tabback tabtr resel selall selleft selright halve double shift nfwd nback zin zout ztog zall smart trim select grab pencil slip grid shuffle spot elastic beat idbeat"],
+  ["Automation", "wauto awrite awrall atrim aglide athin asend v2cg cg2v afollow view"],
+  ["Session", "save saveas copyin template tpreset bounce impa imps exptr exptxt wmem wtrans wcount whist wsess wio wengine wsys wdisk wtask wsearch wcolor ltime ltrack layered dyntr"],
+].map(([n, k]) => [n, k.split(" ")]);
+const CAREFUL = { discard: "This throws away the take and can't be undone.", scrapgo: "This throws away the take, then records again." };
 // Commands that name a track. The Mac finds the track's own buttons by name.
 const TRACK = {
   mute: ["Mute", true, "Mute"], unmute: ["Mute", false, "Unmute"], solo: ["Solo", true, "Solo"], unsolo: ["Solo", false, "Unsolo"],
@@ -159,11 +294,16 @@ const KIND = {
   tfader: { ok: (s) => plain(s.t), say: (s) => `Open ${s.t}` },
   tslot: { ok: (s) => plain(s.t) && /^[A-J]$/.test(s.slot), say: (s) => `Open insert ${s.slot} on ${s.t}` },
   tplug: { ok: (s) => plain(s.t) && plain(s.p), say: (s) => `Open ${s.p} on ${s.t}` },
+  tbyp: { ok: (s) => plain(s.t) && plain(s.p), say: (s) => `Bypass on / off: ${s.p} on ${s.t}` },
+  toff: { ok: (s) => plain(s.t) && plain(s.p), say: (s) => `Active on / off: ${s.p} on ${s.t}` },
+  tsafe: { ok: (s) => plain(s.t), say: (s) => `Solo safe on / off: ${s.t}` },
 };
-const name = (s) => KIND[s.k] ? KIND[s.k].say(s) : PT[s.k].t + (PT[s.k].n ? ` ${s.n}` : "");
+const name = (s) => KIND[s.k] ? KIND[s.k].say(s) : PT[s.k].t + (PT[s.k].n ? ` ${s.n}` : "") + (s.on === true ? " on" : s.on === false ? " off" : "");
+const expand = (steps) => steps.flatMap((s) => PT[s.k]?.x ? expand(PT[s.k].x) : [s]);
 function trackStep(c) {
   let m;
   const THIS = /^(this|selected|it|that|clips?|tracks?|all|everything|every .*|all .*)$/;
+  if ((m = c.match(/^solo safe (.+)$/))) return { k: "tsafe", t: m[1].replace(/ track$/, "") };
   if ((m = c.match(/^(un|dis)?(mute|solo|arm) (.+)$/)) || (m = c.match(/^()(silencia|solea) (.+)$/))) {
     const t = m[3].replace(/ track$/, "");
     if (THIS.test(t)) return null;
@@ -171,6 +311,8 @@ function trackStep(c) {
     return { k: "tset", op: (m[1] ? "un" : "") + verb, t };
   }
   if ((m = c.match(/^turn (on|off) input (?:monitor(?:ing)? )?(?:on|for) (.+)$/))) return { k: "tset", op: m[1] === "on" ? "monitor" : "unmonitor", t: m[2] };
+  if ((m = c.match(/^(?:un)?bypass (.+?) (?:on|in|from|en) (.+)$/))) return { k: "tbyp", p: m[1].replace(/ (plugin|plug in|insert)$/, ""), t: m[2].replace(/ track$/, "") };
+  if ((m = c.match(/^make (.+?) (?:in)?active (?:on|in) (.+)$/))) return { k: "toff", p: m[1].replace(/ (plugin|plug in|insert)$/, ""), t: m[2].replace(/ track$/, "") };
   if ((m = c.match(/^open (?:insert |slot )([a-j]) (?:on|of|in|from) (.+)$/))) return { k: "tslot", slot: m[1].toUpperCase(), t: m[2] };
   if ((m = c.match(/^open (.+?) (?:on|in|from|en) (.+)$/))) return { k: "tplug", p: m[1].replace(/ (plugin|plug in|insert)$/, ""), t: m[2] };
   if ((m = c.match(/^(?:select|find|scroll to|go to|show|jump to) (?:track |channel )(.+)$/)) || (m = c.match(/^(?:select|find|scroll to|go to|show|jump to) (.+? bus|.+? track|.+? channel)$/))) return { k: "tfind", t: m[1].replace(/ (track|channel)$/, "") };
@@ -179,7 +321,7 @@ function trackStep(c) {
 }
 function valid(steps) {
   return Array.isArray(steps) && steps.length > 0 && steps.length <= 8 && steps.every((s) =>
-    s && (Object.hasOwn(KIND, s.k) ? KIND[s.k].ok(s) : Object.hasOwn(PT, s.k)) && (KIND[s.k] || (!PT[s.k].n || (Number.isInteger(s.n) && s.n > 0 && s.n < 10000))));
+    s && (Object.hasOwn(KIND, s.k) ? KIND[s.k].ok(s) : Object.hasOwn(PT, s.k)) && (KIND[s.k] || ((s.on === undefined || (typeof s.on === "boolean" && PT[s.k].on)) && (!PT[s.k].n || (Number.isInteger(s.n) && s.n > 0 && s.n < 10000)))));
 }
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 function parse(text) {
@@ -194,7 +336,9 @@ function parse(text) {
     if (!hit) {
       const bare = part.replace(/\b(the|a|an|my|to me|for me)\b/g, " ").replace(/\bplug-?ins?\b/g, "plugin").replace(/-/g, " ").replace(/\s+/g, " ").trim();
       const word = WORDS.get(bare) ?? WORDS.get(bare.replace(/plugin$/, "plugins"));
-      const step = word ? { k: word } : trackStep(part.replace(/\b(the|my)\b/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim()); // keeps the A in "Box A"
+      const sw = bare.match(/^(?:turn |switch |put )?(on|off) (.+)$/) || bare.match(/^(enable|disable|start|stop) (.+)$/) || bare.match(/^(?:turn |switch |put )?(.+) (on|off)$/);
+      const [what, how] = sw ? (/^(on|off|enable|disable|start|stop)$/.test(sw[1]) ? [sw[2], sw[1]] : [sw[1], sw[2]]) : [], flip = what && WORDS.get(what);
+      const step = word ? { k: word } : flip && PT[flip].on ? { k: flip, on: /^(on|enable|start)$/.test(how) } : trackStep(part.replace(/\b(the|my)\b/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim()); // keeps the A in "Box A"
       if (!step) return null;
       steps.push(step);
       continue;
@@ -281,24 +425,34 @@ const MOUSE = `function run(argv) {
 }`;
 
 // Finds a track by name and presses one of its own buttons. It gives up, and Claude takes over, if it is not sure.
-const STRIP = `function run(argv) {
+const STRIP = `ObjC.import("CoreGraphics");
+function run(argv) {
   const q = JSON.parse(argv[0]), se = Application("System Events"), p = se.processes.byName("Pro Tools");
   const giveUp = (why) => { throw new Error("HAND_OVER " + why); };
   if (!p.exists()) throw new Error("PT_CLOSED");
   p.frontmost = true;
   const flat = (s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
   const wins = p.windows.name(), wanted = q.k === "tset" ? ["Edit: ", "Mix: "] : ["Mix: ", "Edit: "];
-  let strip = null, full = "";
+  let strip = null, full = "", at = -1;
+  // A real mouse press with keys held. Only if the button is in sight and nothing lies on top of it.
+  const tapAt = (b, flags) => {
+    const [x, y] = b.position(), [bw, bh] = b.size(), X = x + bw / 2, Y = y + bh / 2;
+    const inside = (w) => { const [wx, wy] = w.position(), [ww, wh] = w.size(); return X > wx && X < wx + ww && Y > wy && Y < wy + wh; };
+    if (!inside(p.windows[at])) giveUp("it is scrolled out of sight");
+    for (let i = 0; i < at; i++) if (inside(p.windows[i])) giveUp("another window is on top of it");
+    for (const t of [5, 1, 2]) { const e = $.CGEventCreateMouseEvent($(), t, { x: X, y: Y }, 0); $.CGEventSetIntegerValueField(e, 1, t === 5 ? 0 : 1); $.CGEventSetFlags(e, flags); $.CGEventPost(0, e); delay(0.04); }
+  };
   const tries = [q.t, q.t.replace(/ (bus|track|channel)$/, "")].map(flat).filter((x, i, l) => x && l.indexOf(x) === i);
   for (const kind of wanted) {
     const w = wins.findIndex((n) => n && n.indexOf(kind) === 0);
     if (w < 0 || strip) continue;
     const names = p.windows[w].groups.name().map((n, i) => [String(n || "").match(/^(.*) - .*(Track|Master|Fader|Input|Folder)/), i]).filter((x) => x[0]).map((x) => [x[0][1], flat(x[0][1]), x[1]]);
     for (const t of tries) {
-      let hits = names.filter((x) => x[1] === t);
+      let hits = names.filter((x) => x[0] === q.t);
+      if (!hits.length) hits = names.filter((x) => x[1] === t);
       if (!hits.length) hits = names.filter((x) => x[1].indexOf(t) === 0);
       if (hits.length > 1) giveUp("more than one track matches");
-      if (hits.length === 1) { strip = p.windows[w].groups[hits[0][2]]; full = hits[0][0]; break; }
+      if (hits.length === 1) { strip = p.windows[w].groups[hits[0][2]]; full = hits[0][0]; at = w; break; }
     }
   }
   if (!strip) giveUp("no such track in view");
@@ -313,6 +467,7 @@ const STRIP = `function run(argv) {
     if (read() !== q.want) giveUp("the button did not change");
     return full;
   }
+  if (q.k === "tsafe") { const b = strip.buttons.byName("Solo"); if (!b.exists()) giveUp("no solo button"); tapAt(b, 0x100000); return full; }
   if (q.k === "tfader") {
     const b = strip.groups.byName("Audio IO").buttons.whose({ name: { _beginsWith: "Output Window" } })[0];
     if (!b.exists()) giveUp("no output button");
@@ -328,12 +483,59 @@ const STRIP = `function run(argv) {
     if (hits.length > 1) giveUp("more than one plugin matches");
     if (hits.length === 1) {
       if (!flat(values[hits[0]] || "") || /no ?insert|unassigned|empty/i.test(values[hits[0]])) giveUp("that slot looks empty");
-      b[hits[0]].click(); return full;
+      if (q.k === "tbyp" || q.k === "toff") tapAt(b[hits[0]], q.k === "tbyp" ? 0x100000 : 0x140000); else b[hits[0]].click();
+      return full;
     }
   }
   giveUp("no such plugin in view");
 }`;
 
+
+// Picks one item from the Pro Tools menus by its name. For on / off settings it reads the check mark first.
+const MENU = `function run(argv) {
+  const q = JSON.parse(argv[0]), se = Application("System Events"), p = se.processes.byName("Pro Tools");
+  if (!p.exists()) throw new Error("PT_CLOSED");
+  p.frontmost = true;
+  for (let i = 0; i < 30 && !p.frontmost(); i++) delay(0.05);
+  if (!p.frontmost()) throw new Error("PT_BEHIND");
+  const flat = (s) => String(s || "").toLowerCase().replace(/(\\.\\.\\.|\\u2026)$/, "").replace(/\\s+/g, " ").trim();
+  let menu = p.menuBars[0].menuBarItems.byName(q.path[0]).menus[0], item = null;
+  for (let d = 1; d < q.path.length; d++) {
+    const names = menu.menuItems.name().map(flat), want = q.path[d].split("|").map(flat);
+    const i = names.findIndex((n) => want.indexOf(n) >= 0);
+    if (i < 0) throw new Error("PT_MENU " + q.path[d].split("|")[0]);
+    item = menu.menuItems[i];
+    if (d < q.path.length - 1) menu = item.menus[0];
+  }
+  if (typeof q.want === "boolean") {
+    let mark = null; try { mark = item.attributes.byName("AXMenuItemMarkChar").value(); } catch (e) {}
+    if (!!mark === q.want) return "already set";
+  }
+  if (!item.enabled()) throw new Error("PT_GREY");
+  item.click();
+  return "ok";
+}`;
+// Reads the tracks for the phone's little mixer: names first, then which are soloed, muted or armed.
+const TRACKS = `function run(argv) {
+  const q = JSON.parse(argv[0]), se = Application("System Events"), p = se.processes.byName("Pro Tools");
+  if (!p.exists()) throw new Error("PT_CLOSED");
+  const wins = p.windows.name(); let w = -1;
+  for (const k of ["Edit: ", "Mix: "]) if (w < 0) w = wins.findIndex((n) => n && n.indexOf(k) === 0);
+  if (w < 0) throw new Error("PT_NOWIN");
+  const win = p.windows[w], end = Date.now() + 9000, out = [];
+  win.groups.name().forEach((n, i) => { const m = String(n || "").match(/^(.*) - .*(Track|Master|Fader|Input|Folder)/); if (m) out.push({ n: m[1], i: i }); });
+  const read = (g, name) => { try { const v = String(g.buttons.byName(name).value()).toLowerCase(); return /\\bon\\b/.test(v) ? true : /\\boff\\b/.test(v) ? false : null; } catch (e) { return null; } };
+  let cleared = 0;
+  for (const t of out) {
+    if (Date.now() > end) break;
+    const g = win.groups[t.i];
+    t.s = read(g, "Solo");
+    if (q.clear) { if (t.s) { g.buttons.byName("Solo").click(); cleared++; } }
+    else { t.m = read(g, "Mute"); if (q.arm) t.r = read(g, "Track Record Enable"); }
+  }
+  if (q.clear) return JSON.stringify({ cleared: cleared, all: Date.now() <= end });
+  return JSON.stringify({ tracks: out.slice(0, 400).map((t) => ({ n: t.n, s: t.s, m: t.m, r: t.r })) });
+}`;
 
 /* ---------- live mouse and keys: one helper that stays running ---------- */
 const HELPER = `ObjC.import("Foundation"); ObjC.import("CoreGraphics");
@@ -381,7 +583,7 @@ function validLive(q) {
   if (q.k === "key") return typeof q.c === "string" && Object.hasOwn(CODES, q.c) && typeof q.down === "boolean";
   return false;
 }
-const SL = { PT, MORE, KIND, TRACK, CAREFUL, KEYS, CODES, MODS, MOUSE, STRIP, HELPER, name, valid, parse, appleScript, spot, validAction, validActions, risky, validLive };
+const SL = { BOARDS, MENU, TRACKS, expand, PT, MORE, KIND, TRACK, CAREFUL, KEYS, CODES, MODS, MOUSE, STRIP, HELPER, name, valid, parse, appleScript, spot, validAction, validActions, risky, validLive };
 if (typeof module !== "undefined") module.exports = SL; else globalThis.SL = SL;
 })();
 </script>
@@ -537,7 +739,8 @@ const onMac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2, fi
 let link = Link.readLink(location.hash), key, wire, pc, ctl, mv, pcm, bytes = 0, n, hi = {}, tries = 0, timer, loud = false, control = true, mine = 0;
 const say = (t, bad) => { $("note").textContent = t; $("note").className = bad ? "bad" : ""; };
 const status = (c, t) => { $("dot").className = c; $("state").textContent = t; };
-const cover = (t) => { $("msg").textContent = t || ""; $("cover").hidden = !t && loud; $("start").hidden = !!t; };
+let locked = false, code = "", away = 0;
+const cover = (t) => { $("lock").hidden = true; $("msg").textContent = t || ""; $("cover").hidden = !t && loud; $("start").hidden = !!t; };
 
 /* ---------- connecting ---------- */
 async function begin() {
@@ -557,6 +760,7 @@ async function hello() {
   n = Link.newId(); const ice = []; let ready = false;
   const retry = (why) => { if (turn !== mine) return; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
   const gone = "Your computer is not answering. Check that it is on, awake, and that Studio Live is open.";
+  locked = false;
   const p = pc = new RTCPeerConnection(Link.ICE), all = new MediaStream(), w = wire = new Link.Wire(Link.newId());
   p.addTransceiver("video", { direction: "recvonly" }); p.addTransceiver("audio", { direction: "recvonly" });
   ctl = p.createDataChannel("ctl"); ctl.onmessage = heard;
@@ -589,16 +793,26 @@ async function hello() {
   timer = setTimeout(() => retry(gone), 14000);
 }
 function live() {
+  if (link.role === "o" && !hi.name) return locked || cover("Almost there…"); // waiting for the passcode step
   status("on", hi.name || "Connected"); $("cover").hidden = loud; $("msg").textContent = ""; $("start").hidden = false;
-  if ($("smooth").ariaPressed === "true") op("smooth", { on: true }).catch(() => {});
+  if (link.role === "o" && $("smooth").ariaPressed === "true") op("smooth", { on: true }).catch(() => {});
 }
+/* ---------- passcode: checked by the computer, kept only while this page is open ---------- */
+function askCode(why) { locked = true; hi = {}; status("", "Locked"); cover(why || "Type your passcode"); $("lock").hidden = false; $("code").value = ""; $("code").focus(); }
+async function sendCode() {
+  let r; try { r = await op("code", { code }); } catch (e) { return askCode(e.message); }
+  if (r.ok) { locked = false; $("code").blur(); return cover("Opening…"); }
+  code = "";
+  askCode(r.wait ? `Too many wrong tries. Try again in ${r.wait > 90 ? Math.ceil(r.wait / 60) + " minutes" : r.wait + " seconds"}.` : `That's not it. ${r.left} ${r.left === 1 ? "try" : "tries"} left.`);
+}
+$("lock").onsubmit = (e) => { e.preventDefault(); code = $("code").value.trim(); if (code) sendCode(); };
 $("start").onclick = () => { loud = true; mix(); v.play().catch(() => {}); if (Sound.MODES[mode].bits) openPlayer().then(mix); $("cover").hidden = true; navigator.wakeLock?.request("screen").catch(() => {}); };
 $("paste").onsubmit = (e) => { e.preventDefault(); const l = Link.readLink($("link").value); if (!l) return ($("msg").textContent = "That is not a Studio Live link."); location.hash = `${l.role}.${l.room}.${l.key}`; };
 addEventListener("hashchange", () => { link = Link.readLink(location.hash); tries = 0; if (link) begin(); });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return release(); player?.ctx.resume(); if (loud) navigator.wakeLock?.request("screen").catch(() => {}); v.play().catch(() => {}); if (link && pc?.connectionState !== "connected") { tries = 0; hello(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") { away = Date.now(); return release(); } if (away && Date.now() - away > 600000) { code = ""; if (hi.name && link?.role === "o") { hi = {}; pc?.close(); } } player?.ctx.resume(); if (loud) navigator.wakeLock?.request("screen").catch(() => {}); v.play().catch(() => {}); if (link && pc?.connectionState !== "connected") { tries = 0; hello(); } });
 let was = null;
 setInterval(async () => {
-  if (pc?.connectionState !== "connected") return;
+  if (pc?.connectionState !== "connected" || !hi.name) return;
   let fps, ms, got = 0; (await pc.getStats()).forEach((s) => { if (s.type === "inbound-rtp" && s.kind === "audio") got = s.bytesReceived; if (s.type === "inbound-rtp" && s.kind === "video") fps = s.framesPerSecond; if (s.type === "candidate-pair" && s.nominated) ms = s.currentRoundTripTime; });
   const now = live24 ? bytes : got, kbps = Math.max(0, Math.round((now - (was?.[live24] ?? now)) * 8 / 2000)); was = { [live24]: now };
   line = `Coming in now: ${kbps} kbps${live24 && player?.stats ? `. Missing pieces: ${player.stats.lost}.` : "."}`; $("rate").textContent = line;
@@ -652,7 +866,8 @@ function op(name, a) {
 function heard(e) {
   let m; try { m = JSON.parse(e.data); } catch { return; }
   if (m.i) return open.get(m.i)?.(m);
-  if (m.hi) { hi = m.hi; if (hi.why) { cover(String(hi.why)); return status("off", "No picture"); } if (heard.for !== pc) { heard.for = pc; live24 = false; setSound(mode); } if (hi.guest) return; $("next").hidden = !(hi.screens > 1); if (!hi.control) say("Control is turned off on the computer.", true); else if (!hi.mac) say("You can watch and listen. Control works when the computer is a Mac.", true); else if (!hi.sound) say("Picture only: this computer is not sharing its sound.", true); }
+  if (m.lock) return code ? sendCode() : askCode();
+  if (m.hi) { const first = !hi.name; hi = m.hi; if (first && pc?.connectionState === "connected") live(); if (hi.why) { cover(String(hi.why)); return status("off", "No picture"); } if (heard.for !== pc) { heard.for = pc; live24 = false; setSound(mode); } if (hi.guest) return; $("next").hidden = !(hi.screens > 1); if (!hi.control) say("Control is turned off on the computer.", true); else if (!hi.mac) say("You can watch and listen. Control works when the computer is a Mac.", true); else if (!hi.sound) say("Picture only: this computer is not sharing its sound.", true); }
   if (m.ai) claudeSays(m.ai);
   if (m.slow) { setSound("high", false); say("Your connection is too slow for lossless, so I switched to High.", true); }
 }
@@ -671,21 +886,21 @@ const swapped = () => !$("swap").hidden && $("swap").ariaPressed === "true";
 const mods = (e) => { const c = swapped() ? e.metaKey : e.ctrlKey, m = swapped() ? e.ctrlKey : e.metaKey; return [e.shiftKey && "shift", c && "control", e.altKey && "option", m && "command"].filter(Boolean); };
 let queued = null;
 const move = (q) => { if (!queued) requestAnimationFrame(() => { const x = queued; queued = null; if (x) raw(x, true); }); queued = { k: "move", ...q }; };
-const press = (p, right, m = []) => { queued = null; down = { right, x: p.x, y: p.y }; raw({ k: "down", x: p.x, y: p.y, right, mods: m }); };
-function release(p) { if (!down) return; const d = down; down = null; queued = null; raw({ k: "up", x: p?.x ?? d.x, y: p?.y ?? d.y, right: d.right }); $("hold").hidden = true; }
+const press = (p, right, m = []) => { queued = null; down = { right, x: p.x, y: p.y, mods: m }; raw({ k: "down", x: p.x, y: p.y, right, mods: m }); };
+function release(p) { if (!down) return; const d = down; down = null; queued = null; raw({ k: "up", x: p?.x ?? d.x, y: p?.y ?? d.y, right: d.right, mods: d.mods }); $("hold").hidden = true; }
 
 const touches = new Map(); let g = null, pinch = null;
 stage.addEventListener("pointerdown", (e) => {
   if (e.target.closest("#cover")) return;
   stage.setPointerCapture(e.pointerId); stage.focus({ preventScroll: true });
   const p = at(e);
-  if (e.pointerType === "mouse") { e.preventDefault(); if (p.in && (e.button === 0 || e.button === 2)) press(p, e.button === 2, mods(e)); return; }
+  if (e.pointerType === "mouse") { e.preventDefault(); if (p.in && (e.button === 0 || e.button === 2)) press(p, e.button === 2, [...new Set([...mods(e), ...(e.button ? [] : tapMods())])]); return; }
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (touches.size === 2) { clearTimeout(g?.t); release(); g = null; const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z, px, py }; return; }
   if (touches.size > 2) return;
   g = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, p, mode: "wait" };
-  const grab = () => { if (!g || !p.in) return; g.mode = "drag"; press(p, false); const r = stage.getBoundingClientRect(); $("hold").style.left = g.x - r.left + "px"; $("hold").style.top = g.y - r.top + "px"; $("hold").hidden = false; navigator.vibrate?.(15); };
-  if ($("drag").ariaPressed === "true") grab(); else g.t = setTimeout(grab, 380);
+  const grab = () => { if (!g || !p.in) return; g.mode = "drag"; press(p, false, dragMods()); const r = stage.getBoundingClientRect(); $("hold").style.left = g.x - r.left + "px"; $("hold").style.top = g.y - r.top + "px"; $("hold").hidden = false; navigator.vibrate?.(15); };
+  if ($("drag").ariaPressed === "true" || tapMode === "fine") grab(); else g.t = setTimeout(grab, 380);
 });
 stage.addEventListener("pointermove", (e) => {
   if (e.pointerType === "mouse") { const p = at(e); if (p.in || down) { move({ x: p.x, y: p.y, mods: mods(e) }); if (down) Object.assign(down, { x: p.x, y: p.y }); } return; }
@@ -698,7 +913,7 @@ stage.addEventListener("pointermove", (e) => {
   }
   if (!g) return;
   const dx = e.clientX - g.lx, dy = e.clientY - g.ly;
-  if (g.mode === "drag") { const p = at(e); move({ x: p.x, y: p.y }); if (down) Object.assign(down, { x: p.x, y: p.y }); const r = stage.getBoundingClientRect(); $("hold").style.left = e.clientX - r.left + "px"; $("hold").style.top = e.clientY - r.top + "px"; }
+  if (g.mode === "drag") { const p = at(e); move({ x: p.x, y: p.y, mods: dragMods() }); if (down) Object.assign(down, { x: p.x, y: p.y }); const r = stage.getBoundingClientRect(); $("hold").style.left = e.clientX - r.left + "px"; $("hold").style.top = e.clientY - r.top + "px"; }
   else {
     if (g.mode === "wait" && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 9) { clearTimeout(g.t); g.mode = z > 1 ? "pan" : "scroll"; if (g.mode === "scroll") raw({ k: "move", x: g.p.x, y: g.p.y }); }
     if (g.mode === "pan") { px += dx; py += dy; place(); }
@@ -715,7 +930,7 @@ function lift(e) {
     const now = Date.now(); let p = g.p;
     if (now - lastTap.t < 420 && Math.hypot(g.x - lastTap.cx, g.y - lastTap.cy) < 32) p = lastTap.p; // a double tap lands on one spot
     lastTap = { t: now, cx: g.x, cy: g.y, p };
-    const right = $("right").ariaPressed === "true"; press(p, right); release(p); if (right) $("right").ariaPressed = "false";
+    const right = $("right").ariaPressed === "true"; press(p, right, right ? [] : tapMods()); release(p); if (right) $("right").ariaPressed = "false";
   }
   g = null;
 }
@@ -730,6 +945,13 @@ function keyed(e) {
 }
 addEventListener("keydown", keyed, true); addEventListener("keyup", keyed, true);
 addEventListener("blur", () => release());
+
+/* ---------- what a tap does: holds keys for you, the Pro Tools way ---------- */
+const TAPS = { normal: ["Normal", "Just a click."], fine: ["Fine faders", "Your finger drags right away, in tiny steps.", [], ["command"]], bypass: ["Bypass plug-in", "Tap an insert or a send to turn it on or off.", ["command"]], below: ["Bypass this + below", "Tap an insert: it and everything under it.", ["control"]], off: ["Make inactive", "Tap an insert or a send. Saves CPU.", ["command", "control"]], reset: ["Back to zero", "Tap a fader, pan or plug-in knob.", ["option"]], safe: ["Solo safe", "Tap a track's S. Also makes R record safe.", ["command"]], all: ["All tracks", "Tap S, M or R to change every track.", ["option"]], picked: ["All picked tracks", "Same, but only for selected tracks.", ["option", "shift"]], keep: ["Add to selection", "Tap more tracks, or open more plug-ins side by side.", ["shift"]] };
+let tapMode = "normal"; const tapMods = () => TAPS[tapMode][2] || [], dragMods = () => TAPS[tapMode][3] || [];
+function setTap(k) { tapMode = k; $("tap").textContent = "Tap: " + TAPS[k][0]; $("tap").classList.toggle("on", k !== "normal"); $("tapSheet").hidden = true; if (k !== "normal") say(TAPS[k][1]); drawTaps(); }
+function drawTaps() { $("taps").replaceChildren(...Object.entries(TAPS).map(([k, x]) => { const b = document.createElement("button"), t = document.createElement("span"), d = document.createElement("small"); b.className = "pick"; b.ariaPressed = String(k === tapMode); t.textContent = x[0]; d.textContent = x[1]; t.append(d); b.append(document.createElement("i"), t); b.onclick = () => setTap(k); return b; })); }
+$("tap").onclick = () => { drawTaps(); $("tapSheet").hidden = false; }; $("tapShut").onclick = () => { $("tapSheet").hidden = true; }; $("tapSheet").onclick = (e) => { if (e.target === $("tapSheet")) $("tapSheet").hidden = true; };
 
 /* ---------- buttons ---------- */
 const flip = (b, on) => { b.ariaPressed = String(on ?? b.ariaPressed !== "true"); return b.ariaPressed === "true"; };
@@ -757,7 +979,8 @@ async function run(steps, spoken = "", sure = false) {
   if (busy) return say("Claude is still working. Press Stop first.", true);
   const me = ++turn, what = steps.map(SL.name).join(", then "), care = steps.map((s) => SL.CAREFUL[s.k]).find(Boolean); $("plan").hidden = true;
   if (care && !sure) { say("Please check this first."); return choose(`${what}? ${care}`, [["Yes, do it", () => run(steps, spoken, true), true], ["No", () => say("OK, I left it.")]]); }
-  say(what + "…");
+  const inside = steps.length === 1 && SL.PT[steps[0].k]?.x ? ` (${SL.expand(steps).map(SL.name).join(", ")})` : "";
+  say(what + inside + "…");
   try {
     const r = await op("pt", { steps });
     if (r.hand) return claude(spoken || what, [{ note: "The app did these itself: " + (r.ran.join(", ") || "nothing yet") + ". Still to do: " + r.left.join(", ") + "." + (r.why ? " It stopped because: " + r.why + "." : "") }], false, r.why);
@@ -790,7 +1013,51 @@ function command(text) { text = text.trim().slice(0, 500); if (!text) return; if
 $("say").onsubmit = (e) => { e.preventDefault(); command($("words").value); };
 const k = (x, c = "") => { const b = document.createElement("button"); b.textContent = SL.PT[x].t; b.className = c; b.onclick = () => run([{ k: x }]); return b; };
 $("big").append(k("play", "play"), k("record", "rec"));
-$("keys").append(...["start", "end", "marker", "save", "undo", "redo", "loop", "click", "view", "solo", "mute", "arm"].map((x) => k(x)));
+/* ---------- boards of buttons, by the kind of work ---------- */
+let stars; try { stars = JSON.parse(store.get("sl-quick")); } catch {} if (!Array.isArray(stars)) stars = SL.BOARDS[0][1]; stars = stars.filter((x) => SL.PT[x]);
+let board = store.get("sl-board") || "Quick", editing = false, tracks = null, find = "";
+const NAMES = ["Quick", "Tracks", ...SL.BOARDS.slice(1).map(([n]) => n)];
+if (!NAMES.includes(board)) board = "Quick";
+const star = (x) => { stars = stars.includes(x) ? stars.filter((y) => y !== x) : [...stars, x]; store.set("sl-quick", JSON.stringify(stars)); drawBoard(); };
+const wide = (t, fn) => { const b = document.createElement("button"); b.className = "wide"; b.textContent = t; b.onclick = fn; return b; };
+function drawBoard() {
+  $("tabs").replaceChildren(...NAMES.map((n) => { const b = document.createElement("button"); b.textContent = n; b.role = "tab"; b.ariaPressed = String(n === board); b.onclick = () => { board = n; store.set("sl-board", n); drawBoard(); if (n === "Tracks" && !tracks) loadTracks(); }; return b; }));
+  $("mixer").hidden = board !== "Tracks"; $("keys").hidden = board === "Tracks";
+  if (board === "Tracks") return drawTracks();
+  const list = board === "Quick" ? stars : SL.BOARDS.find(([n]) => n === board)[1];
+  const hint = document.createElement("p"); hint.textContent = editing ? "Tap a button to put it on Quick, or take it off." : board === "Quick" ? "" : "Yellow edge: one press does many steps.";
+  $("keys").replaceChildren(...(hint.textContent && (editing || list.some((x) => SL.PT[x].x)) ? [hint] : []), ...list.map((x) => {
+    const b = k(x); if (SL.PT[x].x) b.classList.add("combo"); if (stars.includes(x) && (editing || board !== "Quick")) b.classList.add("star");
+    if (editing) b.onclick = () => star(x); return b;
+  }), wide(editing ? "Done" : board === "Quick" ? "Change these buttons" : "Pick buttons for Quick", () => { editing = !editing; if (editing && board === "Quick") { board = "Mix"; } drawBoard(); }));
+}
+/* ---------- little mixer: your real track names, with solo and mute ---------- */
+async function loadTracks(quiet) {
+  if (!quiet) { tracks = null; drawTracks("Reading your tracks… big sessions take a few seconds."); }
+  try { tracks = (await op("tracks", {})).tracks; drawTracks(); } catch (e) { drawTracks(e.message); }
+}
+async function press1(t, what) {
+  const now = t[what], next = now === null ? true : !now;
+  try { const r = await op("pt", { steps: [{ k: "tset", op: (next ? "" : "un") + (what === "s" ? "solo" : "mute"), t: t.n }] }); if (r.hand) return say(`I couldn't press that: ${r.why || "track not found"}.`, true); t[what] = next; say((r.ran || []).join(", ")); drawTracks(); } catch (e) { say(e.message, true); }
+}
+function drawTracks(words) {
+  const box = document.createElement("div"), f = document.createElement("input"); box.className = "head";
+  f.placeholder = "Find a track"; f.value = find; f.autocomplete = "off"; f.oninput = () => { find = f.value; rows(); };
+  const again = document.createElement("button"); again.textContent = "Refresh"; again.onclick = () => loadTracks();
+  const un = document.createElement("button"); un.textContent = "Clear solos"; un.onclick = async () => { await run([{ k: "clearsolo" }]); loadTracks(true); };
+  box.append(f, un, again); const list = document.createElement("div"); list.style = "display:grid;gap:6px";
+  const rows = () => {
+    if (words || !tracks) { const p = document.createElement("p"); p.style.margin = 0; p.textContent = words || "Press Refresh to read your tracks."; return list.replaceChildren(p); }
+    const q = find.trim().toLowerCase();
+    list.replaceChildren(...tracks.filter((t) => t.n.toLowerCase().includes(q)).map((t) => {
+      const d = document.createElement("div"), b = document.createElement("b"); d.className = "trk"; b.textContent = t.n;
+      const mk = (c, l, label, on, fn) => { const x = document.createElement("button"); x.className = c; x.textContent = l; x.ariaLabel = `${label} ${t.n}`; if (on !== undefined) x.ariaPressed = String(on === true); x.onclick = fn; return x; };
+      d.append(b, mk("s", "S", "Solo", t.s, () => press1(t, "s")), mk("m", "M", "Mute", t.m, () => press1(t, "m")), mk("f", "Fader", "Open fader of", undefined, () => run([{ k: "tfader", t: t.n }]))); return d;
+    }));
+  };
+  rows(); $("mixer").replaceChildren(box, list);
+}
+drawBoard();
 const num = (x) => () => { const s = [{ k: x, n: Number($("num").value) }]; SL.valid(s) ? run(s) : say("Type a number first.", true); };
 $("goBar").onclick = num("bar"); $("goMark").onclick = num("goto"); $("go").onsubmit = (e) => { e.preventDefault(); num("bar")(); };
 const act = (a) => op("act", { actions: [a] }).then(() => true, (e) => { say(e.message, true); return false; });
