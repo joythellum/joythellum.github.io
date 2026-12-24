@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio Live</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio Live"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17151d">
+<link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAQgklEQVR4Xu2de3RV1Z3H9+Pc9zuECcGEEOWNVKfOqNSiVbG2ruo4TlfL2LJaqcWZ5XStopUWR4EuFEZklLpsaZGCI6JMZ+rQWtuOgo4PKFKVh0gD4RVJQgwkubnvx9l7z9r3hJtrSEhOcs595P4+i79IICf3fu/39zi//Tv4jisPIQDoDwIvCzAQIA4AxAHoB5wDAOcA9APOAYBzAPoB5wDAOQD9gHMA4ByAfsA5AHAOQD/gHAA4B6AfcA4AnAPQDzgHAM4B6AecAwDnAPQDzgGAcwD6AecAwDkA/YBzAOAcgH7AOQBwDkA/4BwAOAegH3AOAJwD0A84BwDOAegHnAMA5wD0A84BgHMA+gHnAMA5AP2AcwDF7RxCIEwQxvA+FRdF4RyUokSMq2lBKQikiCiwODBGalp4fHTRios8PhoOMUUBfRQLBRYHQjKgpFPixtv8j6yvmzzTHuxQCYUQUxQUXhwZfeDuLrVukn31pvqv3FkR6eaCI1IUl1bWFMs7oChYcGRzkO8tHf/9FeNVJhJxTiHEFJRiEYcWX4RAnKOb7wis3lR/UZ0t1KWCPgpIEYlD6gPLaMIYmvoZx5rN9Vdf7w12qBhL3QD5pxhfdUqlf7i9dPlPJyy4ryqZ4GoKqtwCUIziQEj6hxZi5i0cu+LnE91eGgkx6ILkmSIVR06IEZdf7Xp8c/2sK13dXSqBRmoeKV5xaFCKORPVNdZVG+punz8mFGScCQKN1LxQ7OKQIYZizhHG+J8frH5gVQ21kFgEGqn5oATEoaUgGMsUZO7t/tWbJk6a4eg6C1Wu6ZSGODQyVa6on2pfuaFu7u3+YKescqGRah6lJI6eFIQjl5sufqzmew+PT8R5KglVrlmUmDhyq9xb76x45BcTA5VKuFul1KwXqJwpPXHkNlIvv9r15IsXX3W9t7uLyXGhkvxtipcSfjllI5WhwBhl+dMTvr5wbCwC40IGU8LiyFS5PY3UBYuqHnqy1uGikTBUuYZR2uLIbaR+bq531TN1k2c6YFzIKEpeHBqUYsbExCn2xzZNhHEhoxgl4shWufbSGRfCWBDCKeGUsuwfQjghHGNh1Bs8EpSR/ONiQ7uXK4QcF5o4yf7kwy0nGxPegMLUonitM0FQaG88YzSVsjJGGCdCEIQyV4gRzYjDakkrCsOYc/nVgk1cjypxaCkIxr3jQmuWtOzaEfL6KcJI8EKKWfOJdNoST9gRQj5vqPaiVq83VF/T6nZHBCOYCFWlR5smRCLu1raqYLcvlVYc9qTVmkIIcV4Ajx9t4jiXgvSOC21df2bLz9opxVYbYawAFqK5RSJpS6WsFYGu62a/O+vSj2ZNO1LpDxJHAhGGCJemgTL2wShKW7pD3iPHLt5/aPru9z7b0lqNCXc64vLr+XURfMeVhwr4gZLnVlTh9Svr/ucSl4fKo2/GmagWYghB+3ZH1yxp7jyjun00zyGGEp5WlXjcPnXS8evn7Pz8VX+urG5DWKCkFamK4FIXqPctF5m7RRxRhqwpRHisK7Bn72Wvv33NB/tnYSIc9gRj+WsGj2ZxaDAmb76cPpVau6x1766IN0BRRjR5gFIWjrh9nsj8r//XzTf8n+KKobidpy25yUe/CIG1P9SiInscMfr+3ss3PPeNYycn+Lxh7Ut5uP7RLw4ZsDPzQZyLZ9e2//rZs1YrtljNDTFa1hkKuz/3Nx/cc9fm6rqPUcTFGNVbiQiERCbbIK5oLOJ5futXf/OHL1osaYtFzUMWMjpzjj4QKg/FYIwX3Fc1cbJt3cq2aIS5PVQ1p4rBWAiBkynrgjt/Ne+rLyGBWbdXK1b1ftyxPLEhIw+PuJxKeuE9G2ZOP/zTZ+6KxB12a4qZnKUWIAcuCNopfsbEDbf6V/9H77iQgSmOhqaMeNz+/e9unDd/C0/YRdI2DFmcp28uOGFB3zXXvbXiwdUuRzyRtMrsxEzKRRznqhjZSK2f0jsupGWsRqFFk3jCft8/bZh7y/+qnRUyjhj0FmIsqMLUrsAlU4888uBqlzOeSpmrD+NemBJBTiznjAsxJgwcF8JYRKLORd/dOPeWP7KgT9EfRwZFUVQW9kh9LHncYk2pqmJeO7XsxNFnXOjfNk70GzQuRCkLhd233vT6Tbf8kXX7Rh5KBoJSxkLeS2b+5d5vbUkkbSAOg8meu5z2GedPjBgXIoTH4/b6Cafu/tbzPO4gJt8coYrKgr7rv7j9pjnvhMJuk4RYjs6RRTt36c8dFxruuUvZeMDo3m9vtrmiKG0x79OchRDOE7bvzH+xuqo9lbKa8RPLWhy5IUYbF3J6aFT/uBClLBJ13fyFt2b97Qcs4iYmpBrnI8uilNVX1f7tr72USNrM8KpyF0efcaEnnq+ffrmz86ycWB56lcsYddjjf/+l10QqH56R43yMR5yfn7374romM5IPEMenqtxxNdZHflH3d9+oCA95u5CWbVw2o2F8XZNI2szuPfRBMEVxR74we48ZbQ8QR+4HUVa5dif5F53bhQRCc6/diRVVa3XnE6nFlPW62bsDvpDhZW2+f5kiJ7v6IbtdqLtTvcCCQ4xFOm2prOj67KyDKO+2oTVkecpaVds8bfJRwyMLiKMvfbYL3Xibv/PsgNuFMBbJlHXGlEaHP8jN7EddAGlXhF8x6yPGiLH3akEc/ZPdLrT4sZrv3F+VTIh+q1yMBWNk+qTj2FKAmKIhi1hGp15y3GpNG3srH8QxIJ/eLlTXs13o0wsOBSeKwupqmpFKzeg0DAVNHNVV7V53RGVGXgaI40KcCzGZ7ULPye1CcoFdznYhIbDVkvZ6IjnTXAVAcGK1J9yuqLE38UEcg9OzXajWuuqZunkLx0bD8mh/ZpJZqIz6vKHqqnZUoISjZ0iAUbsnXF3VbmzBAuIYEj3jQkSOCz3477UVY+VxB61LlrehvUEwYXYQxDFUMJHjhgihSTPs3oDC5VRXT3FgbBo4bAy/jLIYExw52kAyVfCu7aGnlreGu5nTTUTmb+UMTl5upgyCCZcB4hicnvlkJjb9pP2/N5212rDTQziTQ6mU8GjM2dEVqPGGRF5uxp6PEBgTnspcBqXMQP8AcQwCYzIh7epQH1vc/MHOiC9AhRxn17IN2b2Oxh1dQV9NvbnjnBcGE56OuDu7fNSgkUQNyDkGRFuhTKk8E7XoH48f2BP1j1E4/9SxSq0J1tI2DlFu4EdWF/LnUtbeURGNuRRDnQPE0T+ZzaeyD/byC50P3XOy66zq9vR3Wk4edUSNJ+pkn8Pk6a+BkOJQ2MlTtbG43dh7whBW+kE7JBcJsZ89enr7b4NeH9WONZz/rZwTmzV14NC0dNhtsaSFoQ3KIZLpzIo/75slx3+G+G+GBjhHX3gmyTh6KH7/N0/s+G3QX6Fo8aVfhMAWS7rtzNgjjZOQNZX/yCKzUUs6fKbyUOMku83gCwBx9CLzCSH3jG3fFlxyd1NLU9JfMfhuD0J4KmV57e1rEDH2czskOCfYlnz3/StaP6myWgy+8QZhpQctlHAufr6qbdvmDpebOFxDOi/JOXE6Eu/uvay7rcob6BL57aPLE1OqZfs7sy2K8Wc7wTkkmjLamlNL7m7atrnD66fy4PXQlnlokaWzy//qm3OwM56H881ZOKPEGTv04cyDDVOd9oThP7rcxXGuXsW7doTu++aJD/dEfYFMvaonRGjm8evf3/zJiTpiwps0ULqDKGNJ26Zf/YNJtVJZiyNbr25df+bRRadiYeb20mFs/5HmoajdIe+6Z+djwkVealrOCfFEXtp2276PZjidMcNto6ybYIwJQlAkxJbf+/HGJz5xOIlilcesh5QHngfjxOOO/un9v37llS9TT5ip5u7fYYxSV7TxwKVbtt3qdUfMUEaZiiMbShoOxH4w/8TuN0L+MbJeHeFGOc6x2xVbv2Ve44eXUl/IPH1wTqg9EQ1516xbqC2EMamELruwktv6/NGCky1NSaN2UcqWA5brmJY+vuhYw1TqDTPV+GJQJqG2VDTmXLbqgebWcQ5b0iTbKDvn0EJJIs6f+nHrUz9upRTbHcTAFXJa5RKNuh5aufjY4SnUH1QN1QdTZXkSjTmWrVx88PAUlytm7FxgH8rIObR69eSRxA/vOvnK1s5ApaI9GsxYOCd2WzIacy5d9cC+965Q/EF5F3fEh52EwDKa+EJtbeOWPvrDg4cn+zxhszcLloU4tJ2TlMpRnSV3NzV+FNdan7rq1aHDOLHZktG44+GVi7dumScIJ444Y3R4EhECM0axohJ39O0359z/r8sbjl3s9chB86Ff0vAwPigWG+eP6pi3Kq63PSWPLKiKom588Wvv7bts4V3PTZnRgNKKSNh7UpPByt3saCqxJakt2dk2buOWeTvenGO3J5wZqeXhdR7lqyYzozqoz6jOCKsSXVDKojGnzZK+4dp35l739rTJR5EthVIWlLLKfkgmh839DzN7PgTBAltUuadW4JaPa97601V/2H5j+9kxHnckn/PMo9Y5zoUSOaqzdmlL++m0f8zgd9EMhzHqdMie+u9enfvqG9dOn9J4w5xdM6YdqR1/msgdxUzus85unMVI7i4WGKm0o/2vjhyvf2Pn7L0HLg2FPA5n3OuOmJp+ns/oFAfnPY+izSw+P0MI6n9UJy9oqYb2oT/YMG3/wZlud3TihFP1tc0VYzrrL8pdjK8cbaoNhbzHmiY0narp6AwgjBz2hM8X4lw+XyEv19vLKBRH7qjOa9uCvsCAozr5RJOItt+ec9JwZPLBv0zTUpPcyJJOyxqKUmazptzuqPbN+ckwRrlzZFufRw/FH/+RfNhKRaWimlaVDINsweJwJORC/MxG29ywgp1cHk/KnJUaXnVjIKPHObRQQil6bVtw/eq2eJT5K6QyDHyxDIRzubm6738oLzYfZcgQGSXi0EJJIsY3rGn73dZOh2uoozrABRgN4siO6qxZ0rJ/TzQwhnLec3QRGAmlLY7e1ueO0NMrTnd3qFqSMZJXBMhSwuLIrVc3P91usWCXaU/JKE9KVRxa6zPYoa5d1rpre88j/oY9qgP0S+mJI9v6bDgQW/WD5vaWVE/rE4KJ0ZSYOLKh5OUXOn/5RJvgyOMrQFO8TCglcfTUq3G+fnXbyy90ygMEFgglJlIy4tCUceJwYu2y1ob9sUClwpkwfFQHyKUExNGzVYfi118OrlvZFosy3xBOKQIjp9jFkTuqoz310+XO94ODy5aiFkefrTra84KhXs0bRSqOIhnVKXOKURxFNapTzhSdOIpzVKc8KSJxyFEdJqhSvKM65UaxiIMzuXmNKrgkRnXKhKIQB+fI4aKJOH9mddsr/wmjOsVC4cUhOLJaUfPJ5LqVp9/fGa2ohFGdYqHAh5oy09XI7pADlaGg6up31ydQIArvHISgZEIeZnW6jDzwDoycwotDe+yvfGCF0QfegRGS70NUA2HSgXdgJBSLOIAiBMQBDAiIAwBxAPoB5wDAOQD9gHMA4ByAfsA5AHAOQD/gHAA4B6AfcA4AnAPQDzgHAM4B6AecAwDnAPQDzgGAcwD6AecAwDkA/YBzAOAcgH7AOQBwDkA/4BwAOAegH3AOAJwD0A84BwDOAegHnAMA5wD0A84BgHMA+gHnAMA5AP2AcwDgHIB+wDmAAfl/zmkO5bO0GscAAAAASUVORK5CYII=">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data:; media-src blob: mediastream:; connect-src wss://0.peerjs.com ws://127.0.0.1:*">
+<style>
+:root{color-scheme:dark;--ground:#5236d6;--deep:#3b259f;--card:#17151d;--soft:#ddd6ff;--sun:#ffd23f;--rec:#ff5a4f;--dark:#1d1346}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:var(--ground);color:#fff;font:500 17px/1.4 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;overscroll-behavior:none}
+button,input,select{font:600 16px/1.1 -apple-system,system-ui,sans-serif;color:inherit;border:0;border-radius:13px;min-height:46px}
+button{background:var(--deep);padding:0 14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:active{transform:scale(.97)}
+button.sun{background:var(--sun);color:var(--dark)}button[aria-pressed=true]{background:#fff;color:var(--dark)}
+input{background:#fff;color:var(--dark);padding:0 14px;width:100%}input::placeholder{color:#6a6290}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}[hidden]{display:none!important}
+#stage{position:relative;background:#0c0b10;overflow:hidden;touch-action:none;flex:none;width:100%;aspect-ratio:16/10;max-height:58vh;margin-top:env(safe-area-inset-top);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;pointer-events:none}
+#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:#0c0b10d9}
+#cover p{margin:0;max-width:34ch}#cover button{font-size:19px;min-height:56px;padding:0 26px}
+#info{position:absolute;left:10px;top:8px;font-size:13px;background:#0009;border-radius:20px;padding:4px 10px;display:flex;gap:6px;align-items:center;pointer-events:none}
+#dot{width:9px;height:9px;border-radius:50%;background:#a99bf0}#dot.on{background:#4be38a}#dot.off{background:var(--rec)}
+#hold{position:absolute;width:64px;height:64px;margin:-32px;border:3px solid var(--sun);border-radius:50%;pointer-events:none}
+#bar{display:flex;gap:6px;padding:8px;background:var(--card);overflow-x:auto;flex:none}#bar button{flex:1 0 auto;font-size:14px;min-height:42px;padding:0 11px}
+#panel{flex:1;overflow-y:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
+form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-template-columns:1fr auto auto auto}#type button{font-size:14px;padding:0 11px}
+#note{margin:0;min-height:24px;color:var(--soft)}#note.bad{color:var(--sun)}
+#plan{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#big{display:grid;grid-template-columns:2fr 1fr;gap:10px}#big button{min-height:84px;font-size:21px;border-radius:20px}#big .play{background:#fff;color:var(--dark)}#big .rec{background:var(--rec);color:#2b0704}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#keys button{min-height:54px;font-size:15px;padding:2px 6px}
+#talk.hear{background:var(--rec);color:#2b0704}
+.full #stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}.full #bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#17151dcc;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.full #panel{display:none}
+@media(orientation:landscape) and (max-height:520px){#stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}#bar{position:fixed;left:env(safe-area-inset-left);bottom:0;z-index:2;background:#17151dcc;border-radius:0 14px 0 0}#panel{display:none}}
+@media(min-width:900px) and (min-height:521px){body{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#stage{flex:1 1 calc(100% - 340px);height:calc(100% - 58px);max-height:none;aspect-ratio:auto}#panel{flex:0 0 340px;height:calc(100% - 58px)}#bar{order:3;flex:1 0 100%;height:58px;justify-content:center}#bar button{flex:none}
+.full #stage{height:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sheet{position:fixed;inset:0;z-index:5;background:#0009;display:grid;align-items:end;justify-items:center}#sheet>div{background:var(--card);width:min(520px,100%);max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
+#sheet h2{font-size:19px;margin:6px 0 2px;display:flex;justify-content:space-between;align-items:center}#sheet p{margin:4px 0;color:var(--soft);font-size:15px}
+.pick{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:9px 14px;min-height:56px;line-height:1.3}.pick small{display:block;font-weight:500;font-size:14px;opacity:.85}.pick i{width:20px;height:20px;border:2px solid currentColor;border-radius:50%}.pick[aria-pressed=true]{background:var(--sun)}.pick[aria-pressed=true] i{border-width:6px}
+#delays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#delays button[aria-pressed=true]{background:var(--sun)}
+@media(min-width:900px){#sheet{align-items:center}#sheet>div{border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="stage" tabindex="0" aria-label="Live screen"><video id="v" playsinline autoplay muted></video>
+<div id="info"><span id="dot"></span><span id="state">Connecting…</span></div><div id="hold" hidden></div>
+<div id="cover"><p id="msg">Connecting to your computer…</p><button id="start" class="sun" hidden>Start with sound</button><form id="paste" hidden style="grid-template-columns:1fr auto;width:min(420px,86vw)"><input id="link" placeholder="Paste your link" autocomplete="off"><button class="sun">Open</button></form></div></div>
+<div id="bar">
+<button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
+<button id="smooth" class="own" aria-pressed="false">Smoother</button><button id="next" class="own" hidden>Next screen</button><button id="swap" class="own pc" hidden aria-pressed="true">Ctrl works as ⌘</button><button id="fit" hidden>Fit</button><button id="full">Full screen</button></div>
+<div id="panel">
+<div class="own" style="display:grid;gap:12px">
+<form id="say"><input id="words" autocomplete="off" enterkeyhint="send" aria-label="Say or type a command" placeholder="Mute the kick"><button type="button" id="talk" hidden>Talk</button><button class="sun">Send</button></form>
+<p id="note" role="status">Type a command, or use your keyboard's mic.</p><div id="plan" hidden></div>
+<div id="big"></div><div id="keys"></div>
+<form id="go"><input id="num" inputmode="numeric" maxlength="4" aria-label="Number" placeholder="Number"><button type="button" id="goBar">Go to bar</button><button type="button" id="goMark">Marker</button></form>
+<form id="type"><input id="typed" autocomplete="off" aria-label="Type on the computer" placeholder="Type on the computer"><button>Type</button><button type="button" id="kEnter">Enter</button><button type="button" id="kEsc">Esc</button></form>
+</div><p id="guest" hidden>You are watching and listening live. Only the owner can control this computer.</p>
+</div>
+<div id="sheet" hidden><div role="dialog" aria-label="Sound quality"><h2>Sound quality<button id="shut">Done</button></h2><div id="modes" style="display:grid;gap:8px"></div><h2>Sound delay</h2><div id="delays"></div><p id="delayText"></p><p id="rate"></p></div></div>
+<script>(() => {
+/* ---------- the only things Pro Tools can be told ---------- */
+const pad = { 0: 82, 1: 83, 2: 84, 3: 85, 4: 86, 5: 87, 6: 88, 7: 89, 8: 91, 9: 92 }; // number pad key codes
+const digits = (n) => String(n).split("").map((d) => `key code ${pad[d]}`);
+const PT = {
+  play: { t: "Play / Stop", s: ["key code 49"], w: /^(play|stop|pause|playback|resume|start playing|stop recording|play stop|reproducir|reproduce|para|parar|pausa|dale)$/ },
+  record: { t: "Record", s: ["key code 111"], w: /^(record|start recording|recording|graba|grabar)$/ },
+  start: { t: "Go to start", s: ["key code 36"], w: /^(go )?((back )?to )?(the )?(start|top|beginning|return to zero|rewind to start)( of (the )?(song|session))?$|^(from|take it from) the (top|start|beginning)$|^(al|desde el) (inicio|principio)$/ },
+  end: { t: "Go to end", s: ["key code 36 using option down"], w: /^(go )?(to )?(the )?end( of (the )?(song|session))?$|^al final$/ },
+  save: { t: "Save", s: ['keystroke "s" using command down'], w: /^save( it| (the )?session)?$|^guarda(r|lo)?$/ },
+  undo: { t: "Undo", s: ['keystroke "z" using command down'], w: /^undo( that| it)?$|^deshacer$|^deshaz$/ },
+  redo: { t: "Redo", s: ['keystroke "z" using {command down, shift down}'], w: /^redo( that| it)?$|^rehacer$/ },
+  loop: { t: "Loop on / off", s: ['keystroke "l" using {command down, shift down}'], w: /^(turn )?(on |off )?(the )?loop( playback)?( on| off)?$|^bucle$/ },
+  click: { t: "Click on / off", s: ["key code 89"], w: /^(turn )?(on |off )?(the )?(click|metronome)( on| off)?$|^metronomo$/ },
+  solo: { t: "Solo track", s: ['keystroke "s" using shift down'], w: /^(un)?solo( (this|the|selected))*( tracks?)?$/ },
+  mute: { t: "Mute track", s: ['keystroke "m" using shift down'], w: /^(un)?mute( (this|the|selected))*( tracks?)?$/ },
+  arm: { t: "Arm track", s: ['keystroke "r" using shift down'], w: /^(un|dis)?arm( (this|the|selected))*( tracks?)?$/ },
+  view: { t: "Mix / Edit", s: ['keystroke "=" using command down'], w: /^((show|open|switch to|go to) )?(the )?(mix|edit)( window)?$/ },
+  marker: { t: "Add marker", s: ["key code 76", "delay 0.5", 'if exists (window "New Memory Location" of process "Pro Tools") then key code 36'], w: /^((add|drop|new|make|create|set) )?(a )?(marker|mark)( here)?$|^(pon(er)? )?(un )?marcador$/ },
+  bar: { t: "Go to bar", n: 1, s: (n) => ["key code 67", ...digits(n), "key code 76"], w: /^(?:go to |jump to |play from |from |ir al |al )?(?:bar|measure|compas) (\d{1,4})$/ },
+  goto: { t: "Go to marker", n: 1, s: (n) => ["key code 65", ...digits(n), "key code 65"], w: /^(?:go to |jump to |ir al |al )?(?:marker|mark|marcador) (?:number )?(\d{1,4})$/ },
+};
+// More commands, from the Mac side of Avid's own shortcuts guide. Each has the words that call it.
+const MORE = [
+  ["half", "Half-speed play", "key code 49 using {shift down}", "half speed|play half speed|half speed playback|media velocidad"],
+  ["discard", "Stop and throw away take", "keystroke \".\" using {command down}", "discard take|throw away take|cancel recording|discard recording|scrap take"],
+  ["looprec", "Loop record on / off", "keystroke \"l\" using {option down}", "loop record|loop recording|turn on loop record|turn off loop record"],
+  ["quick", "QuickPunch on / off", "keystroke \"p\" using {command down, shift down}", "quickpunch|quick punch|turn on quickpunch|turn on quick punch"],
+  ["preroll", "Pre / post-roll on / off", "keystroke \"k\" using {command down}", "pre roll|preroll|post roll|pre and post roll|turn on pre roll|turn off pre roll"],
+  ["count", "Count-off on / off", "key code 91", "count off|countoff|count in|turn on count off|turn off count off"],
+  ["rewind", "Rewind", "key code 83", "rewind|go back bit|rebobina|rebobinar"],
+  ["ffwd", "Fast forward", "key code 84", "fast forward|skip ahead|avanza"],
+  ["playsel", "Play selection", "keystroke \"[\" using {option down}", "play selection|play selected|play edit selection"],
+  ["shuffle", "Shuffle mode", "key code 122", "shuffle|shuffle mode"],
+  ["slip", "Slip mode", "key code 120", "slip|slip mode"],
+  ["spot", "Spot mode", "key code 99", "spot|spot mode"],
+  ["grid", "Grid mode", "key code 118", "grid|grid mode"],
+  ["trim", "Trim tool", "key code 97", "trim tool|trimmer|trimmer tool"],
+  ["select", "Selector tool", "key code 98", "selector|selector tool|select tool"],
+  ["grab", "Grabber tool", "key code 100", "grabber|grabber tool|grab tool|hand tool"],
+  ["pencil", "Pencil tool", "key code 109", "pencil|pencil tool"],
+  ["smart", "Smart tool", "keystroke \"7\" using {command down}", "smart tool|multi tool"],
+  ["cut", "Cut", "keystroke \"x\" using {command down}", "cut|cut selection|cut clip|corta|cortar"],
+  ["copy", "Copy", "keystroke \"c\" using {command down}", "copy|copy selection|copy clip|copia|copiar"],
+  ["paste", "Paste", "keystroke \"v\" using {command down}", "paste|pega|pegar"],
+  ["clear", "Clear selection", "keystroke \"b\" using {command down}", "clear|clear selection|clear clip"],
+  ["dup", "Duplicate", "keystroke \"d\" using {command down}", "duplicate|duplicate selection|duplicate clip|duplica|duplicar"],
+  ["sep", "Split clip", "keystroke \"e\" using {command down}", "split|split clip|separate|separate clip|split here"],
+  ["heal", "Heal split", "keystroke \"h\" using {command down}", "heal|heal clip|heal separation"],
+  ["cons", "Consolidate", "key code 20 using {option down, shift down}", "consolidate|consolidate clip|consolidate selection|consolida"],
+  ["trimsel", "Trim to selection", "keystroke \"t\" using {command down}", "trim|trim to selection|trim clip"],
+  ["silence", "Insert silence", "keystroke \"e\" using {command down, shift down}", "insert silence"],
+  ["mclip", "Mute clip on / off", "keystroke \"m\" using {command down}", "mute clip|unmute clip|mute clips|unmute clips"],
+  ["fade", "Fades window", "keystroke \"f\" using {command down}", "fade|fades|create fade|create fades|open fades|crossfade|fundido"],
+  ["fadein", "Fade to start", "keystroke \"d\" using {control down}", "fade in|fade to start"],
+  ["fadeout", "Fade to end", "keystroke \"g\" using {control down}", "fade out|fade to end"],
+  ["zin", "Zoom in", "keystroke \"]\" using {command down}", "zoom in|acercar"],
+  ["zout", "Zoom out", "keystroke \"[\" using {command down}", "zoom out|alejar"],
+  ["zall", "Zoom to all clips", "keystroke \"a\" using {option down}", "zoom all|zoom out all way|show whole session|show all clips|zoom to fit"],
+  ["nfwd", "Nudge forward", "key code 69", "nudge|nudge forward|nudge right"],
+  ["nback", "Nudge back", "key code 78", "nudge back|nudge backward|nudge left"],
+  ["newtrack", "New track window", "keystroke \"n\" using {command down, shift down}", "new track|new tracks|add track|create track|add tracks|nueva pista"],
+  ["duptrack", "Duplicate track window", "keystroke \"d\" using {option down, shift down}", "duplicate track|duplicate tracks"],
+  ["group", "New group window", "keystroke \"g\" using {command down}", "group|group tracks|new group|make group"],
+  ["commit", "Commit track window", "keystroke \"c\" using {option down, shift down}", "commit|commit track|commit tracks"],
+  ["btrack", "Bounce track window", "keystroke \"b\" using {command down, option down, shift down}", "bounce track|bounce tracks"],
+  ["bounce", "Bounce mix window", "keystroke \"b\" using {command down, option down}", "bounce|bounce mix|bounce song|export mix|bounce session|exportar"],
+  ["byp", "Bypass inserts on track", "keystroke \"a\" using {shift down}", "bypass inserts|bypass all inserts|bypass plugins|bypass all plugins|bypass all"],
+  ["inmon", "Input monitor on / off", "keystroke \"i\" using {shift down}", "input monitor|track input|input monitoring|input"],
+  ["narrow", "Narrow mix on / off", "keystroke \"m\" using {command down, option down}", "narrow mix|narrow mix view"],
+  ["wtrans", "Transport window", "key code 83 using {command down}", "transport|open transport|show transport|hide transport"],
+  ["wcount", "Big counter", "key code 85 using {command down}", "big counter|show big counter|hide big counter"],
+  ["wauto", "Automation window", "key code 86 using {command down}", "automation|open automation|show automation"],
+  ["wmem", "Memory locations window", "key code 87 using {command down}", "memory locations|open memory locations|show memory locations|show markers|open markers|markers"],
+  ["impa", "Import audio window", "keystroke \"i\" using {command down, shift down}", "import audio|import"],
+  ["imps", "Import session data window", "keystroke \"i\" using {option down, shift down}", "import session data|import session"],
+  ["saveas", "Save as window", "keystroke \"s\" using {command down, control down}", "save as|save copy|save new version|guardar como"],
+  ["esc", "Escape", "key code 53", "escape|cancel|close dialog|cancela"],
+  ["ok", "Press Enter", "key code 36", "enter|press enter|ok|okay|confirm|aceptar"]
+];
+const WORDS = new Map();
+for (const [k, t, key, words] of MORE) { PT[k] = { t, s: [key] }; for (const w of words.split("|")) WORDS.set(w, k); }
+const CAREFUL = { discard: "This throws away the take and can't be undone." };
+// Commands that name a track. The Mac finds the track's own buttons by name.
+const TRACK = {
+  mute: ["Mute", true, "Mute"], unmute: ["Mute", false, "Unmute"], solo: ["Solo", true, "Solo"], unsolo: ["Solo", false, "Unsolo"],
+  arm: ["Track Record Enable", true, "Arm"], unarm: ["Track Record Enable", false, "Disarm"], monitor: ["TrackInput Monitor", true, "Input on for"], unmonitor: ["TrackInput Monitor", false, "Input off for"],
+};
+const plain = (t) => typeof t === "string" && t.trim().length > 0 && t.length <= 80 && !/[\u0000-\u001f\u007f]/.test(t);
+const KIND = {
+  tset: { ok: (s) => Object.hasOwn(TRACK, s.op) && plain(s.t), say: (s) => `${TRACK[s.op][2]} ${s.t}` },
+  tfind: { ok: (s) => plain(s.t), say: (s) => `Go to track ${s.t}` },
+  tfader: { ok: (s) => plain(s.t), say: (s) => `Open ${s.t}` },
+  tslot: { ok: (s) => plain(s.t) && /^[A-J]$/.test(s.slot), say: (s) => `Open insert ${s.slot} on ${s.t}` },
+  tplug: { ok: (s) => plain(s.t) && plain(s.p), say: (s) => `Open ${s.p} on ${s.t}` },
+};
+const name = (s) => KIND[s.k] ? KIND[s.k].say(s) : PT[s.k].t + (PT[s.k].n ? ` ${s.n}` : "");
+function trackStep(c) {
+  let m;
+  const THIS = /^(this|selected|it|that|clips?|tracks?|all|everything|every .*|all .*)$/;
+  if ((m = c.match(/^(un|dis)?(mute|solo|arm) (.+)$/)) || (m = c.match(/^()(silencia|solea) (.+)$/))) {
+    const t = m[3].replace(/ track$/, "");
+    if (THIS.test(t)) return null;
+    const verb = { silencia: "mute", solea: "solo" }[m[2]] || m[2];
+    return { k: "tset", op: (m[1] ? "un" : "") + verb, t };
+  }
+  if ((m = c.match(/^turn (on|off) input (?:monitor(?:ing)? )?(?:on|for) (.+)$/))) return { k: "tset", op: m[1] === "on" ? "monitor" : "unmonitor", t: m[2] };
+  if ((m = c.match(/^open (?:insert |slot )([a-j]) (?:on|of|in|from) (.+)$/))) return { k: "tslot", slot: m[1].toUpperCase(), t: m[2] };
+  if ((m = c.match(/^open (.+?) (?:on|in|from|en) (.+)$/))) return { k: "tplug", p: m[1].replace(/ (plugin|plug in|insert)$/, ""), t: m[2] };
+  if ((m = c.match(/^(?:select|find|scroll to|go to|show|jump to) (?:track |channel )(.+)$/)) || (m = c.match(/^(?:select|find|scroll to|go to|show|jump to) (.+? bus|.+? track|.+? channel)$/))) return { k: "tfind", t: m[1].replace(/ (track|channel)$/, "") };
+  if ((m = c.match(/^open (?:track |channel )(.+)$/)) || (m = c.match(/^open (.+? bus|.+? track|.+? channel|.+? fader)$/))) return { k: "tfader", t: m[1].replace(/ (track|channel|fader)$/, "") };
+  return null;
+}
+function valid(steps) {
+  return Array.isArray(steps) && steps.length > 0 && steps.length <= 8 && steps.every((s) =>
+    s && (Object.hasOwn(KIND, s.k) ? KIND[s.k].ok(s) : Object.hasOwn(PT, s.k)) && (KIND[s.k] || (!PT[s.k].n || (Number.isInteger(s.n) && s.n > 0 && s.n < 10000))));
+}
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+function parse(text) {
+  const clean = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.!?;,]+/g, " , ").replace(/\b(please|pro tools|can you|could you|por favor)\b/g, " ");
+  const steps = [];
+  for (let part of clean.split(/\s*(?:,|\band then\b|\bthen\b|\band\b|\bluego\b|\by\b)\s*/)) {
+    part = part.replace(/\s+/g, " ").trim().replace(/\b[a-z]+$/, (w) => { const i = NUM.indexOf(w); return i > 0 ? i : w; });
+    if (!part) continue;
+    const from = /^play (from )?/.test(part) && part !== "play";
+    const rest = from ? part.replace(/^play (from )?/, "") : part;
+    const hit = Object.entries(PT).map(([k, c]) => [k, c.w ? rest.match(c.w) : null]).find(([, m]) => m);
+    if (!hit) {
+      const bare = part.replace(/\b(the|a|an|my|to me|for me)\b/g, " ").replace(/\bplug-?ins?\b/g, "plugin").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+      const word = WORDS.get(bare) ?? WORDS.get(bare.replace(/plugin$/, "plugins"));
+      const step = word ? { k: word } : trackStep(part.replace(/\b(the|my)\b/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim()); // keeps the A in "Box A"
+      if (!step) return null;
+      steps.push(step);
+      continue;
+    }
+    steps.push(PT[hit[0]].n ? { k: hit[0], n: Number(hit[1][1]) } : { k: hit[0] });
+    if (from && hit[0] !== "play") steps.push({ k: "play" });
+  }
+  return valid(steps) ? steps : null;
+}
+function appleScript(steps) {
+  const lines = steps.flatMap((s) => [...(PT[s.k].n ? PT[s.k].s(s.n) : PT[s.k].s), "delay 0.2"]);
+  return `tell application "System Events"
+if not (exists process "Pro Tools") then error "PT_CLOSED"
+set frontmost of process "Pro Tools" to true
+repeat 30 times
+if frontmost of process "Pro Tools" then exit repeat
+delay 0.05
+end repeat
+if not (frontmost of process "Pro Tools") then error "PT_BEHIND"
+${lines.join("\n")}
+end tell`;
+}
+
+
+const KEYS = { enter: 36, tab: 48, space: 49, escape: 53, delete: 51, forward_delete: 117, left: 123, right: 124, down: 125, up: 126, home: 115, end: 119, page_up: 116, page_down: 121, num_enter: 76, num_star: 67, num_dot: 65, num_plus: 69, num_minus: 78,
+  f1: 122, f2: 120, f3: 99, f4: 118, f5: 96, f6: 97, f7: 98, f8: 100, f9: 101, f10: 109, f11: 103, f12: 111, ...Object.fromEntries(Object.entries(pad).map(([d, c]) => ["num_" + d, c])) };
+const MODS = ["shift", "control", "option", "command"];
+const spot = (n) => typeof n === "number" && n >= 0 && n <= 1000; // places on screen run 0 to 1000 each way
+function validAction(a) {
+  if (!a || typeof a !== "object") return false;
+  if (a.mods != null && !(Array.isArray(a.mods) && a.mods.every((m) => MODS.includes(m)))) return false;
+  if (a.a === "click") return spot(a.x) && spot(a.y) && [undefined, null, 1, 2, 3].includes(a.n);
+  if (a.a === "drag") return spot(a.x) && spot(a.y) && spot(a.x2) && spot(a.y2);
+  if (a.a === "scroll") return spot(a.x) && spot(a.y) && Math.abs(a.dy ?? 0) <= 50 && Math.abs(a.dx ?? 0) <= 50;
+  if (a.a === "key") return typeof a.k === "string" && (Object.hasOwn(KEYS, a.k) || /^[ -~]$/.test(a.k));
+  if (a.a === "type") return typeof a.text === "string" && a.text.length > 0 && a.text.length <= 200 && !/[\u0000-\u001f\u007f]/.test(a.text);
+  if (a.a === "wait") return a.s > 0 && a.s <= 3;
+  return false;
+}
+const validActions = (l) => Array.isArray(l) && l.length > 0 && l.length <= 8 && l.every(validAction);
+// Steps that can lose work. Claude must stop and ask before these.
+const risky = (a) => a.a === "key" && (/^(delete|forward_delete)$/.test(a.k) || (a.mods?.includes("command") && /^[qwxb]$/i.test(a.k)));
+
+// Runs on the Mac. The steps come in as data, never as code.
+const MOUSE = `function run(argv) {
+  ObjC.import("CoreGraphics");
+  const q = JSON.parse(argv[0]), se = Application("System Events");
+  const F = { shift: 0x20000, control: 0x40000, option: 0x80000, command: 0x100000 };
+  const front = () => se.processes.whose({ frontmost: true })[0].name();
+  if (q.front) {
+    const p = se.processes.byName("Pro Tools");
+    if (!p.exists()) throw new Error("PT_CLOSED");
+    p.frontmost = true;
+    for (let i = 0; i < 30 && front() !== "Pro Tools"; i++) delay(0.05);
+  }
+  const post = (t, x, y, b, a, n) => {
+    const e = $.CGEventCreateMouseEvent($(), t, { x: x, y: y }, b);
+    if (n) $.CGEventSetIntegerValueField(e, 1, n);
+    $.CGEventSetFlags(e, (a.mods || []).reduce((s, m) => s | F[m], 0));
+    $.CGEventPost(0, e);
+    delay(0.02);
+  };
+  for (const a of q.actions) {
+    if (q.front && front() !== "Pro Tools") throw new Error("PT_BEHIND");
+    const using = { using: (a.mods || []).map((m) => m + " down") };
+    if (a.a === "click") {
+      const b = a.right ? 1 : 0;
+      post(5, a.x, a.y, 0, a);
+      for (let i = 1; i <= (a.n || 1); i++) { post(b ? 3 : 1, a.x, a.y, b, a, i); post(b ? 4 : 2, a.x, a.y, b, a, i); }
+    } else if (a.a === "drag") {
+      post(5, a.x, a.y, 0, a); post(1, a.x, a.y, 0, a, 1); delay(0.08);
+      for (let i = 1; i <= 15; i++) post(6, a.x + (a.x2 - a.x) * i / 15, a.y + (a.y2 - a.y) * i / 15, 0, a, 1);
+      delay(0.08); post(2, a.x2, a.y2, 0, a, 1);
+    } else if (a.a === "scroll") {
+      post(5, a.x, a.y, 0, a);
+      const e = $.CGEventCreateScrollWheelEvent2($(), 1, 2, -(a.dy || 0), -(a.dx || 0), 0);
+      $.CGEventPost(0, e);
+    } else if (a.a === "key") { a.code != null ? se.keyCode(a.code, using) : se.keystroke(a.k, using); }
+    else if (a.a === "type") se.keystroke(a.text);
+    else if (a.a === "wait") delay(a.s);
+    delay(0.12);
+  }
+  return "ok";
+}`;
+
+// Finds a track by name and presses one of its own buttons. It gives up, and Claude takes over, if it is not sure.
+const STRIP = `function run(argv) {
+  const q = JSON.parse(argv[0]), se = Application("System Events"), p = se.processes.byName("Pro Tools");
+  const giveUp = (why) => { throw new Error("HAND_OVER " + why); };
+  if (!p.exists()) throw new Error("PT_CLOSED");
+  p.frontmost = true;
+  const flat = (s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
+  const wins = p.windows.name(), wanted = q.k === "tset" ? ["Edit: ", "Mix: "] : ["Mix: ", "Edit: "];
+  let strip = null, full = "";
+  const tries = [q.t, q.t.replace(/ (bus|track|channel)$/, "")].map(flat).filter((x, i, l) => x && l.indexOf(x) === i);
+  for (const kind of wanted) {
+    const w = wins.findIndex((n) => n && n.indexOf(kind) === 0);
+    if (w < 0 || strip) continue;
+    const names = p.windows[w].groups.name().map((n, i) => [String(n || "").match(/^(.*) - .*(Track|Master|Fader|Input|Folder)/), i]).filter((x) => x[0]).map((x) => [x[0][1], flat(x[0][1]), x[1]]);
+    for (const t of tries) {
+      let hits = names.filter((x) => x[1] === t);
+      if (!hits.length) hits = names.filter((x) => x[1].indexOf(t) === 0);
+      if (hits.length > 1) giveUp("more than one track matches");
+      if (hits.length === 1) { strip = p.windows[w].groups[hits[0][2]]; full = hits[0][0]; break; }
+    }
+  }
+  if (!strip) giveUp("no such track in view");
+  if (q.k === "tset") {
+    const b = strip.buttons.byName(q.button);
+    if (!b.exists()) giveUp("no such button");
+    const read = () => { const v = String(b.value()).toLowerCase(); return /\\bon\\b/.test(v) ? true : /\\boff\\b/.test(v) ? false : null; };
+    const now = read();
+    if (now === null) giveUp("can not tell if it is on");
+    if (now === q.want) return full + ": it was already set";
+    b.click(); delay(0.25);
+    if (read() !== q.want) giveUp("the button did not change");
+    return full;
+  }
+  if (q.k === "tfader") {
+    const b = strip.groups.byName("Audio IO").buttons.whose({ name: { _beginsWith: "Output Window" } })[0];
+    if (!b.exists()) giveUp("no output button");
+    b.click(); return full;
+  }
+  for (const g of ["Inserts A-E", "Inserts F-J"]) {
+    const box = strip.groups.byName(g);
+    if (!box.exists()) continue;
+    const b = box.buttons, names = b.name(), values = b.value(), notes = b.description();
+    let hits = [];
+    if (q.k === "tslot") hits = names.map((n, i) => i).filter((i) => names[i] === "Insert Assignment " + q.slot);
+    else hits = names.map((n, i) => i).filter((i) => /^Insert Assignment/.test(names[i]) && flat([values[i], notes[i]].join(" ")).indexOf(flat(q.p)) >= 0);
+    if (hits.length > 1) giveUp("more than one plugin matches");
+    if (hits.length === 1) {
+      if (!flat(values[hits[0]] || "") || /no ?insert|unassigned|empty/i.test(values[hits[0]])) giveUp("that slot looks empty");
+      b[hits[0]].click(); return full;
+    }
+  }
+  giveUp("no such plugin in view");
+}`;
+
+
+/* ---------- live mouse and keys: one helper that stays running ---------- */
+const HELPER = `ObjC.import("Foundation"); ObjC.import("CoreGraphics");
+function run() {
+  const inp = $.NSFileHandle.fileHandleWithStandardInput, out = $.NSFileHandle.fileHandleWithStandardOutput;
+  const say = (s) => out.writeData($(s + String.fromCharCode(10)).dataUsingEncoding(4));
+  const F = { shift: 0x20000, control: 0x40000, option: 0x80000, command: 0x100000 };
+  const flags = (m) => (m || []).reduce((s, k) => s | (F[k] || 0), 0);
+  let buf = "", held = null, last = { t: 0, x: -99, y: -99, n: 0 };
+  const mouse = (t, q, b, n) => {
+    const e = $.CGEventCreateMouseEvent($(), t, { x: q.x, y: q.y }, b);
+    $.CGEventSetIntegerValueField(e, 1, n || 0); $.CGEventSetFlags(e, flags(q.mods)); $.CGEventPost(0, e);
+  };
+  say("ready");
+  while (true) {
+    const d = inp.availableData;
+    if (Number(d.length) === 0) break;
+    buf += ObjC.unwrap($.NSString.alloc.initWithDataEncoding(d, 4));
+    const lines = buf.split(String.fromCharCode(10)); buf = lines.pop();
+    for (const l of lines) {
+      try {
+        const q = JSON.parse(l);
+        if (q.k === "move") mouse(held === null ? 5 : held ? 7 : 6, q, held ? 1 : 0, held === null ? 0 : last.n);
+        else if (q.k === "down") {
+          const now = Date.now(), near = Math.abs(q.x - last.x) < 5 && Math.abs(q.y - last.y) < 5;
+          last = { t: now, x: q.x, y: q.y, n: near && now - last.t < 450 ? last.n % 3 + 1 : 1 };
+          held = q.right ? 1 : 0; mouse(5, q, 0, 0); mouse(held ? 3 : 1, q, held, last.n);
+        } else if (q.k === "up") { if (held !== null) { mouse(held ? 4 : 2, q, held, last.n); held = null; } }
+        else if (q.k === "wheel") { const e = $.CGEventCreateScrollWheelEvent2($(), 0, 2, Math.round(-q.dy), Math.round(-q.dx), 0); $.CGEventSetFlags(e, flags(q.mods)); $.CGEventPost(0, e); }
+        else if (q.k === "key") { const e = $.CGEventCreateKeyboardEvent($(), q.code, !!q.down); $.CGEventSetFlags(e, flags(q.mods)); $.CGEventPost(0, e); }
+      } catch (e) { say("bad " + e.message); }
+    }
+  }
+}`;
+// Keys by their place on the keyboard, so any layout works.
+const CODES = { KeyA: 0, KeyS: 1, KeyD: 2, KeyF: 3, KeyH: 4, KeyG: 5, KeyZ: 6, KeyX: 7, KeyC: 8, KeyV: 9, IntlBackslash: 10, KeyB: 11, KeyQ: 12, KeyW: 13, KeyE: 14, KeyR: 15, KeyY: 16, KeyT: 17, Digit1: 18, Digit2: 19, Digit3: 20, Digit4: 21, Digit6: 22, Digit5: 23, Equal: 24, Digit9: 25, Digit7: 26, Minus: 27, Digit8: 28, Digit0: 29, BracketRight: 30, KeyO: 31, KeyU: 32, BracketLeft: 33, KeyI: 34, KeyP: 35, Enter: 36, KeyL: 37, KeyJ: 38, Quote: 39, KeyK: 40, Semicolon: 41, Backslash: 42, Comma: 43, Slash: 44, KeyN: 45, KeyM: 46, Period: 47, Tab: 48, Space: 49, Backquote: 50, Backspace: 51, Escape: 53,
+  NumpadDecimal: 65, NumpadMultiply: 67, NumpadAdd: 69, NumLock: 71, NumpadDivide: 75, NumpadEnter: 76, NumpadSubtract: 78, NumpadEqual: 81, Numpad0: 82, Numpad1: 83, Numpad2: 84, Numpad3: 85, Numpad4: 86, Numpad5: 87, Numpad6: 88, Numpad7: 89, Numpad8: 91, Numpad9: 92,
+  F1: 122, F2: 120, F3: 99, F4: 118, F5: 96, F6: 97, F7: 98, F8: 100, F9: 101, F10: 109, F11: 103, F12: 111, Home: 115, PageUp: 116, Delete: 117, End: 119, PageDown: 121, ArrowLeft: 123, ArrowRight: 124, ArrowDown: 125, ArrowUp: 126 };
+// One live event from the other side, checked before it can do anything.
+function validLive(q) {
+  if (!q || typeof q !== "object") return false;
+  if (q.mods != null && !(Array.isArray(q.mods) && q.mods.length < 5 && q.mods.every((m) => MODS.includes(m)))) return false;
+  if (["move", "down", "up"].includes(q.k)) return spot(q.x) && spot(q.y);
+  if (q.k === "wheel") return [q.dx, q.dy].every((v) => typeof v === "number" && Math.abs(v) <= 2000);
+  if (q.k === "key") return typeof q.c === "string" && Object.hasOwn(CODES, q.c) && typeof q.down === "boolean";
+  return false;
+}
+const SL = { PT, MORE, KIND, TRACK, CAREFUL, KEYS, CODES, MODS, MOUSE, STRIP, HELPER, name, valid, parse, appleScript, spot, validAction, validActions, risky, validLive };
+if (typeof module !== "undefined") module.exports = SL; else globalThis.SL = SL;
+})();
+</script>
+<script>/* The private line between two devices. The free service only introduces them, in its normal format.
+   Each introduction carries a seal that only your link can make, tied to the exact device that sent it,
+   so nobody else can join or step in between. Sound and picture go straight from one device to the other. */
+(() => {
+const b64 = { to: (u) => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+  from: (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
+const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
+const newId = () => "sl" + [...rand(16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const newKey = () => b64.to(rand(32));
+const key = (k) => crypto.subtle.importKey("raw", b64.from(k), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function seal(k, obj) {
+  const iv = rand(12), data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
+  const all = new Uint8Array(12 + data.byteLength); all.set(iv); all.set(new Uint8Array(data), 12);
+  let s = ""; for (const b of all) s += String.fromCharCode(b);
+  return btoa(s);
+}
+async function open(k, text) {
+  const all = Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12) }, k, all.slice(12))));
+}
+const hash = async (t) => b64.to(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+const linkOf = (base, role, room, k) => `${base}#${role}.${room}.${k}`;
+function readLink(text) {
+  const m = String(text).match(/([og])\.(sl[0-9a-f]{32})\.([\w-]{43})\s*$/);
+  return m ? { role: m[1], room: m[2], key: m[3] } : null;
+}
+const ICE = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] },
+  { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }] };
+
+/* Passes sealed notes through PeerJS's free public server. Reconnects by itself. */
+class Wire {
+  constructor(id, { server = globalThis.SL_SERVER || "wss://0.peerjs.com/peerjs", onnote, onstate } = {}) { Object.assign(this, { id, server, onnote, onstate, tries: 0, token: b64.to(rand(9)), wait: [] }); this.go(); }
+  go() {
+    if (this.dead) return;
+    const ws = this.ws = new WebSocket(`${this.server}?key=peerjs&id=${this.id}&token=${this.token}&version=1.5.5`);
+    ws.onmessage = (ev) => {
+      let m; try { m = JSON.parse(ev.data); } catch { return; }
+      if (m.type === "OPEN") { this.up = true; this.tries = 0; this.onstate?.(true); this.wait.splice(0).forEach((x) => ws.send(x)); }
+      else if (m.type === "ID-TAKEN") ws.close();
+      else if (m.type === "EXPIRE") this.onmiss?.(m.src);
+      else if (["OFFER", "ANSWER", "CANDIDATE"].includes(m.type) && m.src && m.payload) this.onnote?.(m.src, m.type, m.payload);
+    };
+    ws.onclose = () => { if (this.ws !== ws) return; clearInterval(this.beat); this.up = false; this.onstate?.(false); if (!this.dead) setTimeout(() => this.go(), Math.min(15000, 800 * 2 ** this.tries++)); };
+    ws.onerror = () => {};
+    clearInterval(this.beat);
+    this.beat = setInterval(() => { if (ws.readyState === 1) ws.send('{"type":"HEARTBEAT"}'); }, 5000);
+  }
+  send(type, dst, id, more) {
+    const m = JSON.stringify({ type, dst, payload: { ...more, type: "data", connectionId: id, ...(type === "OFFER" ? { label: id, reliable: true, serialization: "json" } : {}) } });
+    if (this.up && this.ws.readyState === 1) this.ws.send(m); else this.wait.push(m);
+  }
+  close() { this.dead = true; clearInterval(this.beat); this.ws.close(); }
+}
+/* Asks for full stereo music quality in place of the usual phone-call sound. */
+function music(sdp) {
+  const pt = sdp.match(/a=rtpmap:(\d+) opus\/48000/i)?.[1];
+  if (!pt) return sdp;
+  const line = `a=fmtp:${pt} minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1;maxplaybackrate=48000;maxaveragebitrate=510000`;
+  const re = new RegExp(`a=fmtp:${pt} [^\\r\\n]*`);
+  return re.test(sdp) ? sdp.replace(re, line) : sdp.replace(new RegExp(`(a=rtpmap:${pt} [^\\r\\n]*\\r\\n)`), `$1${line}\r\n`);
+}
+globalThis.Link = { b64, hash, newId, newKey, key, seal, open, linkOf, readLink, ICE, Wire, music };
+})();
+</script>
+<script>/* Sound quality. The first three are compressed (Opus). The lossless ones send every sample as it is. */
+(() => {
+const MODES = {
+  saver: { t: "Data saver", d: "96 kbps. For weak signal.", br: 96000 },
+  good: { t: "Good", d: "320 kbps stereo.", br: 320000 },
+  high: { t: "High", d: "510 kbps stereo. The most Opus can do.", br: 510000 },
+  cd: { t: "Lossless 16-bit", d: "48 kHz, no compression. About 1.5 Mbps.", bits: 16 },
+  studio: { t: "Lossless 24-bit", d: "48 kHz, no compression. About 2.3 Mbps. Best sound.", bits: 24 },
+};
+const DELAYS = { quick: { t: "Quick", d: "Least delay, for playing and clicking.", ms: 60 }, normal: { t: "Normal", d: "Good for most Wi-Fi.", ms: 160 }, steady: { t: "Steady", d: "Half a second behind, fewest gaps.", ms: 500 } };
+const FRAMES = 192, RATE = 48000, HEAD = 8; // one packet each: 4 ms of sound
+// Computer side: turns samples into numbers. 16-bit gets dither, as any good export does.
+function pack(f32, seq, bits) {
+  const n = f32.length / 2, b = new ArrayBuffer(HEAD + f32.length * bits / 8), v = new DataView(b);
+  v.setUint8(0, bits); v.setUint8(1, 2); v.setUint16(2, n, true); v.setUint32(4, seq >>> 0, true);
+  if (bits === 16) for (let i = 0; i < f32.length; i++) v.setInt16(HEAD + i * 2, Math.max(-32768, Math.min(32767, Math.round(f32[i] * 32768 + Math.random() - Math.random()))), true);
+  else for (let i = 0; i < f32.length; i++) { const x = Math.max(-8388608, Math.min(8388607, Math.round(f32[i] * 8388608))), o = HEAD + i * 3; v.setUint8(o, x & 255); v.setUint8(o + 1, x >> 8 & 255); v.setUint8(o + 2, x >> 16 & 255); }
+  return b;
+}
+function unpack(b) {
+  const v = new DataView(b), bits = v.getUint8(0), n = v.getUint16(2, true), f = new Float32Array(n * 2);
+  if ((bits !== 16 && bits !== 24) || n !== FRAMES || b.byteLength !== HEAD + n * 2 * bits / 8) return null;
+  if (bits === 16) for (let i = 0; i < f.length; i++) f[i] = v.getInt16(HEAD + i * 2, true) / 32768;
+  else for (let i = 0; i < f.length; i++) { const o = HEAD + i * 3; f[i] = (v.getUint8(o) | v.getUint8(o + 1) << 8 | v.getInt8(o + 2) << 16) / 8388608; }
+  return { seq: v.getUint32(4, true), f };
+}
+const TAP = `registerProcessor("tap", class extends AudioWorkletProcessor {
+  constructor() { super(); this.b = new Float32Array(${FRAMES * 2}); this.n = 0; }
+  process([x]) {
+    const L = x[0], R = x[1] || x[0], len = L ? L.length : 128;
+    for (let i = 0; i < len; i++) {
+      this.b[this.n++] = L ? L[i] : 0; this.b[this.n++] = R ? R[i] : 0;
+      if (this.n === this.b.length) { this.port.postMessage(this.b, [this.b.buffer]); this.b = new Float32Array(${FRAMES * 2}); this.n = 0; }
+    }
+    return true;
+  }
+});`;
+// Phone side: puts packets back in order, holds a small reserve, and plays. If the two clocks
+// drift apart it trims or adds 1 ms with a soft blend, so nothing clicks.
+const PLAY = `registerProcessor("play", class extends AudioWorkletProcessor {
+  constructor() {
+    super(); this.N = ${RATE * 4}; this.L = new Float32Array(this.N); this.R = new Float32Array(this.N); this.have = new Uint32Array(this.N / ${FRAMES}); this.reset(); this.want = ${RATE * 0.16}; this.lost = 0; this.gaps = 0; this.t = 0; this.low = 1e9;
+    this.port.onmessage = ({ data: m }) => {
+      if (m.want) { this.want = m.want; this.on = false; this.w = this.r; return; }
+      if (m.reset) return this.reset();
+      const at = m.seq * ${FRAMES};
+      if (this.w < 0 || Math.abs(at - this.w) > this.N / 2) { this.reset(); this.r = this.w = at; }
+      if (at < this.r - ${FRAMES}) return;
+      const o = at % this.N; for (let i = 0; i < ${FRAMES}; i++) { this.L[o + i] = m.f[i * 2]; this.R[o + i] = m.f[i * 2 + 1]; }
+      this.have[o / ${FRAMES}] = m.seq + 1; this.w = Math.max(this.w, at + ${FRAMES});
+    };
+  }
+  reset() { this.w = -1; this.r = 0; this.on = false; this.have.fill(0); this.g = 0; }
+  process(_, [out]) {
+    const L = out[0], R = out[1] || out[0], n = L.length;
+    if (!this.on && this.w >= 0 && this.w - this.r >= this.want) { this.r = this.w - this.want; this.on = true; this.low = 1e9; }
+    if (this.on && this.w - this.r < n) { this.on = false; this.gaps++; }
+    for (let i = 0; i < n; i++) {
+      const p = this.r % this.N, ok = this.on && this.have[Math.floor(p / ${FRAMES})] === Math.floor(this.r / ${FRAMES}) + 1;
+      if (this.on && !ok && this.r % ${FRAMES} === 0) this.lost++;
+      this.g = Math.max(0, Math.min(1, this.g + (ok ? 1 : -1) / 64)); // fades in and out of any hole
+      if (ok) { L[i] = this.lL = this.L[p]; R[i] = this.lR = this.R[p]; } else { L[i] = (this.lL || 0); R[i] = (this.lR || 0); }
+      if (this.g < 1) { L[i] *= this.g; R[i] *= this.g; }
+      if (this.on) this.r++;
+    }
+    if (this.on) {
+      this.low = Math.min(this.low, this.w - this.r);
+      this.t += n;
+      if (this.t >= ${RATE * 2}) {
+        const off = this.low - (this.want - ${FRAMES * 3}), step = off > ${RATE * 0.02} ? 48 : off < -${RATE * 0.03} ? -48 : 0;
+        if (step && this.r > 200) { const a = this.r, b = this.r + step; for (let i = 0; i < 48; i++) { const k = (i + 1) / 49, x = (a + i) % this.N, y = (b + i) % this.N; this.L[y] = this.L[x] * (1 - k) + this.L[y] * k; this.R[y] = this.R[x] * (1 - k) + this.R[y] * k; } this.r = b; }
+        this.port.postMessage({ ms: Math.round(this.low / 48), lost: this.lost, gaps: this.gaps }); this.t = 0; this.low = 1e9;
+      }
+    }
+    return true;
+  }
+});`;
+const load = async (ctx, code) => { const u = URL.createObjectURL(new Blob([code], { type: "text/javascript" })); try { await ctx.audioWorklet.addModule(u); } finally { URL.revokeObjectURL(u); } };
+globalThis.Sound = { MODES, DELAYS, FRAMES, RATE, pack, unpack, TAP, PLAY, load };
+})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms)), v = $("v");
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch {} } };
+const onMac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2, finger = matchMedia("(pointer:coarse)").matches;
+let link = Link.readLink(location.hash), key, wire, pc, ctl, mv, pcm, bytes = 0, n, hi = {}, tries = 0, timer, loud = false, control = true, mine = 0;
+const say = (t, bad) => { $("note").textContent = t; $("note").className = bad ? "bad" : ""; };
+const status = (c, t) => { $("dot").className = c; $("state").textContent = t; };
+const cover = (t) => { $("msg").textContent = t || ""; $("cover").hidden = !t && loud; $("start").hidden = !!t; };
+
+/* ---------- connecting ---------- */
+async function begin() {
+  if (!link) { $("cover").hidden = false; $("msg").textContent = "Open the link from Studio Live on your computer."; $("paste").hidden = false; $("start").hidden = true; return status("", "Not set up"); }
+  $("paste").hidden = true;
+  key = await Link.key(link.key);
+  document.querySelectorAll(".own").forEach((e) => { if (link.role !== "o") e.hidden = true; });
+  $("guest").hidden = link.role === "o";
+  document.querySelectorAll(".touch").forEach((e) => { if (!finger) e.hidden = true; });
+  $("swap").hidden = link.role !== "o" || onMac || finger;
+  hello();
+}
+async function hello() {
+  clearTimeout(timer); const turn = ++mine;
+  pc?.close(); pc = ctl = mv = null; wire?.close();
+  status("", tries ? "Trying again…" : "Connecting…"); cover(tries ? "Trying to reach your computer again…" : "Connecting to your computer…");
+  n = Link.newId(); const ice = []; let ready = false;
+  const retry = (why) => { if (turn !== mine) return; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
+  const gone = "Your computer is not answering. Check that it is on, awake, and that Studio Live is open.";
+  const p = pc = new RTCPeerConnection(Link.ICE), all = new MediaStream(), w = wire = new Link.Wire(Link.newId());
+  p.addTransceiver("video", { direction: "recvonly" }); p.addTransceiver("audio", { direction: "recvonly" });
+  ctl = p.createDataChannel("ctl"); ctl.onmessage = heard;
+  if (link.role === "o") mv = p.createDataChannel("mv", { ordered: false, maxRetransmits: 0 });
+  pcm = p.createDataChannel("pcm", { ordered: false, maxPacketLifeTime: 400 }); pcm.binaryType = "arraybuffer";
+  pcm.onmessage = (e) => { bytes += e.data.byteLength; const m = Sound.unpack(e.data); if (m) player?.node?.port.postMessage(m, [m.f.buffer]); };
+  p.ontrack = (e) => { all.addTrack(e.track); v.srcObject = all; v.play().catch(() => {}); hold(); };
+  p.onicecandidate = (e) => { if (e.candidate) w.send("CANDIDATE", link.room, n, { candidate: e.candidate.toJSON() }); };
+  p.onconnectionstatechange = () => {
+    if (p !== pc) return;
+    if (p.connectionState === "connected") { clearTimeout(timer); tries = 0; live(); setTimeout(() => w.close(), 5000); }
+    if (p.connectionState === "failed") retry("The connection dropped.");
+    if (p.connectionState === "disconnected") { status("off", "Weak connection…"); clearTimeout(timer); timer = setTimeout(() => { if (p === pc && p.connectionState !== "connected") retry("The connection dropped."); }, 7000); }
+  };
+  w.onnote = async (src, type, m) => {
+    if (turn !== mine || src !== link.room || m.connectionId !== n) return;
+    if (type === "CANDIDATE") return ready ? p.addIceCandidate(m.candidate).catch(() => {}) : ice.push(m.candidate);
+    if (type !== "ANSWER" || ready || typeof m.sdp?.sdp !== "string") return;
+    try { const s = await Link.open(key, m.metadata.seal); if (s.n !== n || s.h !== await Link.hash(m.sdp.sdp)) return; } catch { return; } // not your computer
+    await p.setRemoteDescription({ type: "answer", sdp: Link.music(m.sdp.sdp) }); ready = true;
+    for (const c of ice.splice(0)) p.addIceCandidate(c).catch(() => {});
+    clearTimeout(timer); timer = setTimeout(() => retry("Your computer answered, but the network blocked the live link. Try other Wi-Fi or mobile data."), 20000);
+  };
+  w.onmiss = () => { if (!ready) retry(gone); };
+  const o = await p.createOffer(); o.sdp = Link.music(o.sdp); if (turn !== mine) return;
+  const sdp = o.sdp;
+  // the offer goes out first, then the device's addresses
+  w.send("OFFER", link.room, n, { sdp: { type: "offer", sdp }, metadata: { seal: await Link.seal(key, { n, t: Date.now(), h: await Link.hash(sdp) }) } });
+  await p.setLocalDescription(o);
+  timer = setTimeout(() => retry(gone), 14000);
+}
+function live() {
+  status("on", hi.name || "Connected"); $("cover").hidden = loud; $("msg").textContent = ""; $("start").hidden = false;
+  if ($("smooth").ariaPressed === "true") op("smooth", { on: true }).catch(() => {});
+}
+$("start").onclick = () => { loud = true; mix(); v.play().catch(() => {}); if (Sound.MODES[mode].bits) openPlayer().then(mix); $("cover").hidden = true; navigator.wakeLock?.request("screen").catch(() => {}); };
+$("paste").onsubmit = (e) => { e.preventDefault(); const l = Link.readLink($("link").value); if (!l) return ($("msg").textContent = "That is not a Studio Live link."); location.hash = `${l.role}.${l.room}.${l.key}`; };
+addEventListener("hashchange", () => { link = Link.readLink(location.hash); tries = 0; if (link) begin(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return release(); player?.ctx.resume(); if (loud) navigator.wakeLock?.request("screen").catch(() => {}); v.play().catch(() => {}); if (link && pc?.connectionState !== "connected") { tries = 0; hello(); } });
+let was = null;
+setInterval(async () => {
+  if (pc?.connectionState !== "connected") return;
+  let fps, ms, got = 0; (await pc.getStats()).forEach((s) => { if (s.type === "inbound-rtp" && s.kind === "audio") got = s.bytesReceived; if (s.type === "inbound-rtp" && s.kind === "video") fps = s.framesPerSecond; if (s.type === "candidate-pair" && s.nominated) ms = s.currentRoundTripTime; });
+  const now = live24 ? bytes : got, kbps = Math.max(0, Math.round((now - (was?.[live24] ?? now)) * 8 / 2000)); was = { [live24]: now };
+  line = `Coming in now: ${kbps} kbps${live24 && player?.stats ? `. Missing pieces: ${player.stats.lost}.` : "."}`; $("rate").textContent = line;
+  status("on", `${hi.name} · ${fps ?? 0} fps${ms != null ? ` · ${Math.round(ms * 1000)} ms` : ""}`);
+}, 2000);
+
+/* ---------- sound quality ---------- */
+let mode = Object.hasOwn(Sound.MODES, store.get("sl-sound") || "") ? store.get("sl-sound") : "high", delay = Object.hasOwn(Sound.DELAYS, store.get("sl-delay") || "") ? store.get("sl-delay") : "normal", player = null, soundOn = true, hush = false, live24 = false, line = "";
+// Picture and sound wait the same time, so they stay together.
+function hold() { const ms = Sound.DELAYS[delay].ms; for (const r of pc?.getReceivers() || []) try { r.jitterBufferTarget = ms; } catch {} player?.node?.port.postMessage({ want: ms * 48 }); }
+function mix() {
+  const on = loud && soundOn && !hush;
+  v.muted = !on || live24;
+  if (player) player.gain.gain.setTargetAtTime(on && live24 ? 1 : 0, player.ctx.currentTime, .01);
+}
+async function openPlayer() {
+  if (player) { await player.ctx.resume(); return; }
+  try { navigator.audioSession.type = "playback"; } catch {} // plays even with the ring switch off
+  const ctx = new AudioContext({ sampleRate: Sound.RATE, latencyHint: "interactive" }), gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+  player = { ctx, gain }; ctx.resume();
+  await Sound.load(ctx, Sound.PLAY);
+  const node = new AudioWorkletNode(ctx, "play", { numberOfInputs: 0, outputChannelCount: [2] }); node.connect(gain);
+  node.port.onmessage = ({ data }) => { player.stats = data; }; player.node = node; hold();
+}
+async function setSound(m, tell = true) {
+  mode = m; store.set("sl-sound", m); const bits = Sound.MODES[m].bits;
+  $("quality").textContent = "Quality: " + Sound.MODES[m].t; drawSound();
+  if (bits && loud) await openPlayer();
+  if (tell) { try { await op("sound", { mode: m }); } catch (e) { if (pc?.connectionState === "connected") say(e.message, true); return; } }
+  live24 = !!bits; player?.node?.port.postMessage({ reset: true }); mix();
+}
+function drawSound() {
+  const list = (id, all, now, set, wide) => $(id).replaceChildren(...Object.entries(all).map(([k, x]) => { const b = document.createElement("button"); b.ariaPressed = String(k === now); if (wide) { b.className = "pick"; const t = document.createElement("span"), s = document.createElement("small"); t.textContent = x.t; s.textContent = x.d; t.append(s); b.append(document.createElement("i"), t); } else b.textContent = x.t; b.onclick = () => set(k); return b; }));
+  list("modes", Sound.MODES, mode, (k) => setSound(k), true);
+  list("delays", Sound.DELAYS, delay, (k) => { delay = k; store.set("sl-delay", k); hold(); drawSound(); });
+  $("delayText").textContent = Sound.DELAYS[delay].d; $("rate").textContent = line;
+}
+$("quality").onclick = () => { drawSound(); $("sheet").hidden = false; }; $("shut").onclick = () => { $("sheet").hidden = true; };
+$("sheet").onclick = (e) => { if (e.target === $("sheet")) $("sheet").hidden = true; };
+
+/* ---------- talking to the computer ---------- */
+let id = 0; const open = new Map();
+function op(name, a) {
+  if (ctl?.readyState !== "open") return Promise.reject(new Error("Not connected yet."));
+  return new Promise((ok, no) => {
+    const i = ++id, t = setTimeout(() => { open.delete(i); no(new Error("The computer took too long to answer.")); }, 25000);
+    open.set(i, (m) => { clearTimeout(t); open.delete(i); m.why ? no(new Error(m.why)) : ok(m.r); });
+    ctl.send(JSON.stringify({ i, op: name, a }));
+  });
+}
+function heard(e) {
+  let m; try { m = JSON.parse(e.data); } catch { return; }
+  if (m.i) return open.get(m.i)?.(m);
+  if (m.hi) { hi = m.hi; if (hi.why) { cover(String(hi.why)); return status("off", "No picture"); } if (heard.for !== pc) { heard.for = pc; live24 = false; setSound(mode); } if (hi.guest) return; $("next").hidden = !(hi.screens > 1); if (!hi.control) say("Control is turned off on the computer.", true); else if (!hi.mac) say("You can watch and listen. Control works when the computer is a Mac.", true); else if (!hi.sound) say("Picture only: this computer is not sharing its sound.", true); }
+  if (m.ai) claudeSays(m.ai);
+  if (m.slow) { setSound("high", false); say("Your connection is too slow for lossless, so I switched to High.", true); }
+}
+const raw = (q, fast) => { if (!control || !hi.control || link.role !== "o") return; const c = fast && mv?.readyState === "open" ? mv : ctl; if (c?.readyState === "open") c.send(JSON.stringify(q)); };
+
+/* ---------- the picture: zoom, touch, mouse ---------- */
+const stage = $("stage"); let z = 1, px = 0, py = 0, down = null, lastTap = { t: 0 };
+function place() { const r = stage.getBoundingClientRect(); px = Math.min(0, Math.max(r.width * (1 - z), px)); py = Math.min(0, Math.max(r.height * (1 - z), py)); v.style.transform = `translate(${px}px,${py}px) scale(${z})`; $("fit").hidden = z === 1; }
+function at(e) {
+  const r = v.getBoundingClientRect(), a = (v.videoWidth || 16) / (v.videoHeight || 10); let w = r.width, h = r.height;
+  if (w / h > a) w = h * a; else h = w / a;
+  const x = (e.clientX - r.left - (r.width - w) / 2) / w * 1000, y = (e.clientY - r.top - (r.height - h) / 2) / h * 1000;
+  return { x: Math.max(0, Math.min(1000, Math.round(x * 100) / 100)), y: Math.max(0, Math.min(1000, Math.round(y * 100) / 100)), in: x >= 0 && x <= 1000 && y >= 0 && y <= 1000 };
+}
+const swapped = () => !$("swap").hidden && $("swap").ariaPressed === "true";
+const mods = (e) => { const c = swapped() ? e.metaKey : e.ctrlKey, m = swapped() ? e.ctrlKey : e.metaKey; return [e.shiftKey && "shift", c && "control", e.altKey && "option", m && "command"].filter(Boolean); };
+let queued = null;
+const move = (q) => { if (!queued) requestAnimationFrame(() => { const x = queued; queued = null; if (x) raw(x, true); }); queued = { k: "move", ...q }; };
+const press = (p, right, m = []) => { queued = null; down = { right, x: p.x, y: p.y }; raw({ k: "down", x: p.x, y: p.y, right, mods: m }); };
+function release(p) { if (!down) return; const d = down; down = null; queued = null; raw({ k: "up", x: p?.x ?? d.x, y: p?.y ?? d.y, right: d.right }); $("hold").hidden = true; }
+
+const touches = new Map(); let g = null, pinch = null;
+stage.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("#cover")) return;
+  stage.setPointerCapture(e.pointerId); stage.focus({ preventScroll: true });
+  const p = at(e);
+  if (e.pointerType === "mouse") { e.preventDefault(); if (p.in && (e.button === 0 || e.button === 2)) press(p, e.button === 2, mods(e)); return; }
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (touches.size === 2) { clearTimeout(g?.t); release(); g = null; const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z, px, py }; return; }
+  if (touches.size > 2) return;
+  g = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, p, mode: "wait" };
+  const grab = () => { if (!g || !p.in) return; g.mode = "drag"; press(p, false); const r = stage.getBoundingClientRect(); $("hold").style.left = g.x - r.left + "px"; $("hold").style.top = g.y - r.top + "px"; $("hold").hidden = false; navigator.vibrate?.(15); };
+  if ($("drag").ariaPressed === "true") grab(); else g.t = setTimeout(grab, 380);
+});
+stage.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "mouse") { const p = at(e); if (p.in || down) { move({ x: p.x, y: p.y, mods: mods(e) }); if (down) Object.assign(down, { x: p.x, y: p.y }); } return; }
+  if (!touches.has(e.pointerId)) return;
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && touches.size === 2) {
+    const [a, b] = [...touches.values()], r = stage.getBoundingClientRect(), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    z = Math.max(1, Math.min(8, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+    px = mx - r.left - (pinch.x - r.left - pinch.px) * z / pinch.z; py = my - r.top - (pinch.y - r.top - pinch.py) * z / pinch.z; return place();
+  }
+  if (!g) return;
+  const dx = e.clientX - g.lx, dy = e.clientY - g.ly;
+  if (g.mode === "drag") { const p = at(e); move({ x: p.x, y: p.y }); if (down) Object.assign(down, { x: p.x, y: p.y }); const r = stage.getBoundingClientRect(); $("hold").style.left = e.clientX - r.left + "px"; $("hold").style.top = e.clientY - r.top + "px"; }
+  else {
+    if (g.mode === "wait" && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 9) { clearTimeout(g.t); g.mode = z > 1 ? "pan" : "scroll"; if (g.mode === "scroll") raw({ k: "move", x: g.p.x, y: g.p.y }); }
+    if (g.mode === "pan") { px += dx; py += dy; place(); }
+    if (g.mode === "scroll") raw({ k: "wheel", dx: -dx * 2.5, dy: -dy * 2.5 }, true);
+  }
+  g.lx = e.clientX; g.ly = e.clientY;
+});
+function lift(e) {
+  if (e.pointerType === "mouse") return release(at(e));
+  touches.delete(e.pointerId); if (touches.size < 2) pinch = null;
+  if (!g) return; clearTimeout(g.t);
+  if (g.mode === "drag") release(at(e));
+  else if (g.mode === "wait" && e.type === "pointerup" && g.p.in) {
+    const now = Date.now(); let p = g.p;
+    if (now - lastTap.t < 420 && Math.hypot(g.x - lastTap.cx, g.y - lastTap.cy) < 32) p = lastTap.p; // a double tap lands on one spot
+    lastTap = { t: now, cx: g.x, cy: g.y, p };
+    const right = $("right").ariaPressed === "true"; press(p, right); release(p); if (right) $("right").ariaPressed = "false";
+  }
+  g = null;
+}
+stage.addEventListener("pointerup", lift); stage.addEventListener("pointercancel", lift);
+stage.addEventListener("contextmenu", (e) => e.preventDefault());
+stage.addEventListener("wheel", (e) => { e.preventDefault(); const k = e.deltaMode === 1 ? 24 : 1, c = (x) => Math.max(-2000, Math.min(2000, x * k)); raw({ k: "wheel", dx: c(e.deltaX), dy: c(e.deltaY), mods: mods(e) }, true); }, { passive: false });
+/* on another computer, every key goes across while the picture is selected */
+const typing = (e) => /INPUT|SELECT/.test(e.target.tagName);
+function keyed(e) {
+  if (finger || !control || link?.role !== "o" || typing(e) || !Object.hasOwn(SL.CODES, e.code) || document.activeElement !== stage) return;
+  e.preventDefault(); e.stopPropagation(); raw({ k: "key", c: e.code, down: e.type === "keydown", mods: mods(e) });
+}
+addEventListener("keydown", keyed, true); addEventListener("keyup", keyed, true);
+addEventListener("blur", () => release());
+
+/* ---------- buttons ---------- */
+const flip = (b, on) => { b.ariaPressed = String(on ?? b.ariaPressed !== "true"); return b.ariaPressed === "true"; };
+$("sound").onclick = () => { const on = flip($("sound")); soundOn = on; loud = loud || on; if (Sound.MODES[mode].bits) openPlayer().then(mix); mix(); $("sound").textContent = on ? "Sound on" : "Sound off"; v.play().catch(() => {}); };
+$("ctl").onclick = () => { release(); control = flip($("ctl")); say(control ? "You are controlling the computer." : "Watching only. Taps do nothing."); };
+$("drag").onclick = () => say(flip($("drag")) ? "Your finger now holds and drags, good for faders." : "Tap to click. Hold, then move, to drag."); $("right").onclick = () => flip($("right"));
+$("swap").onclick = () => flip($("swap"));
+$("smooth").onclick = () => op("smooth", { on: flip($("smooth")) }).catch((e) => say(e.message, true));
+$("next").onclick = () => op("screen", { n: ((hi.pick || 0) + 1) % (hi.screens || 1) }).catch((e) => say(e.message, true));
+$("fit").onclick = () => { z = 1; px = py = 0; place(); };
+$("full").onclick = async () => {
+  const on = document.body.classList.toggle("full"); $("full").textContent = on ? "Exit" : "Full screen"; place();
+  if (!finger) { try { if (on) { await document.documentElement.requestFullscreen(); await navigator.keyboard?.lock?.(); } else if (document.fullscreenElement) await document.exitFullscreen(); } catch {} stage.focus(); }
+};
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !finger) { document.body.classList.remove("full"); $("full").textContent = "Full screen"; } });
+addEventListener("resize", place);
+
+/* ---------- Pro Tools and voice ---------- */
+let turn = 0, busy = false, task = "";
+function choose(text, options) {
+  const b = document.createElement("b"); b.textContent = text;
+  $("plan").replaceChildren(b, ...options.map(([t, fn, sun]) => { const x = document.createElement("button"); x.type = "button"; x.textContent = t; if (sun) x.className = "sun"; x.onclick = () => { $("plan").hidden = true; fn(); }; return x; })); $("plan").hidden = false;
+}
+async function run(steps, spoken = "", sure = false) {
+  if (busy) return say("Claude is still working. Press Stop first.", true);
+  const me = ++turn, what = steps.map(SL.name).join(", then "), care = steps.map((s) => SL.CAREFUL[s.k]).find(Boolean); $("plan").hidden = true;
+  if (care && !sure) { say("Please check this first."); return choose(`${what}? ${care}`, [["Yes, do it", () => run(steps, spoken, true), true], ["No", () => say("OK, I left it.")]]); }
+  say(what + "…");
+  try {
+    const r = await op("pt", { steps });
+    if (r.hand) return claude(spoken || what, [{ note: "The app did these itself: " + (r.ran.join(", ") || "nothing yet") + ". Still to do: " + r.left.join(", ") + "." + (r.why ? " It stopped because: " + r.why + "." : "") }], false, r.why);
+    if (me === turn) say("Sent: " + (r.ran?.join(", then ") || what));
+    if (spoken && $("words").value.trim() === spoken) $("words").value = "";
+  } catch (e) { if (me === turn) say(e.message, true); }
+}
+async function claude(text, past = [], allowed = false, why = "") {
+  task = text;
+  if (!hi.ai) {
+    say(why ? `I couldn't do that: ${why}.` : "That one isn't on my list.", true);
+    return choose("Claude can do it in Studio Remote.", [["Copy it and open Claude", () => { navigator.clipboard?.writeText(text).catch(() => {}); if (/^https:\/\/claude\.ai\//.test(hi.claude || "")) window.open(hi.claude, "_blank", "noopener"); }, true]]);
+  }
+  busy = true; say("Not on my list, so Claude is looking at the screen…");
+  choose("Claude is working", [["Stop", () => { busy = false; op("stop").catch(() => {}); say("Stopped. Say undo if you need to go back."); }]]);
+  op("claude", { task: text, past, allowed }).catch((e) => claudeSays({ bad: e.message }));
+}
+function claudeSays(m) {
+  if (!busy) return;
+  if (m.say) return say(String(m.say));
+  busy = false; $("plan").hidden = true;
+  const again = (a, yes) => () => claude(task, [...(m.past || []), { asked: m.ask, answer: a }], yes);
+  if (m.nokey) { hi.ai = false; return claude(task); }
+  if (m.done != null) { if ($("words").value.trim() === task) $("words").value = ""; return say("Done. " + m.done); }
+  if (m.ask) { say(m.risky ? "Please check this first." : "Claude has a question."); return choose(String(m.ask), [["Yes", again("yes, go ahead", true), true], ["No", m.risky ? () => say("OK, I left it.") : again("no", false)], ["Cancel", () => say("Cancelled.")]]); }
+  if (m.more) { say("Not finished yet."); return choose("Should Claude keep going?", [["Keep going", () => claude(task, m.past), true], ["Stop here", () => say("Stopped.")]]); }
+  say(String(m.bad || "That did not work."), true);
+}
+function command(text) { text = text.trim().slice(0, 500); if (!text) return; if (busy) return say("Claude is still working. Press Stop first.", true); const s = SL.parse(text); s ? run(s, text) : claude(text); }
+$("say").onsubmit = (e) => { e.preventDefault(); command($("words").value); };
+const k = (x, c = "") => { const b = document.createElement("button"); b.textContent = SL.PT[x].t; b.className = c; b.onclick = () => run([{ k: x }]); return b; };
+$("big").append(k("play", "play"), k("record", "rec"));
+$("keys").append(...["start", "end", "marker", "save", "undo", "redo", "loop", "click", "view", "solo", "mute", "arm"].map((x) => k(x)));
+const num = (x) => () => { const s = [{ k: x, n: Number($("num").value) }]; SL.valid(s) ? run(s) : say("Type a number first.", true); };
+$("goBar").onclick = num("bar"); $("goMark").onclick = num("goto"); $("go").onsubmit = (e) => { e.preventDefault(); num("bar")(); };
+const act = (a) => op("act", { actions: [a] }).then(() => true, (e) => { say(e.message, true); return false; });
+$("type").onsubmit = async (e) => { e.preventDefault(); const t = $("typed").value; if (t && await act({ a: "type", text: t }) && $("typed").value === t) $("typed").value = ""; };
+$("kEnter").onclick = () => act({ a: "key", k: "enter" }); $("kEsc").onclick = () => act({ a: "key", k: "escape" });
+
+/* Talk button: the phone turns speech into words. The studio sound goes quiet so it only hears you. */
+const Ear = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Ear && !/Electron/.test(navigator.userAgent)) {
+  let ear = null; $("talk").hidden = false; say("Press Talk, or use the mic on your keyboard.");
+  $("talk").onclick = () => {
+    if (ear) return ear.stop();
+    let words = "", failed = "";
+    ear = new Ear(); ear.lang = navigator.language || "en-US"; ear.interimResults = true; ear.continuous = false;
+    hush = true; mix(); try { navigator.audioSession.type = "play-and-record"; } catch {} $("talk").classList.add("hear"); $("talk").textContent = "Listening"; say("I'm listening…");
+    ear.onresult = (e) => { words = [...e.results].map((r) => r[0].transcript).join(" ").trim(); $("words").value = words; };
+    ear.onerror = (e) => { failed = e.error; };
+    ear.onend = () => { ear = null; hush = false; try { navigator.audioSession.type = "playback"; } catch {} mix(); v.play().catch(() => {}); $("talk").classList.remove("hear"); $("talk").textContent = "Talk"; if (words) command(words); else say(failed === "not-allowed" || failed === "service-not-allowed" ? "The phone blocked the mic. Use the mic on your keyboard." : "I didn't hear anything. Try again.", true); };
+    try { ear.start(); } catch { ear.onend(); }
+  };
+}
+begin();
+</script>
+</body>
+</html>
