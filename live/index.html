@@ -63,7 +63,7 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 <div id="bar">
 <button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="padOn" class="own touch" aria-pressed="true">Trackpad</button><button id="tap" class="own">Tap: Normal</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
 <button id="smooth" class="own" aria-pressed="false">Smoother</button><button id="next" class="own" hidden>Next screen</button><button id="swap" class="own pc" hidden aria-pressed="true">Ctrl works as ⌘</button><button id="fit" hidden>Fit</button><button id="full">Full screen</button></div>
-<div id="pad" hidden><div id="padTop" role="application" aria-label="Trackpad"><span>Slide to move. Tap to click.<br>Two fingers scroll or right click.<br>Three or four fingers: swipe between windows.</span></div><div id="padKeys"><button id="padL">Hold to drag</button><button id="padR">Right click</button></div><div id="padWin"><button id="winL" aria-label="Previous window">‹ Prev window</button><button id="winR" aria-label="Next window">Next window ›</button></div></div>
+<div id="pad" hidden><div id="padTop" role="application" aria-label="Trackpad"><span>Slide to move. Tap to click.<br>Two fingers scroll or right click.<br>Three or four fingers: swipe between windows.<br>Press and hold to grab a file.</span></div><div id="padKeys"><button id="padL" aria-pressed="false">Grab</button><button id="padR">Right click</button></div><div id="padWin"><button id="winL" aria-label="Previous window">‹ Prev window</button><button id="winR" aria-label="Next window">Next window ›</button></div></div>
 <div id="panel">
 <div class="own" style="display:grid;gap:12px">
 <form id="say"><input id="words" autocomplete="off" enterkeyhint="send" aria-label="Say or type a command" placeholder="Mute the kick"><button type="button" id="talk" hidden>Talk</button><button class="sun">Send</button></form>
@@ -766,7 +766,7 @@ async function hello() {
   n = Link.newId(); const ice = []; let ready = false;
   const retry = (why) => { if (turn !== mine) return; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
   const gone = "Your computer is not answering. Check that it is on, awake, and that Studio Live is open.";
-  locked = false; down = null; queued = null; padDrag = false; hi.sure = false; // nothing stays pressed from the last connection
+  locked = false; down = null; queued = null; grabbed(false); hi.sure = false; // nothing stays pressed from the last connection
   const p = pc = new RTCPeerConnection(Link.ICE), all = new MediaStream(), w = wire = new Link.Wire(Link.newId());
   p.addTransceiver("video", { direction: "recvonly" }); p.addTransceiver("audio", { direction: "recvonly" });
   ctl = p.createDataChannel("ctl"); ctl.onmessage = heard;
@@ -896,7 +896,7 @@ const mods = (e) => { const c = swapped() ? e.metaKey : e.ctrlKey, m = swapped()
 let queued = null, cur = { x: 500, y: 500 };
 const move = (q) => { if (!queued) requestAnimationFrame(() => { const x = queued; queued = null; if (x) raw(x, true); }); queued = { k: "move", ...q }; };
 const press = (p, right, m = []) => { queued = null; cur = { x: p.x, y: p.y }; down = { right, x: p.x, y: p.y, mods: m }; raw({ k: "down", x: p.x, y: p.y, right, mods: m }); };
-function release(p) { if (!down) return; const d = down; down = null; queued = null; raw({ k: "up", x: p?.x ?? d.x, y: p?.y ?? d.y, right: d.right, mods: d.mods }); $("hold").hidden = true; }
+function release(p) { if (!down) return; const d = down; down = null; queued = null; raw({ k: "up", x: p?.x ?? d.x, y: p?.y ?? d.y, right: d.right, mods: d.mods }); $("hold").hidden = true; if (padDrag) grabbed(false); }
 
 const touches = new Map(); let g = null, pinch = null;
 stage.addEventListener("pointerdown", (e) => {
@@ -905,9 +905,10 @@ stage.addEventListener("pointerdown", (e) => {
   const p = at(e);
   if (e.pointerType === "mouse") { e.preventDefault(); if (p.in && (e.button === 0 || e.button === 2)) press(p, e.button === 2, [...new Set([...mods(e), ...(e.button ? [] : tapMods())])]); return; }
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (touches.size === 2) { clearTimeout(g?.t); release(); g = null; const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z, px, py }; return; }
+  if (touches.size === 2) { clearTimeout(g?.t); if (!padDrag) release(); g = null; const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z, px, py }; return; }
   if (touches.size > 2) return;
-  g = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, p, mode: "wait" };
+  g = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, p, mode: padDrag ? "carry" : "wait" };
+  if (padDrag) return; // the trackpad is holding something: touch the picture to take it there
   const grab = () => { if (!g || !p.in) return; g.mode = "drag"; press(p, false, dragMods()); const r = stage.getBoundingClientRect(); $("hold").style.left = g.x - r.left + "px"; $("hold").style.top = g.y - r.top + "px"; $("hold").hidden = false; navigator.vibrate?.(15); };
   if ($("drag").ariaPressed === "true" || tapMode === "fine") grab(); else g.t = setTimeout(grab, 380);
 });
@@ -922,7 +923,8 @@ stage.addEventListener("pointermove", (e) => {
   }
   if (!g) return;
   const dx = e.clientX - g.lx, dy = e.clientY - g.ly;
-  if (g.mode === "drag") { const p = at(e); move({ x: p.x, y: p.y, mods: dragMods() }); if (down) Object.assign(down, { x: p.x, y: p.y }); const r = stage.getBoundingClientRect(); $("hold").style.left = e.clientX - r.left + "px"; $("hold").style.top = e.clientY - r.top + "px"; }
+  if (g.mode === "carry") { if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > 9) g.go = true; if (g.go) carryTo(at(e)); }
+  else if (g.mode === "drag") { const p = at(e); move({ x: p.x, y: p.y, mods: dragMods() }); if (down) Object.assign(down, { x: p.x, y: p.y }); const r = stage.getBoundingClientRect(); $("hold").style.left = e.clientX - r.left + "px"; $("hold").style.top = e.clientY - r.top + "px"; }
   else {
     if (g.mode === "wait" && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 9) { clearTimeout(g.t); g.mode = z > 1 ? "pan" : "scroll"; if (g.mode === "scroll") { cur = { x: g.p.x, y: g.p.y }; raw({ k: "move", ...cur }); } }
     if (g.mode === "pan") { px += dx; py += dy; place(); }
@@ -935,6 +937,7 @@ function lift(e) {
   touches.delete(e.pointerId); if (touches.size < 2) pinch = null;
   if (!g) return; clearTimeout(g.t);
   if (g.mode === "drag") release(at(e));
+  else if (g.mode === "carry") { if (e.type === "pointerup" && g.p.in) carryTo(at(e)); }
   else if (g.mode === "wait" && e.type === "pointerup" && g.p.in) {
     const now = Date.now(); let p = g.p;
     if (now - lastTap.t < 420 && Math.hypot(g.x - lastTap.cx, g.y - lastTap.cy) < 32) p = lastTap.p; // a double tap lands on one spot
@@ -956,7 +959,7 @@ addEventListener("keydown", keyed, true); addEventListener("keyup", keyed, true)
 addEventListener("blur", () => release());
 
 /* ---------- trackpad: moves the computer's mouse from where it last was ---------- */
-const padTop = $("padTop"), fingers = new Map(); let t1 = null, two = null, many = null, lastPadTap = 0, padDrag = false, curT, seenPad = store.get("sl-pad") !== "off";
+const padTop = $("padTop"), fingers = new Map(); let t1 = null, two = null, many = null, lastPadTap = 0, padDrag = false, lock = false, holdT, padLAt = 0, carried = false, curT, seenPad = store.get("sl-pad") !== "off";
 function showPad() { const can = finger && link?.role === "o"; $("pad").hidden = !(can && seenPad); $("padOn").ariaPressed = String(seenPad); place(); }
 $("padOn").onclick = () => { seenPad = !seenPad; store.set("sl-pad", seenPad ? "on" : "off"); showPad(); };
 function showCur() {
@@ -975,52 +978,88 @@ function slide(dx, dy, ms) {
   move({ ...cur, mods: down ? down.mods : [] }); if (down) Object.assign(down, cur); showCur();
 }
 const padClick = (right) => { if (down) return; press(cur, right, right ? [] : tapMods()); release(cur); showCur(); };
-const endDrag = () => { if (padDrag) { padDrag = false; release(cur); } padTop.classList.remove("drag"); };
-const startDrag = () => { if (padDrag || down) return; padDrag = true; press(cur, false, dragMods()); padTop.classList.add("drag"); showCur(); };
+// Holding something: the mouse button stays down on the computer until you let go.
+const HOLDING = "Holding it. Slide to move it, two fingers scroll, three fingers change window.";
+function grabbed(on) { padDrag = on; if (!on) lock = false; carried = false; padTop.classList.toggle("drag", on); $("padL").textContent = on ? "Drop it" : "Grab"; $("padL").ariaPressed = String(on); $("padL").classList.toggle("on", on); }
+const endDrag = () => { if (padDrag) { grabbed(false); release(cur); say("Dropped."); } };
+const startDrag = () => {
+  if (padDrag || down) return;
+  if (!control || !hi.control || ctl?.readyState !== "open") return say(!control ? "Turn on Control first." : hi.control ? "Not connected yet." : "Control is turned off on the computer.", true);
+  grabbed(true); press(cur, false, dragMods()); showCur(); navigator.vibrate?.(15); say(HOLDING);
+};
+function carryTo(p) { if (!padDrag) return; carried = true; cur = { x: Math.min(999.5, p.x), y: Math.min(999.5, p.y) }; move({ ...cur, mods: down ? down.mods : [] }); if (down) Object.assign(down, cur); showCur(); }
 // Same as a four-finger swipe on the Mac: Control + arrow goes to the full-screen app or desktop next door.
 let hopping = Promise.resolve();
 const hop = (way) => {
   if (!control || !hi.control) return say(control ? "Control is turned off on the computer." : "Turn on Control first.", true);
-  hopping = hopping.then(() => act({ a: "key", k: way > 0 ? "right" : "left", mods: ["control"] })).then((ok) => { if (ok) say(way > 0 ? "Next window." : "Previous window."); });
+  hopping = hopping.then(() => act({ a: "key", k: way > 0 ? "right" : "left", mods: ["control"] })).then((ok) => {
+    if (!ok) return; say((way > 0 ? "Next window." : "Previous window.") + (padDrag ? " Still holding it." : ""));
+    if (padDrag) for (const t of [350, 900]) setTimeout(() => { if (padDrag && down) raw({ k: "move", ...cur, mods: down.mods }); }, t); // tells the new window that something is over it
+  });
 };
 $("winL").onclick = () => hop(-1); $("winR").onclick = () => hop(1);
 padTop.addEventListener("pointerdown", (e) => {
   e.preventDefault(); padTop.setPointerCapture(e.pointerId); padTop.classList.add("on");
   if (!control || !hi.control) say(control ? "Control is turned off on the computer." : "Turn on Control first.", true);
-  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (fingers.size === 1) { t1 = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, was: e.timeStamp, far: 0, again: e.timeStamp - lastPadTap < 300 }; two = null; }
-  else if (fingers.size === 2 && t1 && !padDrag) two = { at: t1.at, far: t1.far };
-  else if (fingers.size >= 3 && !padDrag) { many ||= { x: 0, y: 0, done: false }; t1 = two = null; }
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, far: 0 });
+  clearTimeout(holdT);
+  if (fingers.size === 1) {
+    t1 = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, was: e.timeStamp, far: 0, again: e.timeStamp - lastPadTap < 300 }; two = many = null;
+    if (!padDrag) holdT = setTimeout(() => { if (fingers.size === 1 && t1 && t1.far < 4) { startDrag(); t1.held = true; } }, 480); // press and hold: grab
+  }
+  else if (fingers.size === 2 && t1) { two = { at: t1.at, far: t1.far, how: padDrag ? "" : "scroll" }; for (const f of fingers.values()) f.far = 0; }
+  else if (fingers.size >= 3) { many ||= { x: 0, y: 0, done: false }; t1 = two = null; }
 });
 padTop.addEventListener("pointermove", (e) => {
   const f = fingers.get(e.pointerId); if (!f) return;
-  const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY;
+  const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY; f.far += Math.hypot(dx, dy);
   if (many) { // fingers left: next window, fingers right: the one before. Once per swipe.
     many.x += dx / Math.max(3, fingers.size); many.y += dy / Math.max(3, fingers.size);
     if (!many.done && Math.abs(many.x) > 28 && Math.abs(many.x) > 1.5 * Math.abs(many.y)) { many.done = true; hop(many.x < 0 ? 1 : -1); }
     return;
   }
-  if (two) { two.far += Math.hypot(dx, dy); if (two.far > 8) raw({ k: "wheel", dx: Math.round(-dx * 2.2), dy: Math.round(-dy * 2.2) }, true); return; }
+  if (two) {
+    two.far += Math.hypot(dx, dy);
+    // While holding: one finger still and one sliding moves the file. Both sliding together scrolls.
+    if (!two.how) { const l = [...fingers.values()].map((x) => x.far); if (Math.max(...l) < 14) return; two.how = Math.min(...l) < 0.3 * Math.max(...l) ? "carry" : "scroll"; two.was = e.timeStamp - 16; }
+    if (two.how === "carry") { carried = true; const ms = e.timeStamp - two.was; two.was = e.timeStamp; if (Math.hypot(dx, dy) > 0) slide(dx, dy, ms); }
+    else if (two.far > 8) { carried = true; raw({ k: "wheel", dx: Math.round(-dx * 2.2), dy: Math.round(-dy * 2.2) }, true); }
+    return;
+  }
   if (!t1 || e.pointerId !== t1.id) return;
   t1.far += Math.hypot(dx, dy); const ms = e.timeStamp - t1.was; t1.was = e.timeStamp;
   if (t1.far < 4 && !padDrag) return; // a still finger is a tap
+  clearTimeout(holdT);
   if (t1.again && !down) startDrag(); // tap, then touch and slide: drag
+  if (padDrag) carried = true;
   slide(dx, dy, ms);
 });
 function padUp(e) {
   if (!fingers.delete(e.pointerId)) return;
-  if (fingers.size) return;
+  clearTimeout(holdT);
+  if (fingers.size) { // still holding with one finger: that finger carries on
+    if (padDrag && fingers.size === 1) { const [id, f] = [...fingers][0]; t1 = { id, x: f.x, y: f.y, at: -1e9, was: e.timeStamp, far: 9 }; two = many = null; }
+    return;
+  }
   padTop.classList.remove("on");
   const quick = t1 && e.type === "pointerup" && e.timeStamp - t1.at < 320;
-  if (two) { if (quick && two.far <= 8) padClick(true); }
-  else if (padDrag) { if (!$("padL").classList.contains("on")) endDrag(); }
+  if (padDrag) { if (!lock && !padLAt) endDrag(); else { queued = null; raw({ k: "move", ...cur, mods: down ? down.mods : [] }); } }
+  else if (two) { if (quick && two.far <= 8) padClick(true); }
   else if (quick && t1.far < 6) { padClick(false); lastPadTap = e.timeStamp; }
   else if (t1?.far >= 4) { queued = null; raw({ k: "move", ...cur, mods: [] }); } // the last spot always arrives
   t1 = two = many = null;
 }
 for (const n of ["pointerup", "pointercancel"]) padTop.addEventListener(n, padUp);
-$("padL").addEventListener("pointerdown", (e) => { e.preventDefault(); $("padL").setPointerCapture(e.pointerId); $("padL").classList.add("on"); startDrag(); });
-for (const n of ["pointerup", "pointercancel"]) $("padL").addEventListener(n, () => { $("padL").classList.remove("on"); endDrag(); });
+// Grab: tap it to keep holding with no fingers down, tap again to drop. Or hold it and slide with another finger.
+$("padL").addEventListener("pointerdown", (e) => {
+  e.preventDefault(); $("padL").setPointerCapture(e.pointerId);
+  if (padDrag) return endDrag();
+  startDrag(); if (padDrag) padLAt = e.timeStamp;
+});
+for (const n of ["pointerup", "pointercancel"]) $("padL").addEventListener(n, (e) => {
+  if (!padLAt) return; const tap = n === "pointerup" && e.timeStamp - padLAt < 400 && !carried; padLAt = 0;
+  if (tap && padDrag) lock = true; else endDrag();
+});
 $("padR").onclick = () => padClick(true); $("pad").addEventListener("contextmenu", (e) => e.preventDefault());
 
 /* ---------- what a tap does: holds keys for you, the Pro Tools way ---------- */
@@ -1086,7 +1125,7 @@ function claudeSays(m) {
   if (m.more) { say("Not finished yet."); return choose("Should Claude keep going?", [["Keep going", () => claude(task, m.past), true], ["Stop here", () => say("Stopped.")]]); }
   say(String(m.bad || "That did not work."), true);
 }
-function command(text) { text = text.trim().slice(0, 500); if (!text) return; const w = text.toLowerCase().replace(/[^a-z ]/g, "").trim().match(/^(?:(?:go|switch|swipe)(?: to)? )?(?:the )?(next|previous|prev|last) (?:window|desktop|screen|space)$/); if (w && !busy) { $("words").value = ""; return hop(w[1] === "next" ? 1 : -1); } if (busy) return say("Claude is still working. Press Stop first.", true); const s = SL.parse(text); s ? run(s, text) : claude(text); }
+function command(text) { text = text.trim().slice(0, 500); if (!text) return; const w = text.toLowerCase().replace(/[^a-z ]/g, "").trim().match(/^(?:(?:go|switch|swipe)(?: to)? )?(?:the )?(next|previous|prev|last) (?:window|desktop|screen|space)$/); if (w && !busy) { $("words").value = ""; return hop(w[1] === "next" ? 1 : -1); } const h = text.toLowerCase().replace(/[^a-z ]/g, "").trim().match(/^(grab|pick up|drop|let go(?: of)?)(?: (?:it|this|that|the file|file))?$/); if (h && !busy) { $("words").value = ""; if (/^(grab|pick)/.test(h[1])) { startDrag(); lock = padDrag; } else endDrag(); return; } if (busy) return say("Claude is still working. Press Stop first.", true); const s = SL.parse(text); s ? run(s, text) : claude(text); }
 $("say").onsubmit = (e) => { e.preventDefault(); command($("words").value); };
 const k = (x, c = "") => { const b = document.createElement("button"); b.textContent = SL.PT[x].t; b.className = c; b.onclick = () => run([{ k: x }]); return b; };
 $("big").append(k("play", "play"), k("record", "rec"));
