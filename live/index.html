@@ -28,6 +28,10 @@ input{background:#fff;color:var(--dark);padding:0 14px;width:100%}input::placeho
 #dot{width:9px;height:9px;border-radius:50%;background:#a99bf0}#dot.on{background:#4be38a}#dot.off{background:var(--rec)}
 #hold{position:absolute;width:64px;height:64px;margin:-32px;border:3px solid var(--sun);border-radius:50%;pointer-events:none}
 #bar{display:flex;gap:6px;padding:8px;background:var(--card);overflow-x:auto;flex:none}#bar button{flex:1 0 auto;font-size:14px;min-height:42px;padding:0 11px}
+#pad{flex:none;background:var(--card);padding:0 8px 10px;display:grid;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#padTop{height:132px;border-radius:16px;background:#2b2736;display:grid;place-content:center;text-align:center;color:#a79fc4;font-size:14px;touch-action:none}#padTop.on{background:#383246}#padTop.drag{box-shadow:inset 0 0 0 3px var(--sun)}#padTop span{pointer-events:none}
+#padKeys{display:grid;grid-template-columns:2fr 1fr;gap:6px}#padKeys button{min-height:44px;background:#383246;touch-action:none}#padKeys button.on{background:var(--sun);color:var(--dark)}
+#cur{position:absolute;width:34px;height:34px;margin:-17px;border:3px solid var(--sun);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .5s}#cur.on{opacity:1;transition:none}
 #panel{flex:1;overflow-y:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
 form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-template-columns:1fr auto auto auto}#type button{font-size:14px;padding:0 11px}
 #note{margin:0;min-height:24px;color:var(--soft)}#note.bad{color:var(--sun)}
@@ -40,9 +44,9 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 #lock{display:grid;justify-items:center;gap:12px}#lock input{width:210px;text-align:center;font-size:28px;letter-spacing:.25em;min-height:60px}
 #tap.on{background:var(--sun);color:var(--dark)}
 #talk.hear{background:var(--rec);color:#2b0704}
-.full #stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}.full #bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#17151dcc;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.full #panel{display:none}
-@media(orientation:landscape) and (max-height:520px){#stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}#bar{position:fixed;left:env(safe-area-inset-left);bottom:0;z-index:2;background:#17151dcc;border-radius:0 14px 0 0}#panel{display:none}}
-@media(min-width:900px) and (min-height:521px){body{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#stage{flex:1 1 calc(100% - 340px);height:calc(100% - 58px);max-height:none;aspect-ratio:auto}#panel{flex:0 0 340px;height:calc(100% - 58px)}#bar{order:3;flex:1 0 100%;height:58px;justify-content:center}#bar button{flex:none}
+.full #stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}.full #bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#17151dcc;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.full #panel{display:none}.full #pad{position:fixed;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));width:min(230px,46vw);z-index:2;background:#17151db0;border-radius:18px;padding:6px}.full #padTop{height:120px;background:#2b2736b0}.full #padTop span{display:none}.full #padKeys{grid-template-columns:1fr 1fr}.full #padKeys button{padding:0 4px;font-size:14px}
+@media(orientation:landscape) and (max-height:520px){#stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}#bar{position:fixed;left:env(safe-area-inset-left);bottom:0;z-index:2;background:#17151dcc;border-radius:0 14px 0 0}#panel{display:none}#padKeys{grid-template-columns:1fr 1fr}#padKeys button{padding:0 4px;font-size:14px}#padTop span{display:none}#pad{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(68px + env(safe-area-inset-bottom));width:230px;z-index:2;background:#17151db0;border-radius:18px;padding:6px}#padTop{height:120px;background:#2b2736b0}}
+@media(min-width:900px) and (min-height:521px){#pad{position:fixed;right:352px;bottom:70px;width:280px;z-index:2;background:#17151dd0;border-radius:18px;padding:6px}#padTop{height:170px}body{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#stage{flex:1 1 calc(100% - 340px);height:calc(100% - 58px);max-height:none;aspect-ratio:auto}#panel{flex:0 0 340px;height:calc(100% - 58px)}#bar{order:3;flex:1 0 100%;height:58px;justify-content:center}#bar button{flex:none}
 .full #stage{height:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #sheet,.sheet{position:fixed;inset:0;z-index:5;background:#0009;display:grid;align-items:end;justify-items:center}#sheet>div,.sheet>div{background:var(--card);width:min(520px,100%);max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px}
@@ -54,11 +58,12 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 </head>
 <body>
 <div id="stage" tabindex="0" aria-label="Live screen"><video id="v" playsinline autoplay muted></video>
-<div id="info"><span id="dot"></span><span id="state">Connecting…</span></div><div id="hold" hidden></div>
+<div id="info"><span id="dot"></span><span id="state">Connecting…</span></div><div id="hold" hidden></div><div id="cur"></div>
 <div id="cover"><p id="msg">Connecting to your computer…</p><button id="start" class="sun" hidden>Start with sound</button><form id="lock" hidden style="grid-template-columns:1fr"><input id="code" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="Passcode" placeholder="••••••"><button class="sun">Unlock</button></form><form id="paste" hidden style="grid-template-columns:1fr auto;width:min(420px,86vw)"><input id="link" placeholder="Paste your link" autocomplete="off"><button class="sun">Open</button></form></div></div>
 <div id="bar">
-<button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="tap" class="own">Tap: Normal</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
+<button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="padOn" class="own touch" aria-pressed="true">Trackpad</button><button id="tap" class="own">Tap: Normal</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
 <button id="smooth" class="own" aria-pressed="false">Smoother</button><button id="next" class="own" hidden>Next screen</button><button id="swap" class="own pc" hidden aria-pressed="true">Ctrl works as ⌘</button><button id="fit" hidden>Fit</button><button id="full">Full screen</button></div>
+<div id="pad" hidden><div id="padTop" role="application" aria-label="Trackpad"><span>Slide to move. Tap to click.<br>Two fingers scroll or right click.</span></div><div id="padKeys"><button id="padL">Hold to drag</button><button id="padR">Right click</button></div></div>
 <div id="panel">
 <div class="own" style="display:grid;gap:12px">
 <form id="say"><input id="words" autocomplete="off" enterkeyhint="send" aria-label="Say or type a command" placeholder="Mute the kick"><button type="button" id="talk" hidden>Talk</button><button class="sun">Send</button></form>
@@ -750,6 +755,7 @@ async function begin() {
   document.querySelectorAll(".own").forEach((e) => { if (link.role !== "o") e.hidden = true; });
   $("guest").hidden = link.role === "o";
   document.querySelectorAll(".touch").forEach((e) => { if (!finger) e.hidden = true; });
+  showPad();
   $("swap").hidden = link.role !== "o" || onMac || finger;
   hello();
 }
@@ -884,9 +890,9 @@ function at(e) {
 }
 const swapped = () => !$("swap").hidden && $("swap").ariaPressed === "true";
 const mods = (e) => { const c = swapped() ? e.metaKey : e.ctrlKey, m = swapped() ? e.ctrlKey : e.metaKey; return [e.shiftKey && "shift", c && "control", e.altKey && "option", m && "command"].filter(Boolean); };
-let queued = null;
+let queued = null, cur = { x: 500, y: 500 };
 const move = (q) => { if (!queued) requestAnimationFrame(() => { const x = queued; queued = null; if (x) raw(x, true); }); queued = { k: "move", ...q }; };
-const press = (p, right, m = []) => { queued = null; down = { right, x: p.x, y: p.y, mods: m }; raw({ k: "down", x: p.x, y: p.y, right, mods: m }); };
+const press = (p, right, m = []) => { queued = null; cur = { x: p.x, y: p.y }; down = { right, x: p.x, y: p.y, mods: m }; raw({ k: "down", x: p.x, y: p.y, right, mods: m }); };
 function release(p) { if (!down) return; const d = down; down = null; queued = null; raw({ k: "up", x: p?.x ?? d.x, y: p?.y ?? d.y, right: d.right, mods: d.mods }); $("hold").hidden = true; }
 
 const touches = new Map(); let g = null, pinch = null;
@@ -915,7 +921,7 @@ stage.addEventListener("pointermove", (e) => {
   const dx = e.clientX - g.lx, dy = e.clientY - g.ly;
   if (g.mode === "drag") { const p = at(e); move({ x: p.x, y: p.y, mods: dragMods() }); if (down) Object.assign(down, { x: p.x, y: p.y }); const r = stage.getBoundingClientRect(); $("hold").style.left = e.clientX - r.left + "px"; $("hold").style.top = e.clientY - r.top + "px"; }
   else {
-    if (g.mode === "wait" && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 9) { clearTimeout(g.t); g.mode = z > 1 ? "pan" : "scroll"; if (g.mode === "scroll") raw({ k: "move", x: g.p.x, y: g.p.y }); }
+    if (g.mode === "wait" && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 9) { clearTimeout(g.t); g.mode = z > 1 ? "pan" : "scroll"; if (g.mode === "scroll") { cur = { x: g.p.x, y: g.p.y }; raw({ k: "move", ...cur }); } }
     if (g.mode === "pan") { px += dx; py += dy; place(); }
     if (g.mode === "scroll") raw({ k: "wheel", dx: -dx * 2.5, dy: -dy * 2.5 }, true);
   }
@@ -945,6 +951,61 @@ function keyed(e) {
 }
 addEventListener("keydown", keyed, true); addEventListener("keyup", keyed, true);
 addEventListener("blur", () => release());
+
+/* ---------- trackpad: moves the computer's mouse from where it last was ---------- */
+const padTop = $("padTop"), fingers = new Map(); let t1 = null, two = null, lastPadTap = 0, padDrag = false, curT, seenPad = store.get("sl-pad") !== "off";
+function showPad() { const can = finger && link?.role === "o"; $("pad").hidden = !(can && seenPad); $("padOn").ariaPressed = String(seenPad); place(); }
+$("padOn").onclick = () => { seenPad = !seenPad; store.set("sl-pad", seenPad ? "on" : "off"); showPad(); };
+function showCur() {
+  const spot = () => { const b = v.getBoundingClientRect(), a = (v.videoWidth || 16) / (v.videoHeight || 10); let w = b.width, h = b.height; if (w / h > a) w = h * a; else h = w / a; return { x: b.left + (b.width - w) / 2 + w * cur.x / 1000, y: b.top + (b.height - h) / 2 + h * cur.y / 1000 }; };
+  const r = stage.getBoundingClientRect(); let c = spot();
+  if (z > 1) { // when zoomed in, the picture follows the mouse
+    const m = Math.min(60, r.width / 5, r.height / 5), dx = c.x < r.left + m ? r.left + m - c.x : c.x > r.right - m ? r.right - m - c.x : 0, dy = c.y < r.top + m ? r.top + m - c.y : c.y > r.bottom - m ? r.bottom - m - c.y : 0;
+    if (dx || dy) { px += dx; py += dy; place(); c = spot(); }
+  }
+  $("cur").style.left = c.x - r.left + "px"; $("cur").style.top = c.y - r.top + "px"; $("cur").classList.add("on"); clearTimeout(curT); curT = setTimeout(() => $("cur").classList.remove("on"), 900);
+}
+// Slow fingers move in small steps, fast ones go far, like a real trackpad.
+function slide(dx, dy, ms) {
+  const speed = Math.hypot(dx, dy) / Math.max(ms, 1), g = tapMode === "fine" ? 0.45 : 1 + Math.min(4, speed * 3), wide = 1500, tall = wide * (v.videoHeight || 10) / (v.videoWidth || 16), keep = (n) => Math.max(0, Math.min(999.5, n));
+  cur = { x: keep(cur.x + dx * g / wide * 1000), y: keep(cur.y + dy * g / tall * 1000) };
+  move({ ...cur, mods: down ? down.mods : [] }); if (down) Object.assign(down, cur); showCur();
+}
+const padClick = (right) => { if (down) return; press(cur, right, right ? [] : tapMods()); release(cur); showCur(); };
+const endDrag = () => { if (padDrag) { padDrag = false; release(cur); } padTop.classList.remove("drag"); };
+const startDrag = () => { if (padDrag || down) return; padDrag = true; press(cur, false, dragMods()); padTop.classList.add("drag"); showCur(); };
+padTop.addEventListener("pointerdown", (e) => {
+  e.preventDefault(); padTop.setPointerCapture(e.pointerId); padTop.classList.add("on");
+  if (!control || !hi.control) say(control ? "Control is turned off on the computer." : "Turn on Control first.", true);
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (fingers.size === 1) { t1 = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, was: e.timeStamp, far: 0, again: e.timeStamp - lastPadTap < 300 }; two = null; }
+  else if (fingers.size === 2 && t1 && !padDrag) two = { at: t1.at, far: t1.far };
+});
+padTop.addEventListener("pointermove", (e) => {
+  const f = fingers.get(e.pointerId); if (!f) return;
+  const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY;
+  if (two) { two.far += Math.hypot(dx, dy); if (two.far > 8) raw({ k: "wheel", dx: Math.round(-dx * 2.2), dy: Math.round(-dy * 2.2) }, true); return; }
+  if (!t1 || e.pointerId !== t1.id) return;
+  t1.far += Math.hypot(dx, dy); const ms = e.timeStamp - t1.was; t1.was = e.timeStamp;
+  if (t1.far < 4 && !padDrag) return; // a still finger is a tap
+  if (t1.again && !down) startDrag(); // tap, then touch and slide: drag
+  slide(dx, dy, ms);
+});
+function padUp(e) {
+  if (!fingers.delete(e.pointerId)) return;
+  if (fingers.size) return;
+  padTop.classList.remove("on");
+  const quick = t1 && e.type === "pointerup" && e.timeStamp - t1.at < 320;
+  if (two) { if (quick && two.far <= 8) padClick(true); }
+  else if (padDrag) { if (!$("padL").classList.contains("on")) endDrag(); }
+  else if (quick && t1.far < 6) { padClick(false); lastPadTap = e.timeStamp; }
+  else if (t1?.far >= 4) { queued = null; raw({ k: "move", ...cur, mods: [] }); } // the last spot always arrives
+  t1 = two = null;
+}
+for (const n of ["pointerup", "pointercancel"]) padTop.addEventListener(n, padUp);
+$("padL").addEventListener("pointerdown", (e) => { e.preventDefault(); $("padL").setPointerCapture(e.pointerId); $("padL").classList.add("on"); startDrag(); });
+for (const n of ["pointerup", "pointercancel"]) $("padL").addEventListener(n, () => { $("padL").classList.remove("on"); endDrag(); });
+$("padR").onclick = () => padClick(true); $("pad").addEventListener("contextmenu", (e) => e.preventDefault());
 
 /* ---------- what a tap does: holds keys for you, the Pro Tools way ---------- */
 const TAPS = { normal: ["Normal", "Just a click."], fine: ["Fine faders", "Your finger drags right away, in tiny steps.", [], ["command"]], bypass: ["Bypass plug-in", "Tap an insert or a send to turn it on or off.", ["command"]], below: ["Bypass this + below", "Tap an insert: it and everything under it.", ["control"]], off: ["Make inactive", "Tap an insert or a send. Saves CPU.", ["command", "control"]], reset: ["Back to zero", "Tap a fader, pan or plug-in knob.", ["option"]], safe: ["Solo safe", "Tap a track's S. Also makes R record safe.", ["command"]], all: ["All tracks", "Tap S, M or R to change every track.", ["option"]], picked: ["All picked tracks", "Same, but only for selected tracks.", ["option", "shift"]], keep: ["Add to selection", "Tap more tracks, or open more plug-ins side by side.", ["shift"]] };
