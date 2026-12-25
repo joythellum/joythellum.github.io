@@ -766,7 +766,7 @@ async function hello() {
   n = Link.newId(); const ice = []; let ready = false;
   const retry = (why) => { if (turn !== mine) return; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
   const gone = "Your computer is not answering. Check that it is on, awake, and that Studio Live is open.";
-  locked = false;
+  locked = false; down = null; queued = null; padDrag = false; hi.sure = false; // nothing stays pressed from the last connection
   const p = pc = new RTCPeerConnection(Link.ICE), all = new MediaStream(), w = wire = new Link.Wire(Link.newId());
   p.addTransceiver("video", { direction: "recvonly" }); p.addTransceiver("audio", { direction: "recvonly" });
   ctl = p.createDataChannel("ctl"); ctl.onmessage = heard;
@@ -805,8 +805,11 @@ function live() {
 }
 /* ---------- passcode: checked by the computer, kept only while this page is open ---------- */
 function askCode(why) { locked = true; hi = {}; status("", "Locked"); cover(why || "Type your passcode"); $("lock").hidden = false; $("code").value = ""; $("code").focus(); }
+let sending = null;
 async function sendCode() {
-  let r; try { r = await op("code", { code }); } catch (e) { return askCode(e.message); }
+  const line = pc; if (sending === line) return; sending = line; // once for each connection
+  let r; try { r = await op("code", { code }); } catch (e) { if (sending === line) sending = null; return line === pc && !hi.sure ? askCode(e.message) : undefined; }
+  if (sending === line) sending = null; if (line !== pc) return;
   if (r.ok) { locked = false; $("code").blur(); return cover("Opening…"); }
   code = "";
   askCode(r.wait ? `Too many wrong tries. Try again in ${r.wait > 90 ? Math.ceil(r.wait / 60) + " minutes" : r.wait + " seconds"}.` : `That's not it. ${r.left} ${r.left === 1 ? "try" : "tries"} left.`);
@@ -873,7 +876,7 @@ function heard(e) {
   let m; try { m = JSON.parse(e.data); } catch { return; }
   if (m.i) return open.get(m.i)?.(m);
   if (m.lock) return code ? sendCode() : askCode();
-  if (m.hi) { const first = !hi.name; hi = m.hi; if (first && pc?.connectionState === "connected") live(); if (hi.why) { cover(String(hi.why)); return status("off", "No picture"); } if (heard.for !== pc) { heard.for = pc; live24 = false; setSound(mode); } if (hi.guest) return; $("next").hidden = !(hi.screens > 1); if (!hi.control) say("Control is turned off on the computer.", true); else if (!hi.mac) say("You can watch and listen. Control works when the computer is a Mac.", true); else if (!hi.sound) say("Picture only: this computer is not sharing its sound.", true); }
+  if (m.hi) { const first = !hi.name; hi = m.hi; hi.sure = true; if (first && pc?.connectionState === "connected") live(); if (hi.why) { cover(String(hi.why)); return status("off", "No picture"); } if (heard.for !== pc) { heard.for = pc; live24 = false; setSound(mode); } if (hi.guest) return; $("next").hidden = !(hi.screens > 1); if (!hi.control) say("Control is turned off on the computer.", true); else if (!hi.mac) say("You can watch and listen. Control works when the computer is a Mac.", true); else if (!hi.sound) say("Picture only: this computer is not sharing its sound.", true); }
   if (m.ai) claudeSays(m.ai);
   if (m.slow) { setSound("high", false); say("Your connection is too slow for lossless, so I switched to High.", true); }
 }
