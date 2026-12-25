@@ -30,7 +30,7 @@ input{background:#fff;color:var(--dark);padding:0 14px;width:100%}input::placeho
 #bar{display:flex;gap:6px;padding:8px;background:var(--card);overflow-x:auto;flex:none}#bar button{flex:1 0 auto;font-size:14px;min-height:42px;padding:0 11px}
 #pad{flex:none;background:var(--card);padding:0 8px 10px;display:grid;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #padTop{height:132px;border-radius:16px;background:#2b2736;display:grid;place-content:center;text-align:center;color:#a79fc4;font-size:14px;touch-action:none}#padTop.on{background:#383246}#padTop.drag{box-shadow:inset 0 0 0 3px var(--sun)}#padTop span{pointer-events:none}
-#padKeys{display:grid;grid-template-columns:2fr 1fr;gap:6px}#padKeys button{min-height:44px;background:#383246;touch-action:none}#padKeys button.on{background:var(--sun);color:var(--dark)}
+#padKeys{display:grid;grid-template-columns:2fr 1fr;gap:6px}#padKeys button{min-height:44px;background:#383246;touch-action:none}#padWin{display:grid;grid-template-columns:1fr 1fr;gap:6px}#padWin button{min-height:44px;padding:0 2px;font-size:13px;white-space:nowrap;background:#383246;touch-action:manipulation}#padKeys button.on{background:var(--sun);color:var(--dark)}
 #cur{position:absolute;width:34px;height:34px;margin:-17px;border:3px solid var(--sun);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .5s}#cur.on{opacity:1;transition:none}
 #panel{flex:1;overflow-y:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
 form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-template-columns:1fr auto auto auto}#type button{font-size:14px;padding:0 11px}
@@ -63,7 +63,7 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 <div id="bar">
 <button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="padOn" class="own touch" aria-pressed="true">Trackpad</button><button id="tap" class="own">Tap: Normal</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
 <button id="smooth" class="own" aria-pressed="false">Smoother</button><button id="next" class="own" hidden>Next screen</button><button id="swap" class="own pc" hidden aria-pressed="true">Ctrl works as ⌘</button><button id="fit" hidden>Fit</button><button id="full">Full screen</button></div>
-<div id="pad" hidden><div id="padTop" role="application" aria-label="Trackpad"><span>Slide to move. Tap to click.<br>Two fingers scroll or right click.</span></div><div id="padKeys"><button id="padL">Hold to drag</button><button id="padR">Right click</button></div></div>
+<div id="pad" hidden><div id="padTop" role="application" aria-label="Trackpad"><span>Slide to move. Tap to click.<br>Two fingers scroll or right click.<br>Three or four fingers: swipe between windows.</span></div><div id="padKeys"><button id="padL">Hold to drag</button><button id="padR">Right click</button></div><div id="padWin"><button id="winL" aria-label="Previous window">‹ Prev window</button><button id="winR" aria-label="Next window">Next window ›</button></div></div>
 <div id="panel">
 <div class="own" style="display:grid;gap:12px">
 <form id="say"><input id="words" autocomplete="off" enterkeyhint="send" aria-label="Say or type a command" placeholder="Mute the kick"><button type="button" id="talk" hidden>Talk</button><button class="sun">Send</button></form>
@@ -956,7 +956,7 @@ addEventListener("keydown", keyed, true); addEventListener("keyup", keyed, true)
 addEventListener("blur", () => release());
 
 /* ---------- trackpad: moves the computer's mouse from where it last was ---------- */
-const padTop = $("padTop"), fingers = new Map(); let t1 = null, two = null, lastPadTap = 0, padDrag = false, curT, seenPad = store.get("sl-pad") !== "off";
+const padTop = $("padTop"), fingers = new Map(); let t1 = null, two = null, many = null, lastPadTap = 0, padDrag = false, curT, seenPad = store.get("sl-pad") !== "off";
 function showPad() { const can = finger && link?.role === "o"; $("pad").hidden = !(can && seenPad); $("padOn").ariaPressed = String(seenPad); place(); }
 $("padOn").onclick = () => { seenPad = !seenPad; store.set("sl-pad", seenPad ? "on" : "off"); showPad(); };
 function showCur() {
@@ -977,16 +977,29 @@ function slide(dx, dy, ms) {
 const padClick = (right) => { if (down) return; press(cur, right, right ? [] : tapMods()); release(cur); showCur(); };
 const endDrag = () => { if (padDrag) { padDrag = false; release(cur); } padTop.classList.remove("drag"); };
 const startDrag = () => { if (padDrag || down) return; padDrag = true; press(cur, false, dragMods()); padTop.classList.add("drag"); showCur(); };
+// Same as a four-finger swipe on the Mac: Control + arrow goes to the full-screen app or desktop next door.
+let hopping = Promise.resolve();
+const hop = (way) => {
+  if (!control || !hi.control) return say(control ? "Control is turned off on the computer." : "Turn on Control first.", true);
+  hopping = hopping.then(() => act({ a: "key", k: way > 0 ? "right" : "left", mods: ["control"] })).then((ok) => { if (ok) say(way > 0 ? "Next window." : "Previous window."); });
+};
+$("winL").onclick = () => hop(-1); $("winR").onclick = () => hop(1);
 padTop.addEventListener("pointerdown", (e) => {
   e.preventDefault(); padTop.setPointerCapture(e.pointerId); padTop.classList.add("on");
   if (!control || !hi.control) say(control ? "Control is turned off on the computer." : "Turn on Control first.", true);
   fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (fingers.size === 1) { t1 = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, was: e.timeStamp, far: 0, again: e.timeStamp - lastPadTap < 300 }; two = null; }
   else if (fingers.size === 2 && t1 && !padDrag) two = { at: t1.at, far: t1.far };
+  else if (fingers.size >= 3 && !padDrag) { many ||= { x: 0, y: 0, done: false }; t1 = two = null; }
 });
 padTop.addEventListener("pointermove", (e) => {
   const f = fingers.get(e.pointerId); if (!f) return;
   const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY;
+  if (many) { // fingers left: next window, fingers right: the one before. Once per swipe.
+    many.x += dx / Math.max(3, fingers.size); many.y += dy / Math.max(3, fingers.size);
+    if (!many.done && Math.abs(many.x) > 28 && Math.abs(many.x) > 1.5 * Math.abs(many.y)) { many.done = true; hop(many.x < 0 ? 1 : -1); }
+    return;
+  }
   if (two) { two.far += Math.hypot(dx, dy); if (two.far > 8) raw({ k: "wheel", dx: Math.round(-dx * 2.2), dy: Math.round(-dy * 2.2) }, true); return; }
   if (!t1 || e.pointerId !== t1.id) return;
   t1.far += Math.hypot(dx, dy); const ms = e.timeStamp - t1.was; t1.was = e.timeStamp;
@@ -1003,7 +1016,7 @@ function padUp(e) {
   else if (padDrag) { if (!$("padL").classList.contains("on")) endDrag(); }
   else if (quick && t1.far < 6) { padClick(false); lastPadTap = e.timeStamp; }
   else if (t1?.far >= 4) { queued = null; raw({ k: "move", ...cur, mods: [] }); } // the last spot always arrives
-  t1 = two = null;
+  t1 = two = many = null;
 }
 for (const n of ["pointerup", "pointercancel"]) padTop.addEventListener(n, padUp);
 $("padL").addEventListener("pointerdown", (e) => { e.preventDefault(); $("padL").setPointerCapture(e.pointerId); $("padL").classList.add("on"); startDrag(); });
@@ -1073,7 +1086,7 @@ function claudeSays(m) {
   if (m.more) { say("Not finished yet."); return choose("Should Claude keep going?", [["Keep going", () => claude(task, m.past), true], ["Stop here", () => say("Stopped.")]]); }
   say(String(m.bad || "That did not work."), true);
 }
-function command(text) { text = text.trim().slice(0, 500); if (!text) return; if (busy) return say("Claude is still working. Press Stop first.", true); const s = SL.parse(text); s ? run(s, text) : claude(text); }
+function command(text) { text = text.trim().slice(0, 500); if (!text) return; const w = text.toLowerCase().replace(/[^a-z ]/g, "").trim().match(/^(?:(?:go|switch|swipe)(?: to)? )?(?:the )?(next|previous|prev|last) (?:window|desktop|screen|space)$/); if (w && !busy) { $("words").value = ""; return hop(w[1] === "next" ? 1 : -1); } if (busy) return say("Claude is still working. Press Stop first.", true); const s = SL.parse(text); s ? run(s, text) : claude(text); }
 $("say").onsubmit = (e) => { e.preventDefault(); command($("words").value); };
 const k = (x, c = "") => { const b = document.createElement("button"); b.textContent = SL.PT[x].t; b.className = c; b.onclick = () => run([{ k: x }]); return b; };
 $("big").append(k("play", "play"), k("record", "rec"));
