@@ -41,6 +41,8 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 #tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:2px 14px;scrollbar-width:none;position:sticky;top:-14px;z-index:1;background:var(--ground);padding-block:8px}#tabs::-webkit-scrollbar{display:none}#tabs button{flex:none;min-height:40px;font-size:15px;border-radius:20px}
 #keys button{line-height:1.15;position:relative}#keys button.star::after{content:"★";position:absolute;right:6px;top:4px;font-size:11px;color:var(--sun)}#keys button.combo{box-shadow:inset 0 0 0 2px var(--sun)}#keys p{grid-column:1/-1;margin:0;color:var(--soft);font-size:14px}#keys .wide{grid-column:1/-1;min-height:44px;background:transparent;box-shadow:inset 0 0 0 2px var(--deep)}
 #mixer{display:grid;gap:6px}#mixer .head{display:grid;grid-template-columns:1fr auto auto;gap:8px}.trk{display:grid;grid-template-columns:1fr 46px 46px 58px;gap:6px;align-items:center;background:var(--deep);border-radius:13px;padding:5px 5px 5px 13px}.trk b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trk button{min-height:42px;padding:0;background:#ffffff24;font-size:15px}.trk .s[aria-pressed=true]{background:var(--sun);color:var(--dark)}.trk .m[aria-pressed=true]{background:#ff9d3f;color:var(--dark)}
+#asst{display:grid;gap:10px}#asst h3{margin:0;font-size:20px;line-height:1.25}#asst p{margin:0;color:var(--soft);font-size:15px;overflow-wrap:anywhere}#asst .barr{height:14px;border-radius:9px;background:var(--deep);overflow:hidden}#asst .barr i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .5s}#asst .stop{min-height:64px;font-size:20px;background:var(--rec);color:#2b0704;border-radius:18px}#asst .stop:disabled{opacity:.55}#asst .card{background:var(--deep);border-radius:16px;padding:12px 14px;display:grid;gap:10px}#asst .ask{background:var(--sun);color:var(--dark)}#asst .ask p{color:inherit}#asst .ask button{background:var(--dark);color:#fff}
+#asst ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}#asst li{display:grid;grid-template-columns:1fr auto;gap:10px;overflow-wrap:anywhere}#asst li span{color:var(--soft)}#asst li.now{font-weight:700}#asst li.now span{color:var(--sun)}#asst li.bad span{color:#ffb3ad}#asst .log{font-size:13px;line-height:1.4;color:var(--soft);overflow-wrap:anywhere}#asst .shot{overflow:auto;border-radius:12px;background:#0c0b10;max-height:70vh}#asst .shot img{display:block;width:100%}#asst .shot.big img{width:260%;max-width:none}
 #lock{display:grid;justify-items:center;gap:12px}#lock input{width:210px;text-align:center;font-size:28px;letter-spacing:.25em;min-height:60px}
 #tap.on{background:var(--sun);color:var(--dark)}
 #talk.hear{background:var(--rec);color:#2b0704}
@@ -68,7 +70,7 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 <div class="own" style="display:grid;gap:12px">
 <form id="say"><input id="words" autocomplete="off" enterkeyhint="send" aria-label="Say or type a command" placeholder="Mute the kick"><button type="button" id="talk" hidden>Talk</button><button class="sun">Send</button></form>
 <p id="note" role="status">Type a command, or use your keyboard's mic.</p><div id="plan" hidden></div>
-<div id="big"></div><div id="tabs" role="tablist"></div><div id="keys"></div><div id="mixer" hidden></div>
+<div id="big"></div><div id="tabs" role="tablist"></div><div id="keys"></div><div id="mixer" hidden></div><div id="asst" hidden></div>
 <form id="go"><input id="num" inputmode="numeric" maxlength="4" aria-label="Number" placeholder="Number"><button type="button" id="goBar">Go to bar</button><button type="button" id="goMark">Marker</button></form>
 <form id="type"><input id="typed" autocomplete="off" aria-label="Type on the computer" placeholder="Type on the computer"><button>Type</button><button type="button" id="kEnter">Enter</button><button type="button" id="kEsc">Esc</button></form>
 </div><p id="guest" hidden>You are watching and listening live. Only the owner can control this computer.</p>
@@ -766,7 +768,7 @@ async function hello() {
   n = Link.newId(); const ice = []; let ready = false;
   const retry = (why) => { if (turn !== mine) return; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
   const gone = "Your computer is not answering. Check that it is on, awake, and that Studio Live is open.";
-  locked = false; down = null; queued = null; grabbed(false); hi.sure = false; // nothing stays pressed from the last connection
+  locked = false; down = null; queued = null; grabbed(false); hi.sure = false; heldNow = false; as = null; // nothing stays pressed from the last connection
   const p = pc = new RTCPeerConnection(Link.ICE), all = new MediaStream(), w = wire = new Link.Wire(Link.newId());
   p.addTransceiver("video", { direction: "recvonly" }); p.addTransceiver("audio", { direction: "recvonly" });
   ctl = p.createDataChannel("ctl"); ctl.onmessage = heard;
@@ -878,9 +880,10 @@ function heard(e) {
   if (m.lock) return code ? sendCode() : askCode();
   if (m.hi) { const first = !hi.name; hi = m.hi; hi.sure = true; if (first && pc?.connectionState === "connected") live(); if (hi.why) { cover(String(hi.why)); return status("off", "No picture"); } if (heard.for !== pc) { heard.for = pc; live24 = false; setSound(mode); } if (hi.guest) return; $("next").hidden = !(hi.screens > 1); if (!hi.control) say("Control is turned off on the computer.", true); else if (!hi.mac) say("You can watch and listen. Control works when the computer is a Mac.", true); else if (!hi.sound) say("Picture only: this computer is not sharing its sound.", true); }
   if (m.ai) claudeSays(m.ai);
+  if (m.held !== undefined) { heldNow = m.held; if (heldNow) { release(); say("Assistant is working in Pro Tools. Your mouse and buttons are paused."); } else say("Your mouse and buttons are back."); if (board === "Assistant") drawAsst(); asstLook(); }
   if (m.slow) { setSound("high", false); say("Your connection is too slow for lossless, so I switched to High.", true); }
 }
-const raw = (q, fast) => { if (!control || !hi.control || link.role !== "o") return; const c = fast && mv?.readyState === "open" ? mv : ctl; if (c?.readyState === "open") c.send(JSON.stringify(q)); };
+const raw = (q, fast) => { if (heldNow || !control || !hi.control || link.role !== "o") return; const c = fast && mv?.readyState === "open" ? mv : ctl; if (c?.readyState === "open") c.send(JSON.stringify(q)); };
 
 /* ---------- the picture: zoom, touch, mouse ---------- */
 const stage = $("stage"); let z = 1, px = 0, py = 0, down = null, lastTap = { t: 0 };
@@ -1131,14 +1134,16 @@ const k = (x, c = "") => { const b = document.createElement("button"); b.textCon
 $("big").append(k("play", "play"), k("record", "rec"));
 /* ---------- boards of buttons, by the kind of work ---------- */
 let stars; try { stars = JSON.parse(store.get("sl-quick")); } catch {} if (!Array.isArray(stars)) stars = SL.BOARDS[0][1]; stars = stars.filter((x) => SL.PT[x]);
+let as = null, asErr = "", shot = null, big = false, sureTill = 0, heldNow = false, asBusy = false;
 let board = store.get("sl-board") || "Quick", editing = false, tracks = null, find = "";
-const NAMES = ["Quick", "Tracks", ...SL.BOARDS.slice(1).map(([n]) => n)];
+const NAMES = ["Quick", "Assistant", "Tracks", ...SL.BOARDS.slice(1).map(([n]) => n)];
 if (!NAMES.includes(board)) board = "Quick";
 const star = (x) => { stars = stars.includes(x) ? stars.filter((y) => y !== x) : [...stars, x]; store.set("sl-quick", JSON.stringify(stars)); drawBoard(); };
 const wide = (t, fn) => { const b = document.createElement("button"); b.className = "wide"; b.textContent = t; b.onclick = fn; return b; };
 function drawBoard() {
-  $("tabs").replaceChildren(...NAMES.map((n) => { const b = document.createElement("button"); b.textContent = n; b.role = "tab"; b.ariaPressed = String(n === board); b.onclick = () => { board = n; store.set("sl-board", n); drawBoard(); if (n === "Tracks" && !tracks) loadTracks(); }; return b; }));
-  $("mixer").hidden = board !== "Tracks"; $("keys").hidden = board === "Tracks";
+  $("tabs").replaceChildren(...NAMES.map((n) => { const b = document.createElement("button"); b.textContent = n === "Assistant" && as?.job ? `Assistant ${as.job.pct}%` : n; b.role = "tab"; b.ariaPressed = String(n === board); b.onclick = () => { board = n; store.set("sl-board", n); drawBoard(); if (n === "Tracks" && !tracks) loadTracks(); if (n === "Assistant") asstLook(); }; return b; }));
+  $("mixer").hidden = board !== "Tracks"; $("asst").hidden = board !== "Assistant"; $("keys").hidden = board === "Tracks" || board === "Assistant";
+  if (board === "Assistant") return drawAsst();
   if (board === "Tracks") return drawTracks();
   const list = board === "Quick" ? stars : SL.BOARDS.find(([n]) => n === board)[1];
   const hint = document.createElement("p"); hint.textContent = editing ? "Tap a button to put it on Quick, or take it off." : board === "Quick" ? "" : "Yellow edge: one press does many steps.";
@@ -1147,6 +1152,46 @@ function drawBoard() {
     if (editing) b.onclick = () => star(x); return b;
   }), wide(editing ? "Done" : board === "Quick" ? "Change these buttons" : "Pick buttons for Quick", () => { editing = !editing; if (editing && board === "Quick") { board = "Mix"; } drawBoard(); }));
 }
+/* ---------- Assistant: the other app on the Mac. See what it does, and stop it. ---------- */
+const el = (t, c, words) => { const x = document.createElement(t); if (c) x.className = c; if (words != null) x.textContent = words; return x; };
+const btn = (words, fn, c) => { const b = el("button", c, words); b.type = "button"; b.onclick = fn; return b; };
+const time = (s) => s == null ? "" : s < 60 ? "less than a minute" : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
+const WORDS = { ok: "done", queued: "waiting", bouncing: "now", running: "now", failed: "failed", look: "check it", skipped: "skipped" };
+async function asstLook() {
+  if (asBusy || link?.role !== "o" || pc?.connectionState !== "connected" || !hi.name || !hi.mac) return;
+  asBusy = true; const was = as?.job?.pct;
+  try { as = await op("asst", { do: "status" }); asErr = ""; if (shot && board === "Assistant" && as.state !== "closed") shot = await op("asst", { do: "look" }).catch(() => shot); }
+  catch (e) { as = null; asErr = /know that command/.test(e.message) ? "Update Studio Live on your Mac to see Assistant here." : e.message; }
+  finally { asBusy = false; }
+  if (board === "Assistant") drawAsst(); if (was !== as?.job?.pct) drawTab();
+}
+const drawTab = () => { const b = $("tabs").children[NAMES.indexOf("Assistant")]; if (b) b.textContent = as?.job ? `Assistant ${as.job.pct}%` : "Assistant"; };
+const asstDo = async (what, words) => { try { const r = await op("asst", { do: what }); say(r.text || words); } catch (e) { say(e.message, true); } asstLook(); };
+function drawAsst() {
+  const out = [], a = as, j = a?.job, old = $("asst").querySelector(".shot"), at = old ? [old.scrollLeft, old.scrollTop] : null;
+  if (!a) out.push(el("p", "", asErr || "Looking at Assistant…"));
+  else if (a.state === "closed") out.push(el("h3", "", "Assistant is not open"), el("p", "", "Open it on your Mac from here."), btn("Open Assistant", () => { asstDo("open", "Opening Assistant… it takes a few seconds."); }, "sun"));
+  else {
+    if (a.ask) { const c = el("div", "card ask"); c.append(el("b", "", "Assistant has a question"), el("p", "", a.ask), btn("Bring it to the front", () => asstDo("show", "It is in front now. Tap your answer on the screen above."))); out.push(c); }
+    if (j) {
+      const bar = el("div", "barr"), fill = el("i"); fill.style.width = j.pct + "%"; bar.append(fill); bar.role = "progressbar"; bar.ariaValueNow = j.pct; bar.ariaLabel = j.name;
+      out.push(el("h3", "", `${j.name} · ${j.pct}%`), bar, el("p", "", j.step || "Starting…"), el("p", "", [j.total ? `${j.done} of ${j.total} steps` : "", j.left != null ? `about ${time(j.left)} left` : ""].filter(Boolean).join(" · ")));
+      const sure = Date.now() < sureTill, s = btn(a.state === "stopping" ? "Stopping at a safe point…" : sure ? "Tap again to stop" : "Stop", () => { if (Date.now() < sureTill) { sureTill = 0; asstDo("stop", "Stopping."); } else { sureTill = Date.now() + 4000; setTimeout(() => board === "Assistant" && drawAsst(), 4050); } drawAsst(); }, "stop");
+      s.disabled = !j.can_stop; if (j.can_stop || a.state === "stopping") out.push(s);
+      if (heldNow) { const c = el("div", "card"); c.append(el("p", "", "Your mouse and buttons are paused, so you don't bump into Assistant."), btn("Use my mouse anyway", () => op("take", {}).then(() => say("OK, you have the mouse for 10 minutes. Be careful."), (e) => say(e.message, true)))); out.push(c); }
+    } else {
+      out.push(el("h3", "", "Assistant is ready"), el("p", "", "Nothing is running."));
+      if (a.last) out.push(el("p", "", `Last: ${a.last.name}, ${a.last.stopped ? "stopped" : a.last.ok ? "finished" : "had a problem"}${a.last.ago < 60 ? " just now" : ` ${time(a.last.ago)} ago`}. ${a.last.text || ""}`));
+    }
+    if (a.mock) out.push(el("p", "", "Practice mode is on. Pro Tools is not touched."));
+    if (a.items?.length) { const c = el("div", "card"), u = el("ul"); c.append(u); for (const [n, s] of a.items) { const l = el("li", s === "bouncing" || s === "running" ? "now" : s === "failed" || s === "look" ? "bad" : "", n); l.append(el("span", "", WORDS[s] || s)); u.append(l); } out.push(c); }
+    if (shot) { const d = el("div", "shot" + (big ? " big" : "")), i = el("img"); i.src = "data:image/jpeg;base64," + shot.jpg; i.alt = "The Assistant window"; i.onclick = () => { big = !big; drawAsst(); }; d.append(i); out.push(d, el("p", "", big ? "Tap the picture to make it small." : "Tap the picture to make it big."), btn("Hide the window", () => { shot = null; drawAsst(); })); }
+    else out.push(btn("Show the Assistant window", async () => { try { shot = await op("asst", { do: "look" }); } catch (e) { say(e.message, true); } drawAsst(); }));
+    if (a.log?.length) { const c = el("div", "card log"); for (const [t, m] of a.log.slice(-8)) c.append(el("div", "", `${new Date(t * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}  ${m}`)); out.push(c); }
+  }
+  $("asst").replaceChildren(...out); const now = $("asst").querySelector(".shot"); if (now && at) [now.scrollLeft, now.scrollTop] = at;
+}
+let beat = 0; setInterval(() => { beat++; if (document.visibilityState === "visible" && (board === "Assistant" || beat % 5 === 0)) asstLook(); }, 1600);
 /* ---------- little mixer: your real track names, with solo and mute ---------- */
 async function loadTracks(quiet) {
   if (!quiet) { tracks = null; drawTracks("Reading your tracks… big sessions take a few seconds."); }
