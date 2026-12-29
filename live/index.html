@@ -46,6 +46,8 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 #lock{display:grid;justify-items:center;gap:12px}#lock input{width:210px;text-align:center;font-size:28px;letter-spacing:.25em;min-height:60px}
 #tap.on{background:var(--sun);color:var(--dark)}
 #talk.hear{background:var(--rec);color:#2b0704}
+.mini #stage,.mini #bar,.mini #pad,.mini #big,.mini #say,.mini #go,.mini #type,.mini #plan:empty{display:none!important}.mini #panel{padding-top:calc(14px + env(safe-area-inset-top));height:100%;flex:1 1 auto!important}
+#tip{background:var(--deep);border-radius:16px;padding:12px 14px;display:grid;gap:8px}#tip p{margin:0}#cover #relink{font-size:15px;min-height:44px;background:#383246}
 .full #stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}.full #bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#17151dcc;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.full #panel{display:none}.full #pad{position:fixed;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));width:min(230px,46vw);z-index:2;background:#17151db0;border-radius:18px;padding:6px}.full #padTop{height:120px;background:#2b2736b0}.full #padTop span{display:none}.full #padKeys{grid-template-columns:1fr 1fr}.full #padKeys button{padding:0 4px;font-size:14px}
 @media(orientation:landscape) and (max-height:520px){#stage{position:fixed;inset:0;margin:0;height:auto;max-height:none;aspect-ratio:auto;z-index:1}#bar{position:fixed;left:env(safe-area-inset-left);bottom:0;z-index:2;background:#17151dcc;border-radius:0 14px 0 0}#panel{display:none}#padKeys{grid-template-columns:1fr 1fr}#padKeys button{padding:0 4px;font-size:14px}#padTop span{display:none}#pad{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(68px + env(safe-area-inset-bottom));width:230px;z-index:2;background:#17151db0;border-radius:18px;padding:6px}#padTop{height:120px;background:#2b2736b0}}
 @media(min-width:900px) and (min-height:521px){#pad{position:fixed;right:352px;bottom:70px;width:280px;z-index:2;background:#17151dd0;border-radius:18px;padding:6px}#padTop{height:170px}body{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#stage{flex:1 1 calc(100% - 340px);height:calc(100% - 58px);max-height:none;aspect-ratio:auto}#panel{flex:0 0 340px;height:calc(100% - 58px)}#bar{order:3;flex:1 0 100%;height:58px;justify-content:center}#bar button{flex:none}
@@ -61,7 +63,7 @@ form{display:grid;grid-template-columns:1fr auto auto;gap:8px}#type{grid-templat
 <body>
 <div id="stage" tabindex="0" aria-label="Live screen"><video id="v" playsinline autoplay muted></video>
 <div id="info"><span id="dot"></span><span id="state">Connecting…</span></div><div id="hold" hidden></div><div id="cur"></div>
-<div id="cover"><p id="msg">Connecting to your computer…</p><button id="start" class="sun" hidden>Start with sound</button><form id="lock" hidden style="grid-template-columns:1fr"><input id="code" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="Passcode" placeholder="••••••"><button class="sun">Unlock</button></form><form id="paste" hidden style="grid-template-columns:1fr auto;width:min(420px,86vw)"><input id="link" placeholder="Paste your link" autocomplete="off"><button class="sun">Open</button></form></div></div>
+<div id="cover"><p id="msg">Connecting to your computer…</p><button id="start" class="sun" hidden>Start with sound</button><form id="lock" hidden style="grid-template-columns:1fr"><input id="code" type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="Passcode" placeholder="••••••"><button class="sun">Unlock</button></form><button id="relink" hidden>Use a new link</button><form id="paste" hidden style="grid-template-columns:1fr auto;width:min(420px,86vw)"><input id="link" placeholder="Paste your link" autocomplete="off"><button class="sun">Open</button></form></div></div>
 <div id="bar">
 <button id="sound" aria-pressed="true">Sound on</button><button id="quality">Quality: High</button><button id="ctl" class="own" aria-pressed="true">Control</button><button id="drag" class="own touch" aria-pressed="false">Drag</button><button id="padOn" class="own touch" aria-pressed="true">Trackpad</button><button id="tap" class="own">Tap: Normal</button><button id="right" class="own touch" aria-pressed="false">Right click</button>
 <button id="smooth" class="own" aria-pressed="false">Smoother</button><button id="next" class="own" hidden>Next screen</button><button id="swap" class="own pc" hidden aria-pressed="true">Ctrl works as ⌘</button><button id="fit" hidden>Fit</button><button id="full">Full screen</button></div>
@@ -746,8 +748,8 @@ const onMac = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2, fi
 let link = Link.readLink(location.hash), key, wire, pc, ctl, mv, pcm, bytes = 0, n, hi = {}, tries = 0, timer, loud = false, control = true, mine = 0;
 const say = (t, bad) => { $("note").textContent = t; $("note").className = bad ? "bad" : ""; };
 const status = (c, t) => { $("dot").className = c; $("state").textContent = t; };
-let locked = false, code = "", away = 0;
-const cover = (t) => { $("lock").hidden = true; $("msg").textContent = t || ""; $("cover").hidden = !t && loud; $("start").hidden = !!t; };
+let locked = false, code = "", away = 0, stuck = "";
+const cover = (t) => { if (t) document.body.classList.remove("mini"); $("lock").hidden = true; $("msg").textContent = t || ""; $("cover").hidden = !t && loud; $("start").hidden = !!t; };
 
 /* ---------- connecting ---------- */
 async function begin() {
@@ -764,10 +766,11 @@ async function begin() {
 async function hello() {
   clearTimeout(timer); const turn = ++mine;
   pc?.close(); pc = ctl = mv = null; wire?.close();
-  status("", tries ? "Trying again…" : "Connecting…"); cover(tries ? "Trying to reach your computer again…" : "Connecting to your computer…");
+  status("", tries ? "Trying again…" : "Connecting…"); cover(tries ? (stuck ? stuck + " Trying again…" : "Trying to reach your computer again…") : "Connecting to your computer…");
   n = Link.newId(); const ice = []; let ready = false;
-  const retry = (why) => { if (turn !== mine) return; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
-  const gone = "Your computer is not answering. Check that it is on, awake, and that Studio Live is open.";
+  const retry = (why) => { if (turn !== mine) return; stuck = why; $("relink").hidden = tries < 1; clearTimeout(timer); mine++; status("off", "Not connected"); cover(why); tries++; timer = setTimeout(hello, Math.min(20000, 2500 * tries)); };
+  const gone = () => !w.up ? "Your phone can't reach the internet service that connects you. Check the phone's internet, or turn off its VPN." : missed ? "Your Mac isn't on this link. Check that Studio Live is open. If it is, this link is old: scan the code in Studio Live again." : "Your Mac heard you but didn't let you in. Check that Studio Live isn't paused. If it isn't, this link is old: scan the code in Studio Live again.";
+  let missed = false;
   locked = false; down = null; queued = null; grabbed(false); hi.sure = false; heldNow = false; as = null; // nothing stays pressed from the last connection
   const p = pc = new RTCPeerConnection(Link.ICE), all = new MediaStream(), w = wire = new Link.Wire(Link.newId());
   p.addTransceiver("video", { direction: "recvonly" }); p.addTransceiver("audio", { direction: "recvonly" });
@@ -779,7 +782,7 @@ async function hello() {
   p.onicecandidate = (e) => { if (e.candidate) w.send("CANDIDATE", link.room, n, { candidate: e.candidate.toJSON() }); };
   p.onconnectionstatechange = () => {
     if (p !== pc) return;
-    if (p.connectionState === "connected") { clearTimeout(timer); tries = 0; live(); setTimeout(() => w.close(), 5000); }
+    if (p.connectionState === "connected") { clearTimeout(timer); tries = 0; stuck = ""; $("relink").hidden = true; live(); setTimeout(() => w.close(), 5000); }
     if (p.connectionState === "failed") retry("The connection dropped.");
     if (p.connectionState === "disconnected") { status("off", "Weak connection…"); clearTimeout(timer); timer = setTimeout(() => { if (p === pc && p.connectionState !== "connected") retry("The connection dropped."); }, 7000); }
   };
@@ -790,18 +793,19 @@ async function hello() {
     try { const s = await Link.open(key, m.metadata.seal); if (s.n !== n || s.h !== await Link.hash(m.sdp.sdp)) return; } catch { return; } // not your computer
     await p.setRemoteDescription({ type: "answer", sdp: Link.music(m.sdp.sdp) }); ready = true;
     for (const c of ice.splice(0)) p.addIceCandidate(c).catch(() => {});
-    clearTimeout(timer); timer = setTimeout(() => retry("Your computer answered, but the network blocked the live link. Try other Wi-Fi or mobile data."), 20000);
+    clearTimeout(timer); timer = setTimeout(() => retry("Your Mac answered, but the network blocked the live link. Switch the phone between Wi-Fi and mobile data, or turn off its VPN."), 20000);
   };
-  w.onmiss = () => { if (!ready) retry(gone); };
+  w.onmiss = () => { if (!ready) { missed = true; retry(gone()); } };
   const o = await p.createOffer(); o.sdp = Link.music(o.sdp); if (turn !== mine) return;
   const sdp = o.sdp;
   // the offer goes out first, then the device's addresses
   w.send("OFFER", link.room, n, { sdp: { type: "offer", sdp }, metadata: { seal: await Link.seal(key, { n, t: Date.now(), h: await Link.hash(sdp) }) } });
   await p.setLocalDescription(o);
-  timer = setTimeout(() => retry(gone), 14000);
+  timer = setTimeout(() => retry(gone()), 14000);
 }
 function live() {
   if (link.role === "o" && !hi.name) return locked || cover("Almost there…"); // waiting for the passcode step
+  if (solo && mini) { setMini(true); status("on", hi.name || "Connected"); return asstLook(); }
   status("on", hi.name || "Connected"); $("cover").hidden = loud; $("msg").textContent = ""; $("start").hidden = false;
   if (link.role === "o" && $("smooth").ariaPressed === "true") op("smooth", { on: true }).catch(() => {});
 }
@@ -818,6 +822,7 @@ async function sendCode() {
 }
 $("lock").onsubmit = (e) => { e.preventDefault(); code = $("code").value.trim(); if (code) sendCode(); };
 $("start").onclick = () => { loud = true; mix(); v.play().catch(() => {}); if (Sound.MODES[mode].bits) openPlayer().then(mix); $("cover").hidden = true; navigator.wakeLock?.request("screen").catch(() => {}); };
+$("relink").onclick = () => { $("relink").hidden = true; $("paste").hidden = false; $("link").focus(); };
 $("paste").onsubmit = (e) => { e.preventDefault(); const l = Link.readLink($("link").value); if (!l) return ($("msg").textContent = "That is not a Studio Live link."); location.hash = `${l.role}.${l.room}.${l.key}`; };
 addEventListener("hashchange", () => { link = Link.readLink(location.hash); tries = 0; if (link) begin(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") { away = Date.now(); return release(); } if (away && Date.now() - away > 600000) { code = ""; if (hi.name && link?.role === "o") { hi = {}; pc?.close(); } } player?.ctx.resume(); if (loud) navigator.wakeLock?.request("screen").catch(() => {}); v.play().catch(() => {}); if (link && pc?.connectionState !== "connected") { tries = 0; hello(); } });
@@ -1135,13 +1140,14 @@ $("big").append(k("play", "play"), k("record", "rec"));
 /* ---------- boards of buttons, by the kind of work ---------- */
 let stars; try { stars = JSON.parse(store.get("sl-quick")); } catch {} if (!Array.isArray(stars)) stars = SL.BOARDS[0][1]; stars = stars.filter((x) => SL.PT[x]);
 let as = null, asErr = "", shot = null, big = false, sureTill = 0, heldNow = false, asBusy = false;
-let board = store.get("sl-board") || "Quick", editing = false, tracks = null, find = "";
+const solo = new URLSearchParams(location.search).get("go") === "assistant"; let mini = solo;
+let board = solo ? "Assistant" : store.get("sl-board") || "Quick", editing = false, tracks = null, find = "";
 const NAMES = ["Quick", "Assistant", "Tracks", ...SL.BOARDS.slice(1).map(([n]) => n)];
 if (!NAMES.includes(board)) board = "Quick";
 const star = (x) => { stars = stars.includes(x) ? stars.filter((y) => y !== x) : [...stars, x]; store.set("sl-quick", JSON.stringify(stars)); drawBoard(); };
 const wide = (t, fn) => { const b = document.createElement("button"); b.className = "wide"; b.textContent = t; b.onclick = fn; return b; };
 function drawBoard() {
-  $("tabs").replaceChildren(...NAMES.map((n) => { const b = document.createElement("button"); b.textContent = n === "Assistant" && as?.job ? `Assistant ${as.job.pct}%` : n; b.role = "tab"; b.ariaPressed = String(n === board); b.onclick = () => { board = n; store.set("sl-board", n); drawBoard(); if (n === "Tracks" && !tracks) loadTracks(); if (n === "Assistant") asstLook(); }; return b; }));
+  $("tabs").replaceChildren(...NAMES.map((n) => { const b = document.createElement("button"); b.textContent = n === "Assistant" && as?.job ? `Assistant ${as.job.pct}%` : n; b.role = "tab"; b.ariaPressed = String(n === board); b.onclick = () => { board = n; if (!solo) store.set("sl-board", n); drawBoard(); if (n === "Tracks" && !tracks) loadTracks(); if (n === "Assistant") asstLook(); }; return b; }));
   $("mixer").hidden = board !== "Tracks"; $("asst").hidden = board !== "Assistant"; $("keys").hidden = board === "Tracks" || board === "Assistant";
   if (board === "Assistant") return drawAsst();
   if (board === "Tracks") return drawTracks();
@@ -1189,7 +1195,24 @@ function drawAsst() {
     else out.push(btn("Show the Assistant window", async () => { try { shot = await op("asst", { do: "look" }); } catch (e) { say(e.message, true); } drawAsst(); }));
     if (a.log?.length) { const c = el("div", "card log"); for (const [t, m] of a.log.slice(-8)) c.append(el("div", "", `${new Date(t * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}  ${m}`)); out.push(c); }
   }
+  if (solo) out.push(btn(mini ? "Show my Mac's screen" : "Hide my Mac's screen", () => { setMini(!mini); drawAsst(); }));
+  else out.push(btn("Put Assistant on my Home Screen", iconHelp));
   $("asst").replaceChildren(...out); const now = $("asst").querySelector(".shot"); if (now && at) [now.scrollLeft, now.scrollTop] = at;
+}
+// A phone icon of its own. The page address holds your link, so the icon opens straight here and only asks for the passcode.
+function setMini(on) { mini = on; document.body.classList.toggle("mini", on && !!hi.name); if (!on && !loud) { $("cover").hidden = false; $("msg").textContent = ""; $("start").hidden = false; } place(); }
+function iconHelp() {
+  const to = location.origin + location.pathname + "?go=assistant" + location.hash;
+  if (navigator.standalone) { navigator.clipboard?.writeText(to).catch(() => {}); return say("Copied. Open Safari, paste it in the address bar, then press Share and Add to Home Screen."); }
+  location.href = to;
+}
+if (solo) {
+  document.title = "Assistant"; document.querySelector('meta[name="apple-mobile-web-app-title"]').content = "Assistant"; seenPad = false;
+  const c = el("canvas"), x = c.getContext("2d"); c.width = c.height = 180; x.fillStyle = "#1d2527"; x.fillRect(0, 0, 180, 180);
+  x.lineWidth = 13; x.lineCap = "round"; x.strokeStyle = "#ffffff2e"; x.beginPath(); x.arc(90, 90, 58, 0, 7); x.stroke(); x.strokeStyle = "#e0693b"; x.beginPath(); x.arc(90, 90, 58, -Math.PI / 2, Math.PI * .95); x.stroke();
+  x.fillStyle = "#fff"; x.font = "700 62px -apple-system,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("A", 90, 93);
+  for (const l of document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]')) l.href = c.toDataURL("image/png");
+  if (!navigator.standalone && finger) { const t = el("div", "card"); t.id = "tip"; t.append(el("b", "", "Make it an icon"), el("p", "", "Press Share, then Add to Home Screen."), btn("Got it", () => t.remove())); $("panel").prepend(t); }
 }
 let beat = 0; setInterval(() => { beat++; if (document.visibilityState === "visible" && (board === "Assistant" || beat % 5 === 0)) asstLook(); }, 1600);
 /* ---------- little mixer: your real track names, with solo and mute ---------- */
